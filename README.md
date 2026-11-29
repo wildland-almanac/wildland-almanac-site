@@ -33,6 +33,14 @@ Plain static HTML with inline CSS. No build step, no framework, no dependencies.
   ```powershell
   powershell -NoProfile -File _tools\build_benchmarking.ps1
   ```
+- `_tools/build_bench.py` — **staging, not yet live (2026-11-29).** The successor generator: one hub over both products, the
+  seven 30 m pages (content in `_tools/bench/props_30m.json`, exported verbatim from the PowerShell script; `--check30` confirms
+  the regenerated text matches the live pages) and the global 500 m pages (`_tools/bench/props_500m.py`,
+  `_tools/bench/data/bench_global_data.json`, maps in `_tools/bench/maps/`). Shared stylesheet and chart kit in `_tools/assets/`.
+  It writes to an output folder and does not touch the live pages until the site is switched over.
+  ```powershell
+  & 'C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe' _tools\build_bench.py --out _tools\bench\out --check30
+  ```
 - `.github/ISSUE_TEMPLATE/data_issue_report.md` — issue template for data-quality reports.
 - `.nojekyll` — disables Jekyll processing. Must be created via *Add file → Create new file* in the
   GitHub web UI; the drag-uploader strips the leading dot.
