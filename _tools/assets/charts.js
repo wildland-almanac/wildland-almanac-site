@@ -54,8 +54,12 @@
     host.classList.add('chart');
     const holder = document.createElement('div'); holder.className = 'svgholder';
     host.appendChild(holder);
-    const render = () => { holder.innerHTML = ''; draw(holder, Math.max(280, holder.clientWidth || host.clientWidth || 600)); };
+    const render = () => { holder.innerHTML = ''; draw(holder, Math.max(160, holder.clientWidth || host.clientWidth || 600)); };
+    // draw now, and again once the page has laid out: a chart added to an auto-fit grid before its siblings first measures
+    // the whole row, and small multiples need the narrower width
     charts.push(render); render();
+    let lastW = holder.clientWidth;
+    requestAnimationFrame(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; render(); } });
   }
   let rt; const redraw = () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(f => f()), 120); };
   window.addEventListener('resize', redraw);
@@ -66,7 +70,8 @@
   function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
   function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; }
 
-  /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool} */
+  /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool,
+     dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px]}; x may be uneven */
   function line(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -86,7 +91,8 @@
       }
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const step = W < 460 ? 5 : (W < 700 ? 4 : 2);
-      xs.forEach((v, i) => { if ((v - x0) % step === 0 || i === xs.length - 1 && (v - x0) % step > step / 2) txt(svg, X(v), H - 8, String(v), 'ax', 'middle'); });
+      if (sp.xticks) (W < 300 && sp.xticksNarrow ? sp.xticksNarrow : sp.xticks).forEach(v => txt(svg, X(v), H - 8, String(v), 'ax', 'middle'));
+      else xs.forEach((v, i) => { if ((v - x0) % step === 0 || i === xs.length - 1 && (v - x0) % step > step / 2) txt(svg, X(v), H - 8, String(v), 'ax', 'middle'); });
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         txt(svg, m.l + 6, Y(rf.value) - 5, rf.label, 'reflab');
@@ -95,6 +101,7 @@
         let d = '', pen = false;   // a missing year breaks the line
         s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(xs[i]).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
         el('path', { d, class: 'ln', style: 'stroke:' + s.color + (s.dash ? ';stroke-dasharray:5 4;stroke-width:2.5' : '') }, svg);
+        if (sp.dots) s.values.forEach((v, i) => { if (v != null) el('circle', { cx: X(xs[i]), cy: Y(v), r: 3, class: 'end', style: 'fill:' + s.color }, svg); });
         let li = s.values.length - 1; while (li > 0 && s.values[li] == null) li--;
         el('circle', { cx: X(xs[li]), cy: Y(s.values[li]), r: 3.5, class: 'end', style: 'fill:' + s.color }, svg);
       });
@@ -109,7 +116,8 @@
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const move = ev => {
         const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
-        const i = Math.max(0, Math.min(xs.length - 1, Math.round((px - m.l) / (W - m.l - m.r) * (x1 - x0))));
+        let i = 0;   // the nearest point, so uneven x (snapshot years) works too
+        xs.forEach((v, k) => { if (Math.abs(X(v) - px) < Math.abs(X(xs[i]) - px)) i = k; });
         cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
         sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
         const pv = sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '';
