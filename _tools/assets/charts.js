@@ -269,5 +269,109 @@
     table(host, ['Tile', 'Ratio'], sp.cells.slice().sort((a, b) => b[2] - a[2]).map(c => ['h' + String(c[0]).padStart(2, '0') + 'v' + String(c[1]).padStart(2, '0'), c[2].toFixed(2)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles };
+  /* signed stacked bars with a net line (12-02, the 30 m findings): {x:[years], pos:[{name, values, color}], neg:[{name, values,
+     color}] (magnitudes, drawn below zero), net:{name, values, color}, fmt, h, prov:[y0], xticks:[years]} */
+  function diverge(host, sp) {
+    legend(host, [...sp.pos, ...sp.neg, ...(sp.net ? [sp.net] : [])]);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 260, m = { l: 52, r: 14, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'gains and losses' }, holder);
+      const up = sp.x.map((_, i) => sp.pos.reduce((a, s) => a + Math.max(0, s.values[i] || 0), 0));
+      const dn = sp.x.map((_, i) => sp.neg.reduce((a, s) => a + Math.max(0, s.values[i] || 0), 0));
+      const nv = sp.net ? sp.net.values.filter(v => v != null) : [];
+      const ny = nice(Math.min(-Math.max(...dn), ...nv, 0), Math.max(...up, ...nv, 0), 5);
+      const bw = (W - m.l - m.r) / sp.x.length, Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const i0 = sp.x.indexOf(sp.prov[0]);
+        if (i0 >= 0) { el('rect', { x: m.l + i0 * bw, y: m.t, width: (sp.x.length - i0) * bw, height: H - m.t - m.b, class: 'prov' }, svg); txt(svg, W - m.r, m.t - 7, 'provisional', 'provlab', 'end'); }
+      }
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 10 : (W < 700 ? 5 : 5);
+      sp.x.forEach((v, i) => {
+        if (sp.xticks ? sp.xticks.includes(v) : (v % step === 0)) txt(svg, m.l + (i + 0.5) * bw, H - 8, String(v), 'ax', 'middle');
+        const segs = []; let a = 0;
+        sp.pos.forEach(s => { const v0 = Math.max(0, s.values[i] || 0); segs.push(el('rect', { x: m.l + i * bw + bw * 0.12, y: Y(a + v0), width: bw * 0.76, height: Math.max(0, Y(a) - Y(a + v0)), class: 'seg', style: 'fill:' + s.color }, svg)); a += v0; });
+        a = 0;
+        sp.neg.forEach(s => { const v0 = Math.max(0, s.values[i] || 0); segs.push(el('rect', { x: m.l + i * bw + bw * 0.12, y: Y(-a), width: bw * 0.76, height: Math.max(0, Y(-a - v0) - Y(-a)), class: 'seg', style: 'fill:' + s.color }, svg)); a += v0; });
+        const hit = el('rect', { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+        const mv = ev => {
+          segs.forEach(r => r.classList.add('on'));
+          const pv = sp.prov && v >= sp.prov[0] ? ' <em>provisional</em>' : '';
+          showTip('<b>' + v + '</b>' + pv + sp.pos.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>+' + sp.fmt(s.values[i]) + '</span></div>').join('')
+            + sp.neg.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>−' + sp.fmt(s.values[i]) + '</span></div>').join('')
+            + (sp.net ? '<div class="tot">' + esc(sp.net.name) + ' <span>' + (sp.net.values[i] > 0 ? '+' : '') + sp.fmt(sp.net.values[i]) + '</span></div>' : ''), ev);
+        };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { segs.forEach(r => r.classList.remove('on')); hideTip(); });
+      });
+      if (sp.net) {
+        let d = '', pen = false;
+        sp.net.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + (m.l + (i + 0.5) * bw).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
+        const p = el('path', { d, class: 'ln', style: 'stroke:' + sp.net.color + ';pointer-events:none' }, svg);
+        svg.appendChild(p);
+      }
+    });
+    table(host, ['Year', ...sp.pos.map(s => s.name), ...sp.neg.map(s => s.name), ...(sp.net ? [sp.net.name] : [])],
+      sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
+  }
+
+  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  function scatter(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
+      const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]])), ny = nice(0, mx, 4);
+      const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end');
+        txt(svg, X(t), H - 22, sp.fmt(t, true), 'ax', 'middle');
+      });
+      txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
+      const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
+      if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
+      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
+      const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
+      const mv = ev => {
+        const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+        let best = null, bd = 1e9;
+        sp.points.forEach(p => { const d = (X(p[0]) - px) ** 2 + (Y(p[1]) - py) ** 2; if (d < bd) { bd = d; best = p; } });
+        if (!best || bd > 400) { hot.setAttribute('visibility', 'hidden'); hideTip(); return; }
+        hot.setAttribute('cx', X(best[0])); hot.setAttribute('cy', Y(best[1])); hot.setAttribute('visibility', 'visible');
+        showTip((best[2] ? '<b>' + esc(best[2]) + '</b>' : '') + '<div>' + esc(sp.xLabel) + ' <span>' + sp.fmt(best[0]) + '</span></div><div>' + esc(sp.yLabel) + ' <span>' + sp.fmt(best[1]) + '</span></div>', ev);
+      };
+      hit.addEventListener('pointermove', mv); hit.addEventListener('pointerleave', () => { hot.setAttribute('visibility', 'hidden'); hideTip(); });
+    });
+    if (sp.summary) table(host, ['Statistic', 'Value'], sp.summary);
+  }
+
+  /* two-column flow diagram, losing class -> gaining class: {nodes:[name], colors:[css], links:[{from, to, value}], fmt, h} */
+  function flows(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 300, m = { l: 92, r: 92, t: 10, b: 10 }, gap = 10, nw = 12;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'flows' }, holder);
+      const n = sp.nodes.length, out = Array(n).fill(0), inn = Array(n).fill(0);
+      sp.links.forEach(l => { out[l.from] += l.value; inn[l.to] += l.value; });
+      const tot = out.reduce((a, b) => a + b, 0), k = (H - m.t - m.b - gap * (n - 1)) / Math.max(tot, 1e-9);
+      const lay = arr => { let y = m.t; return arr.map(v => { const a = y; y += v * k + gap; return a; }); };
+      const ly = lay(out), ry = lay(inn), lo = ly.slice(), ro = ry.slice(), xl = m.l, xr = W - m.r;
+      sp.links.slice().sort((a, b) => a.from - b.from || a.to - b.to).forEach(l => {
+        const h = l.value * k, y0 = lo[l.from], y1 = ro[l.to]; lo[l.from] += h; ro[l.to] += h;
+        const cx = (xl + nw + xr) / 2;
+        const d = `M${xl + nw},${y0} C${cx},${y0} ${cx},${y1} ${xr},${y1} L${xr},${y1 + h} C${cx},${y1 + h} ${cx},${y0 + h} ${xl + nw},${y0 + h} Z`;
+        const p = el('path', { d, style: 'fill:' + sp.colors[l.from] + ';fill-opacity:.38' }, svg);
+        p.addEventListener('pointermove', ev => { p.style.fillOpacity = '.7'; showTip('<b>' + esc(sp.nodes[l.from]) + ' → ' + esc(sp.nodes[l.to]) + '</b><div>' + sp.fmt(l.value) + '</div>', ev); });
+        p.addEventListener('pointerleave', () => { p.style.fillOpacity = '.38'; hideTip(); });
+      });
+      sp.nodes.forEach((nm, i) => {
+        if (out[i] > 0) { el('rect', { x: xl, y: ly[i], width: nw, height: out[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xl - 8, ly[i] + out[i] * k / 2 + 4, nm + ' ' + sp.fmt(out[i], true), 'dl', 'end'); }
+        if (inn[i] > 0) { el('rect', { x: xr, y: ry[i], width: nw, height: inn[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xr + nw + 8, ry[i] + inn[i] * k / 2 + 4, nm + ' ' + sp.fmt(inn[i], true), 'dl'); }
+      });
+      txt(svg, xl, H - 1, sp.leftLabel || 'lost', 'ax', 'start'); txt(svg, xr + nw, H - 1, sp.rightLabel || 'gained', 'ax', 'end');
+    });
+    table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
+  }
+
+  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
 })();
