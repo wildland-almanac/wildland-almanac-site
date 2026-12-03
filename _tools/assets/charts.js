@@ -134,7 +134,8 @@
     mount(host, sp, (holder, W) => {
       const rowH = 26, m = { l: Math.min(150, W * 0.34), r: 64, t: 6, b: 22 }, H = m.t + m.b + rowH * sp.items.length;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bar chart' }, holder);
-      const vals = sp.items.map(d => d.value), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ny = nice(lo, hi, 4);
+      // sp.min (optional): extend the axis below the data, so a long negative bar's value label clears the category labels
+      const vals = sp.items.map(d => d.value), lo = Math.min(sp.min != null ? sp.min : 0, ...vals), hi = Math.max(0, ...vals), ny = nice(lo, hi, 4);
       const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
       ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, X(t), H - 6, sp.fmt(t, true), 'ax', 'middle'); });
       sp.items.forEach((d, i) => {
