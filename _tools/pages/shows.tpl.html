@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Data Show - The Wildland Almanac</title>
+<style>/*CSS*/
+.prodcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 10px}
+@media(max-width:860px){.prodcards{grid-template-columns:minmax(0,1fr)}}
+.prodcard{display:flex;flex-direction:column;border:1px solid var(--line,#d8d6d0);border-radius:6px;padding:16px 18px 18px;color:inherit;text-decoration:none;background:var(--panel,#fff)}
+.prodcard:hover{border-color:var(--accent,#2f5d3a)}
+.prodcard .k{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.prodcard h2{margin:6px 0 10px;font-size:22px}
+.prodcard .thumb{height:190px;display:flex;align-items:center;justify-content:center;margin:0 0 12px}
+.prodcard .thumb img{max-height:190px;max-width:100%;width:auto}
+.prodcard ul{margin:0 0 12px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.prodcard ul li{margin:0 0 6px}
+.prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">The Wildland Almanac</a>
+  <nav class="site" aria-label="Site">
+    /*NAV*/
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / What It Shows</div>
+  <h1>What the data show</h1>
+  <p class="lede">The Wildland Almanac maps how forests, shrublands and grasslands change from year to year: their cover and
+  structure, the carbon they hold and take up, the water they use and release, and the fires and other disturbances that reset
+  them. These pages summarize what the 2027.0 release shows for each of its three products, in maps and charts built from the
+  released files.</p>
+  <div class="spec"><span>Release 2027.0</span><span>CONUS 30 m · 1985–2026</span><span>California 30 m · 1985–2026</span><span>Global 500 m · 2003–2025</span></div>
+
+  <div class="prodcards">
+    <a class="prodcard" href="shows-conus.html">
+      <span class="k">30 m · Landsat · 1986–2025</span>
+      <h2>The contiguous U.S.</h2>
+      <div class="thumb"><img class="mapimg lt" src="img/shows/conus/agb_2025_light.png" alt="Map of aboveground biomass across the contiguous U.S., 2025"><img class="mapimg dk" src="img/shows/conus/agb_2025_dark.png" alt=""></div>
+      <ul>
+        <li>Aboveground biomass rose by about 30 % from 1986 to 2025 while the area of tree canopy held nearly steady.</li>
+        <li>About 0.8 million hectares of tree canopy are lost each year to fire, harvest and storms. The largest share is
+          plantation forestry in the Southeast; in the West about 40 % falls inside fire perimeters.</li>
+        <li>Each region tells its own story: canopy and biomass falling in the West, rising in the East.</li>
+      </ul>
+      <span class="go">Read the CONUS page →</span>
+    </a>
+    <a class="prodcard" href="shows-california.html">
+      <span class="k">30 m · Landsat · every year 1985–2026</span>
+      <h2>California</h2>
+      <div class="thumb"><img class="mapimg lt" src="img/shows/california/agb_2025_light.png" alt="Map of aboveground biomass across California, 2025"><img class="mapimg dk" src="img/shows/california/agb_2025_dark.png" alt=""></div>
+      <ul>
+        <li>The maps follow the state's biogeography and its rainfall, and the layers tell one consistent story.</li>
+        <li>Fire reshaped the vegetation: tree canopy fell by about 15 % from 1986 to 2025, two-thirds of the canopy lost was inside
+          fire perimeters.</li>
+        <li>California's forests turned from a biomass sink to a source after the 2012–15 drought and the 2020–21 fires.</li>
+      </ul>
+      <span class="go">Read the California page →</span>
+    </a>
+    <a class="prodcard" href="shows-global.html">
+      <span class="k">500 m · MODIS · 2003–2025</span>
+      <h2>The world</h2>
+      <div class="thumb"><img class="mapimg lt" src="img/shows/global/agb_2020_light.png" alt="Map of aboveground biomass across the world's land"><img class="mapimg dk" src="img/shows/global/agb_2020_dark.png" alt=""></div>
+      <ul>
+        <li>Patterns follow biogeography and climate, and the global totals of photosynthesis, evapotranspiration, runoff and
+          biomass fall close to independent published estimates.</li>
+        <li>Where tree cover grew and shrank from 2003 to 2023, and the drylands where bare ground gave way to grass and shrub.</li>
+        <li>Where forests were cleared or burned, place by place.</li>
+      </ul>
+      <span class="go">Read the global page →</span>
+    </a>
+  </div>
+
+  <div class="note-box">
+    <h3>Reading these pages</h3>
+    <ul>
+      <li>Every number and map is computed from the released files of release 2027.0, summed over equal-area blocks.</li>
+      <li>Change is shown from records built for change: the 30 m pages take biomass change from the biomass-change record
+        (<code>Carbon_AGBflux</code>), never by differencing two biomass maps.</li>
+      <li>Known issues that bear on a figure are noted beside it. How each layer compares with independent data is on the
+        <a href="benchmarking.html">Benchmarking</a> pages.</li>
+    </ul>
+  </div>
+</main>
+<footer class="site"><div class="wrap">The Wildland Almanac · release 2027.0 · CC BY 4.0 · <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> · <a href="data.html">The Data</a> · <a href="benchmarking.html">Benchmarking</a></div></footer>
+</body>
+</html>

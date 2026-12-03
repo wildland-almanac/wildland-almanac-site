@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -78,6 +78,13 @@
   footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 34px;margin-top:34px;font-size:13.5px;color:var(--muted)}
   footer p{max-width:80ch;margin:0 0 6px;font-size:13.5px}
 </style>
+<style>
+  .prodtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .prodtabs button{font:inherit;font-size:14px;padding:8px 14px;border-radius:4px;border:1px solid var(--line-strong);
+    background:var(--panel);color:var(--ink);cursor:pointer}
+  .prodtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .prodtabs button small{display:block;font-family:var(--mono);font-size:11px;opacity:.8;font-weight:400}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -86,6 +93,7 @@
     <nav class="nav">
       <a href="data.html">The Data</a>
       <a href="explore.html" class="here">Every Layer</a>
+      <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
       <a href="about.html">About</a>
@@ -99,19 +107,24 @@
 <div class="pagehead">
   <div class="wrap">
     <h1>Every layer, every year</h1>
-    <p class="lede">All 21 properties, all 41 water years, all 28 individual layers - every one openable in your browser in a couple of seconds. No download, no account, no software. Each link streams the Cloud-Optimized GeoTIFF directly into a map viewer with the
-    right no-data value and a sensible colour stretch already applied.</p>
+    <p class="lede">Every layer of release 2027.0 &mdash; the contiguous U.S. and California at 30&nbsp;m, the world at 500&nbsp;m &mdash;
+    openable in your browser in a few seconds. No download, no account, no software. Each link streams the Cloud-Optimized
+    GeoTIFF straight into a map viewer with the right no-data value and a sensible colour stretch already applied.</p>
   </div>
 </div>
 
 <section class="block">
   <div class="wrap">
+    <div class="prodtabs" role="group" aria-label="Product">
+      <button type="button" data-p="ca" aria-pressed="true">California · 30 m<small>every water year 1985–2026</small></button>
+      <button type="button" data-p="conus" aria-pressed="false">Contiguous U.S. · 30 m<small>1990, 2000, 2010, 2020, 2025, 2026</small></button>
+      <button type="button" data-p="global" aria-pressed="false">Global · 500 m<small>every calendar year 2003–2025</small></button>
+    </div>
     <div class="yearbar">
-      <label for="yr">Water year</label>
-      <input type="range" id="yr" min="1985" max="2025" value="2025" step="1">
-      <span class="yr" id="yrOut">2025</span>
-      <p class="hint">Sets the year for every link below. Disturbance covers 1986&ndash;2024 only; the
-      three topographic bands of the fire landscape are static and carry no year.</p>
+      <label for="yr" id="yrLab">Water year</label>
+      <input type="range" id="yr" min="0" max="1" value="0" step="1">
+      <span class="yr" id="yrOut"></span>
+      <p class="hint" id="yrHint"></p>
     </div>
     <div id="layers"></div>
   </div>
@@ -122,26 +135,21 @@
     <h2>Reading what you see</h2>
     <div class="note">
       <b>Values are stored as scaled integers.</b> The viewer shows the raw stored number, not the
-      physical quantity. Cover fractions are &times;10,000, so 6,500 means 65% cover. Flame length is
-      metres &times;100. Biomass is tonnes per hectare. Canopy height comes in two incompatible
-      forms - <code>Veg_CanopyHt</code> is an areal mean in centimetres, the Fire_LCP <code>CH</code>
-      band is a stand height in decimetres, and they differ by 2&ndash;6&times; on the same ground.
-      Each card below states its own units. Full conventions are in
-      <a href="data.html">The Data</a> and the
-      <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation.pdf">documentation PDF</a>.
+      physical quantity. Covers are percent &times;100, so 6,500 means 65% cover. Fire probabilities are &times;100,000
+      (500 = 0.5% a year) and severities &times;10,000. The biomass-change record is Mg/ha &times;10, its growth and die-off
+      terms Mg/ha/yr &times;100; the biomass map itself is plain Mg/ha. Each card below states its own units. Full conventions
+      are in <a href="data.html">The Data</a>.
     </div>
-    <p><strong>No-data is &minus;9999 for most layers, but 0 for all seven fire layers</strong> &mdash; the
-    eight Fire_LCP bands by FARSITE convention, and flame length, rate of spread and burn probability
-    because masked ground in those is stored as zero rather than as a fill value. The links above set the
-    right value per layer, so ocean and masked ground render blank rather than as data.</p>
-    <p>One consequence worth knowing on the three fire-behaviour layers: <strong>genuinely non-burnable
-    ground inside the wildland mask is stored as 0 as well</strong>, so it renders blank too. Blank there
-    means &ldquo;nothing would burn&rdquo; as often as it means &ldquo;no data&rdquo; &mdash; the two cannot
-    be told apart from the raster alone.</p>
-    <p>The colour stretches are chosen to show structure across California as a whole, not to be
+    <p><strong>No-data is &minus;9999 for every layer of release 2027.0</strong> (the biomass guide uses 255), and the links set it,
+    so ocean and masked ground render blank rather than as data. Earlier releases differed: v2026.1's fire layers stored no-data as 0.
+    A small share of cover pixels sit at the int16 limits (&plusmn;32,767) and show at the ends of the colour ramp.</p>
+    <p>The colour stretches are chosen to show structure across each product as a whole, not to be
     optimal for any one place. Once the viewer is open you can change the stretch, the colour map and
     the basemap; the whole view lives in the URL, so any view you arrive at is shareable.</p>
-    <p><strong>How good is each layer?</strong> That question has its own answer - see
+    <p><strong>Earlier releases.</strong> The v2026.1 layers &mdash; including the fuels landscape (<code>Fire_LCP</code>) and the
+    ELMFIRE fire-behavior layers &mdash; stay in each dataset's <code>v2026.1/</code> folder on
+    <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
+    <p><strong>How good is each layer?</strong> That question has its own answer &mdash; see
     <a href="benchmarking.html">Benchmarking</a>, which reports what each layer was tested against
     and where it is weaker than the alternatives.</p>
   </div>
@@ -149,11 +157,11 @@
 
 <footer>
   <div class="wrap">
-    <p>Rasters stream from <a href="https://source.coop/wildland-almanac/california">Source Cooperative</a>
+    <p>Rasters stream from <a href="https://source.coop/wildland-almanac">Source Cooperative</a>
     and render in the open-source
     <a href="https://github.com/source-cooperative/cog-viewer">Source Cooperative COG viewer</a>
     (Apache-2.0), which runs entirely in your browser - nothing is uploaded anywhere.</p>
-    <p>The Wildland Almanac &middot; v2026.1 &middot; released under CC&nbsp;BY 4.0.</p>
+    <p>The Wildland Almanac &middot; release 2027.0 &middot; released under CC&nbsp;BY 4.0.</p>
   </div>
 </footer>
 
@@ -163,105 +171,128 @@
 // swapped for a self-hosted fork served from this same site by changing this
 // one line (e.g. "cog-viewer/" for a copy in this repo).
 const VIEWER = "https://source-cooperative.github.io/cog-viewer/";
-const DATA   = "https://data.source.coop/wildland-almanac/california/v2026.1/";
-const BROWSE = "https://source.coop/wildland-almanac/california/v2026.1/";
+const HTTP   = "https://data.source.coop/wildland-almanac/";
+const BROWSE = "https://source.coop/wildland-almanac/";
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
 
-// Layers. rescale ranges are display choices over the stored integer values,
-// picked to show statewide structure rather than to suit any one location.
-const THEMES = [
- { name:"Vegetation cover &amp; structure", desc:"Fractional cover sums to 10,000 across the four classes at every valid pixel.", layers:[
-   {id:"Veg_TreeFrac",   nm:"Tree cover",        u:"fraction &times;10,000", cm:"Greens",  rs:"0,10000", ds:"Fractional tree canopy cover, viewed from above."},
-   {id:"Veg_ShrubFrac",  nm:"Shrub cover",       u:"fraction &times;10,000", cm:"YlGn",    rs:"0,10000", ds:"Fractional shrub cover."},
-   {id:"Veg_HerbFrac",   nm:"Herbaceous cover",  u:"fraction &times;10,000", cm:"YlGnBu",  rs:"0,10000", ds:"Fractional herbaceous cover."},
-   {id:"Veg_BareFrac",   nm:"Bare ground",       u:"fraction &times;10,000", cm:"YlOrBr",  rs:"0,10000", ds:"Fractional bare or non-vegetated ground."},
-   {id:"Veg_CanopyHt",   nm:"Canopy height",     u:"centimetres, areal mean",cm:"viridis", rs:"0,3000",  ds:"Areal-mean height over the whole pixel, gaps included. Not the fire-model stand height."}
+// Products: dataset folder, file tag, year label and the years of the posted files.
+const PRODUCTS = {
+  ca:     { ds: "california", tag: "CA",     ylab: "Water year",    years: range(1985, 2026), def: 2025,
+            hint: "California has every water year. Growth and die-off start in 1986; disturbance covers 1986&ndash;2025. 2026 is provisional." },
+  conus:  { ds: "conus",      tag: "CONUS",  ylab: "Water year",    years: [1990, 2000, 2010, 2020, 2025, 2026], def: 2025,
+            hint: "CONUS is posted for six water years. Disturbance is summed over the period ending in the chosen year (1986&ndash;90 &hellip; 2021&ndash;25), so it has no 2026 file. 2026 is provisional." },
+  global: { ds: "global",     tag: "Global", ylab: "Calendar year", years: range(2003, 2025), def: 2023,
+            hint: "Calendar years. Annual disturbance starts in 2004; the summed disturbance layers exist for 2010, 2020 and 2025. 2024&ndash;25 are provisional." }
+};
+
+// Layers. rescale ranges are display choices over the stored integer values. yrs: the years a layer exists (default: all
+// of the product's years); static: one file with no year; nd: no-data (default -9999).
+const COVERS = (desc) => ({ name:"Vegetation cover &amp; structure", desc, layers:[
+   {id:"Veg_TreeFrac",  nm:"Tree cover",       u:"percent &times;100", cm:"Greens", rs:"0,10000", ds:"Share of the pixel covered by tree canopy, viewed from above."},
+   {id:"Veg_ShrubFrac", nm:"Shrub cover",      u:"percent &times;100", cm:"YlGn",   rs:"0,10000", ds:"Share covered by shrubs."},
+   {id:"Veg_HerbFrac",  nm:"Herbaceous cover", u:"percent &times;100", cm:"YlGnBu", rs:"0,10000", ds:"Share covered by herbaceous vegetation."},
+   {id:"Veg_BareFrac",  nm:"Bare ground",      u:"percent &times;100", cm:"YlOrBr", rs:"0,10000", ds:"Share that is bare or non-vegetated ground."}
+]});
+const L30 = (P) => [
+ (() => { const t = COVERS("Mapped separately; clip to 0&ndash;10,000 before use."); t.layers.push(
+   {id:"Veg_CanopyHt", nm:"Canopy height", u:"centimetres, areal mean", cm:"viridis", rs:"0,3000", ds:"Areal-mean height over the whole pixel, gaps included."}); return t; })(),
+ { name:"Carbon", desc:"Carbon_AGB is the biomass level; the change record (AGBflux) and its growth and die-off terms are for change over time.", layers:[
+   {id:"Carbon_AGB",       nm:"Aboveground biomass",       u:"Mg/ha",          cm:"viridis", rs:"0,400",  ds:"Live aboveground biomass, dry mass. The layer for level and pattern; do not difference it for change."},
+   {id:"Carbon_AGBflux",   nm:"Biomass-change record",     u:"Mg/ha &times;10", cm:"viridis", rs:"0,4000", ds:"Each pixel's biomass carried through time: the layer for biomass change."},
+   {id:"Carbon_AGBgrowth", nm:"Biomass growth",            u:"Mg/ha/yr &times;100", cm:"YlGn", rs:"0,500", ds:"Gross annual growth in the change record.", from:1986},
+   {id:"Carbon_AGBloss",   nm:"Biomass natural die-off",   u:"Mg/ha/yr &times;100", cm:"OrRd", rs:"0,300", ds:"Annual background mortality in the change record (not fire or harvest).", from:1986},
+   {id:"Carbon_AGBguide",  nm:"Biomass-change guide",      u:"class: 0 either, 1 AGB, 2 flux", cm:"viridis", rs:"0,2", nd:"255", ds:"Which biomass-change record suits each pixel and year."},
+   {id:"Carbon_GPP",       nm:"Gross primary production",  u:"g C/m&sup2;/yr", cm:"YlGn",    rs:"0,2500", ds:"Annual carbon uptake by photosynthesis."}
  ]},
- { name:"Hydrology", desc:"Paired layers hold precipitation either as observed or fixed at a reference, isolating the effect of vegetation.", layers:[
+ { name:"Water", desc:"Paired layers hold precipitation either as observed or fixed at a reference, isolating the effect of vegetation.", layers:[
    {id:"WaterFlux_AET_ObservedPrecip", nm:"Evapotranspiration, observed precip", u:"mm/yr", cm:"Blues", rs:"0,1200", ds:"What actually evaporated and transpired, given the precipitation that fell."},
-   {id:"WaterFlux_AET_FixedPrecip",    nm:"Evapotranspiration, fixed precip",    u:"mm/yr", cm:"Blues", rs:"0,1200", ds:"What would evaporate if water were never limiting - varies with vegetation, not weather."},
-   {id:"WaterFlux_Runoff",             nm:"Runoff, observed precip",             u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Runoff plus deep percolation under observed precipitation."},
-   {id:"WaterFlux_Runoff_FixedPrecip", nm:"Runoff, fixed precip",                u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Runoff in an average-precipitation year, isolating vegetation's effect on water yield."},
+   {id:"WaterFlux_AET_FixedPrecip",    nm:"Evapotranspiration, fixed precip",    u:"mm/yr", cm:"Blues", rs:"0,1200", ds:"What would evaporate if water were never limiting: varies with vegetation, not weather."},
+   {id:"WaterFlux_Runoff",             nm:"Runoff, observed precip",             u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Runoff plus deep drainage under observed precipitation."},
+   {id:"WaterFlux_Runoff_FixedPrecip", nm:"Runoff, fixed precip",                u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Water yield in an average-precipitation year; negative where demand exceeds average rain."},
    {id:"WaterFlux_Soilmoisture",       nm:"Soil moisture",                       u:"mm, rooting zone", cm:"BrBG", rs:"0,1200", ds:"Rooting-zone water at the end of the water year."},
-   {id:"WaterFlux_SoilmoistureFrac",   nm:"Soil moisture fraction",              u:"fraction &times;10,000", cm:"BrBG", rs:"0,10000", ds:"The same, as a fraction of maximum storage - normalises for soil capacity."}
+   {id:"WaterFlux_SoilmoistureFrac",   nm:"Soil moisture fraction",              u:"fraction &times;10,000", cm:"BrBG", rs:"0,10000", ds:"The same, as a fraction of maximum storage: normalises for soil capacity."}
  ]},
- { name:"Fire hazard &amp; behavior", desc:"Conditional climatologies - what would burn under typical local weather, not a forecast for any particular fire.", layers:[
-   {id:"Fire_ELMFire_FL",  nm:"Flame length",  u:"metres &times;100",   cm:"inferno", rs:"0,400",  nd:"0", ds:"Characteristic flame length, weighted across 240 weather scenarios."},
-   {id:"Fire_ELMFire_ROS", nm:"Rate of spread",u:"(m/min) &times;100",  cm:"inferno", rs:"0,1500", nd:"0", ds:"Characteristic rate of spread, from the same runs."},
-   {id:"Fire_ELMFire_BurnProbabilityRelative", nm:"Relative burn probability", u:"relative BP &times; 1,000,000", cm:"magma", rs:"0,100", nd:"0", ds:"Share of simulated fires reaching each pixel. Comparable across space and years; not an annual probability."}
+ { name:"Fire", desc:"Keyed to the landscape year: the 2020 file is the outlook for the 2021 fire season. Long-run levels, not a seasonal forecast.", layers:[
+   {id:"Fire_BurnProb",               nm:"Large-wildfire probability",          u:"per year &times;100,000", cm:"inferno", rs:"0,1200",  ds:"Yearly chance of burning in a large wildfire (500 = 0.5% a year)."},
+   {id:"Fire_BurnProbStandReplacing", nm:"Stand-replacing wildfire probability", u:"per year &times;100,000", cm:"inferno", rs:"0,600",   ds:"Yearly chance of a stand-replacing wildfire."},
+   {id:"Fire_SeverityStandReplacing", nm:"Severity: stand-replacing",            u:"probability &times;10,000", cm:"magma", rs:"0,10000", ds:"If it burns, the chance the fire is stand-replacing."},
+   {id:"Fire_SeverityTreeLoss",       nm:"Severity: tree-cover loss",            u:"fraction &times;10,000",    cm:"magma", rs:"0,10000", ds:"If it burns, the expected relative loss of tree cover."},
+   {id:"Fire_SeverityMTBSHigh",       nm:"Severity: MTBS high",                  u:"probability &times;10,000", cm:"magma", rs:"0,10000", ds:"If it burns, the chance of MTBS high severity."}
  ]},
- { name:"Fire landscape (Fire_LCP)", desc:"The eight bands of a FARSITE/FlamMap landscape, delivered as separate single-band files. No-data is 0 here, not &minus;9999.", lcp:true, layers:[
-   {b:"FBFM40",    nm:"Fuel model",        u:"Scott &amp; Burgan FBFM40, categorical", cm:"tab20",   rs:"0,204", ds:"Surface fuel model.", dyn:true},
-   {b:"CC",        nm:"Canopy cover",      u:"percent",             cm:"Greens",  rs:"0,100",  ds:"Canopy cover as the fire model uses it.", dyn:true},
-   {b:"CH",        nm:"Stand height",      u:"decimetres",          cm:"viridis", rs:"0,500",  ds:"Height of the taller trees in the pixel - not the areal mean.", dyn:true},
-   {b:"CBH",       nm:"Canopy base height",u:"decimetres",          cm:"cividis", rs:"0,100",  ds:"Height to the base of the live crown.", dyn:true},
-   {b:"CBD",       nm:"Canopy bulk density",u:"kg/m&sup3; &times;100",cm:"plasma", rs:"0,35",   ds:"Density of available crown fuel.", dyn:true},
-   {b:"Elevation", nm:"Elevation",         u:"metres",              cm:"terrain", rs:"0,4500", ds:"Static topography from LANDFIRE.", dyn:false},
-   {b:"Slope",     nm:"Slope",             u:"degrees",             cm:"magma",   rs:"0,70",   ds:"Static topography from LANDFIRE.", dyn:false},
-   {b:"Aspect",    nm:"Aspect",            u:"degrees",             cm:"twilight",rs:"0,360",  ds:"Static topography from LANDFIRE.", dyn:false}
+ ...(P === "ca" ? [{ name:"Tree die-off risk", desc:"California only in release 2027.0. Exposure indices, not mortality maps.", layers:[
+   {id:"Vulner_TreeDieoff_ObservedPrecip", nm:"Die-off exposure, observed drought", u:"index", cm:"OrRd", rs:"0,1500", ds:"How exposed the canopy was to drought, given the rain that fell. 1985&ndash;88 are spin-up years."},
+   {id:"Vulner_TreeDieoff_FixedPrecip",    nm:"Die-off exposure, fixed drought",    u:"index", cm:"OrRd", rs:"0,3000", ds:"How exposed the canopy would be under a fixed severe drought: varies with vegetation, not weather."}
+ ]}] : []),
+ (P === "ca"
+  ? { name:"Disturbance", desc:"Loss at disturbances detected in the Landsat record, each water year 1986&ndash;2025. Positive = loss.", layers:[
+     {id:"Disturbance_TreeFrac", nm:"Tree-cover loss", u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Tree cover lost at disturbed pixels. 3,000 means a 30-point drop.", from:1986, to:2025},
+     {id:"Disturbance_AGB",      nm:"Biomass loss",    u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Biomass lost at disturbed pixels.", from:1986, to:2025}]}
+  : { name:"Disturbance", desc:"Loss at disturbances detected in the Landsat record, summed over the period ending in the chosen year. Positive = loss.", layers:[
+     {id:"Disturbance_TreeFrac_cumulative", nm:"Tree-cover loss, summed", u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Tree cover lost over the period (1986&ndash;90, 1991&ndash;2000, 2001&ndash;10, 2011&ndash;20, 2021&ndash;25).", to:2025},
+     {id:"Disturbance_AGB_cumulative",      nm:"Biomass loss, summed",    u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Biomass lost over the same periods.", to:2025}]})
+];
+const LGLOBAL = [
+ (() => { const t = COVERS("Mapped separately, each clipped to 0&ndash;100%."); t.layers.push(
+   {id:"Veg_CanopyHt", nm:"Canopy top height", u:"centimetres", cm:"viridis", rs:"0,4000", ds:"Top height of the taller vegetation in the cell: not the 30 m areal mean."},
+   {id:"Carbon_AGB",   nm:"Aboveground biomass", u:"Mg/ha", cm:"viridis", rs:"0,400", ds:"Live aboveground biomass, dry mass. Use for level; change with caution."}); return t; })(),
+ { name:"Disturbance", desc:"Abrupt disturbances detected in each cell's MODIS record. Combine occurrence with tree cover to isolate forest disturbance.", layers:[
+   {id:"Disturbance_Occurrence", nm:"Disturbance occurrence", u:"0 or 10,000", cm:"Reds", rs:"0,10000", ds:"Where an abrupt disturbance was detected that year."},
+   {id:"Disturbance_TreeFrac",   nm:"Tree-cover loss",        u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Tree cover lost at the disturbance.", from:2004},
+   {id:"Disturbance_AGB",        nm:"Biomass loss",           u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Biomass lost at the disturbance.", from:2004},
+   {id:"Disturbance_TreeFrac_cumulative", nm:"Tree-cover loss, summed", u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Summed over 2004&ndash;10, 2011&ndash;20 and 2021&ndash;25.", only:[2010, 2020, 2025]},
+   {id:"Disturbance_AGB_cumulative",      nm:"Biomass loss, summed",    u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Summed over the same periods.", only:[2010, 2020, 2025]}
  ]},
- { name:"Carbon", desc:"", layers:[
-   {id:"Carbon_AGB", nm:"Aboveground biomass",   u:"tonnes/hectare",   cm:"viridis", rs:"0,400",  ds:"Live aboveground biomass, mainly tree. Saturates above about 200 t/ha - see Benchmarking."},
-   {id:"Carbon_GPP", nm:"Gross primary production", u:"g C/m&sup2;/yr", cm:"YlGn",   rs:"0,2500", ds:"Annual carbon uptake."}
- ]},
- { name:"Drought dieoff risk", desc:"", layers:[
-   {id:"Vulner_TreeDieoff_ObservedPrecip", nm:"Dieoff exposure, observed drought", u:"index", cm:"OrRd", rs:"0,1500", ds:"How exposed the canopy actually was, as a rolling four-year deficit. 1985&ndash;88 are spin-up years and are questionable."},
-   {id:"Vulner_TreeDieoff_FixedPrecip",    nm:"Dieoff susceptibility, fixed drought", u:"index", cm:"OrRd", rs:"0,3000", ds:"How exposed the canopy would be under a fixed severe drought - varies with vegetation, not weather."}
- ]},
- { name:"Disturbance severity", desc:"Annual loss at pixels flagged as disturbed. Available 1986&ndash;2024; the first and last years of the record cannot be computed.", dist:true, layers:[
-   {id:"Disturbance_TreeFrac", nm:"Tree-cover loss", u:"&Delta; fraction &times;10,000", cm:"OrRd", rs:"0,5000", ds:"Loss of tree cover at disturbed pixels. 3,000 means a 30-point absolute drop."},
-   {id:"Disturbance_AGB",      nm:"Biomass loss",    u:"&Delta; t/ha &times;10",         cm:"OrRd", rs:"0,1000", ds:"Loss of aboveground biomass at disturbed pixels."}
+ { name:"Carbon and water", desc:"Calendar-year totals and means.", layers:[
+   {id:"Carbon_GPP",                   nm:"Gross primary production", u:"g C/m&sup2;/yr", cm:"YlGn",   rs:"0,3500", ds:"Annual carbon uptake by photosynthesis."},
+   {id:"WaterFlux_AET_ObservedPrecip", nm:"Evapotranspiration, observed precip", u:"mm/yr", cm:"Blues", rs:"0,1500", ds:"Evapotranspiration given the precipitation that fell."},
+   {id:"WaterFlux_AET_FixedPrecip",    nm:"Evapotranspiration, fixed precip",    u:"mm/yr", cm:"Blues", rs:"0,1500", ds:"Evapotranspiration if water were never limiting."},
+   {id:"WaterFlux_Runoff",             nm:"Runoff",                              u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Water leaving the rooting zone (runoff plus deep drainage)."},
+   {id:"WaterFlux_Soilmoisture",       nm:"Soil moisture",                       u:"mm", cm:"BrBG", rs:"0,1000", ds:"Rooting-zone water, 12-month mean."},
+   {id:"WaterFlux_MaxDSD",             nm:"Maximum dry-season drawdown",         u:"mm", cm:"YlOrBr", rs:"0,600", ds:"Largest dry-season drawdown of rooting-zone water: one static map.", static:true}
  ]}
 ];
 
 function viewerUrl(cogUrl, cm, rs, nodata){
   const p = new URLSearchParams();
-  p.set("url", cogUrl);
-  p.set("mode", "single");
-  p.set("rescale", rs);
-  p.set("colormap", cm);
-  p.set("nodata", nodata);
+  p.set("url", cogUrl); p.set("mode", "single"); p.set("rescale", rs);
+  p.set("colormap", cm); p.set("nodata", nodata);
   return VIEWER + "?" + p.toString();
 }
 
-function render(year){
-  const host = document.getElementById("layers");
+function exists(L, P, year){
+  if(L.static) return true;
+  if(L.only) return L.only.includes(year);
+  if(L.from && year < L.from) return false;
+  if(L.to && year > L.to) return false;
+  return PRODUCTS[P].years.includes(year);
+}
+
+function render(P, year){
+  const Pr = PRODUCTS[P], host = document.getElementById("layers");
+  const themes = P === "global" ? LGLOBAL : L30(P);
   host.innerHTML = "";
-  for(const th of THEMES){
+  for(const th of themes){
     const sec = document.createElement("div");
     sec.className = "theme";
     let h = `<h3>${th.name}</h3>`;
     if(th.desc) h += `<p class="tdesc">${th.desc}</p>`;
     h += `<div class="grid">`;
-
     for(const L of th.layers){
-      const nodata = L.nd ? L.nd : (th.lcp ? "0" : "-9999");
-      let file, dir, label, avail = true;
-
-      if(th.lcp){
-        dir = "Fire_LCP";
-        if(L.dyn){ file = `WildlandAlmanac_CA_Fire_LCP_${L.b}_${year}.tif`; label = `${year}`; }
-        else     { file = `WildlandAlmanac_CA_Fire_LCP_${L.b}.tif`;        label = "static"; }
-      } else {
-        dir = L.id;
-        if(th.dist && (year < 1986 || year > 2024)) avail = false;
-        file = `WildlandAlmanac_CA_${L.id}_${year}.tif`;
-        label = `${year}`;
-      }
-
-      const cog = DATA + dir + "/" + file;
-      const id  = th.lcp ? `Fire_LCP_${L.b}` : L.id;
-
+      const nodata = L.nd ? L.nd : "-9999";
+      const file = L.static ? `WildlandAlmanac_${Pr.tag}_${L.id}.tif` : `WildlandAlmanac_${Pr.tag}_${L.id}_${year}.tif`;
+      const path = `${Pr.ds}/v2027.0/${L.id}/${file}`;
       h += `<div class="lyr">
-        <span class="id">${id}</span>
+        <span class="id">${L.id}</span>
         <span class="nm">${L.nm}</span>
         <p class="ds">${L.ds}</p>
         <span class="units">${L.u}</span>
         <div class="acts">`;
-      if(avail){
-        h += `<a class="btnv" target="_blank" rel="noopener" href="${viewerUrl(cog, L.cm, L.rs, nodata)}">View ${label} &#8599;</a>
-              <a class="btns" target="_blank" rel="noopener" href="${BROWSE + dir + "/" + file}">File &#8599;</a>`;
+      if(exists(L, P, year)){
+        const label = L.static ? "static" : String(year);
+        h += `<a class="btnv" target="_blank" rel="noopener" href="${viewerUrl(HTTP + path, L.cm, L.rs, nodata)}">View ${label} &#8599;</a>
+              <a class="btns" target="_blank" rel="noopener" href="${BROWSE + path}">File &#8599;</a>`;
       } else {
-        h += `<span class="na">Not produced for ${year} &mdash; disturbance covers 1986&ndash;2024</span>`;
+        h += `<span class="na">No ${year} file for this layer</span>`;
       }
       h += `</div></div>`;
     }
@@ -271,16 +302,24 @@ function render(year){
   }
 }
 
-const slider = document.getElementById("yr");
-const out    = document.getElementById("yrOut");
-function sync(){ out.textContent = slider.value; render(parseInt(slider.value,10)); }
-slider.addEventListener("input", () => { out.textContent = slider.value; });
-slider.addEventListener("change", sync);
-sync();
+let P = "ca";
+const slider = document.getElementById("yr"), out = document.getElementById("yrOut");
+function year(){ return PRODUCTS[P].years[parseInt(slider.value, 10)]; }
+function setProduct(p){
+  P = p;
+  const Pr = PRODUCTS[P];
+  document.querySelectorAll(".prodtabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === P)));
+  slider.max = Pr.years.length - 1;
+  slider.value = Pr.years.indexOf(Pr.def);
+  document.getElementById("yrLab").textContent = Pr.ylab;
+  document.getElementById("yrHint").innerHTML = Pr.hint;
+  out.textContent = year();
+  render(P, year());
+}
+document.querySelectorAll(".prodtabs button").forEach(b => b.addEventListener("click", () => setProduct(b.dataset.p)));
+slider.addEventListener("input", () => { out.textContent = year(); });
+slider.addEventListener("change", () => render(P, year()));
+setProduct(location.hash === "#conus" ? "conus" : location.hash === "#global" ? "global" : "ca");
 </script>
 </body>
 </html>
-
-
-
-

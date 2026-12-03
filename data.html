@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -88,51 +88,16 @@
   footer a{color:var(--link)}
   footer .row{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org/",
-  "@type": "Dataset",
-  "name": "The Wildland Almanac - California",
-  "alternateName": "Wildland Almanac CA (v2026.1)",
-  "description": "A 30 m Landsat-derived data cube of California wildland ecosystem properties across forests, shrublands, and grasslands, water years 1985–2025. Twenty-one layers in six themes: vegetation cover and structure, hydrology, fire hazard and behavior, carbon, drought-driven tree-dieoff risk, and disturbance severity. Reconciled through a single consistent pipeline; distributed as Cloud-Optimized GeoTIFFs with a STAC catalog.",
-  "url": "https://wildlandalmanac.org/",
-  "sameAs": "https://source.coop/wildland-almanac/california",
-  "version": "v2026.1",
-  "keywords": ["wildland","ecosystem","California","Landsat","remote sensing","vegetation","fire hazard","biomass","hydrology","disturbance","canopy height","30m","time series","Cloud-Optimized GeoTIFF","STAC"],
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "isAccessibleForFree": true,
-  "creator": {
-    "@type": "Organization",
-    "name": "The Wildland Almanac, University of California, Irvine",
-    "url": "https://wildlandalmanac.org/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Source Cooperative",
-    "url": "https://source.coop/wildland-almanac/california"
-  },
-  "includedInDataCatalog": {
-    "@type": "DataCatalog",
-    "name": "Source Cooperative",
-    "url": "https://source.coop/wildland-almanac/california"
-  },
-  "spatialCoverage": {
-    "@type": "Place",
-    "name": "California, USA",
-    "geo": {
-      "@type": "GeoShape",
-      "box": "32.5 -124.5 42.1 -114.1"
-    }
-  },
-  "temporalCoverage": "1985-10-01/2025-09-30",
-  "variableMeasured": ["tree cover fraction","shrub cover fraction","herbaceous cover fraction","bare ground fraction","canopy height","evapotranspiration under fixed precipitation","evapotranspiration under observed precipitation","soil moisture","soil moisture fraction","runoff","runoff under fixed precipitation","fire behavior fuel model","flame length","rate of spread","relative burn probability","aboveground biomass","gross primary production","tree-dieoff vulnerability under observed precipitation","tree-dieoff vulnerability under fixed precipitation","disturbance severity"],
-  "distribution": {
-    "@type": "DataDownload",
-    "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized",
-    "contentUrl": "https://data.source.coop/wildland-almanac/california/v2026.1/"
-  }
-}
-</script>
+<style>
+  .tiers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:860px){.tiers.three{grid-template-columns:minmax(0,1fr)}}
+  .tier .status.arch{background:#efece6;color:#6a6a6a}
+  table.gl{border-collapse:collapse;width:100%;max-width:900px;font-size:14.5px;margin:6px 0 14px}
+  table.gl th{text-align:left;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line-strong)}
+  table.gl td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+  table.gl td:first-child{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap}
+  @media(max-width:640px){table.gl td:first-child{white-space:normal}}
+</style>
 </head>
 <body>
 
@@ -142,6 +107,7 @@
     <nav class="nav">
       <a href="#" class="here">The Data</a>
       <a href="explore.html">Every Layer</a>
+      <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
       <a href="about.html">About</a>
@@ -157,52 +123,56 @@
 <div class="pagehead">
   <div class="wrap">
     <h1>The data</h1>
-    <p class="lede">Twenty-one biophysical properties, grouped into six themes, mapped annually from the Landsat record at 30 m. The layers are derived with a single, cross-consistent pipeline to produce an internally consistent data cube. Further details are in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation.pdf">documentation PDF</a>; for how each layer compares against independent reference data, see the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">quality benchmarks PDF</a>. Both are on Source Cooperative.</p>
+    <p class="lede">Release 2027.0 has three products: the contiguous U.S. and California at 30&nbsp;m from Landsat, and the world at 500&nbsp;m from MODIS. Within each, every property is derived by one pipeline on one grid, so the layers can be used together as a single stack. This page lists every layer, its units and years, and what to know before analysis. Each product's README and documentation PDF sit at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>; those for release 2027.0 are being prepared, and until they are posted this page is the reference.</p>
     <div class="specs">
-      <span><b>21</b>&nbsp;properties</span>
-      <span><b>6</b>&nbsp;themes</span>
-      <span><b>41</b>&nbsp;water years</span>
-      <span>1985–2025</span>
-      <span><b>30&nbsp;m</b></span>
-      <span>EPSG:5070</span>
+      <span><b>3</b>&nbsp;products</span>
+      <span><b>30&nbsp;m</b>&nbsp;+&nbsp;<b>500&nbsp;m</b></span>
+      <span>1985–2026</span>
       <span>COG</span>
+      <span>CC&nbsp;BY</span>
     </div>
   </div>
 </div>
 
-<!-- coverage and tiers -->
+<!-- products -->
 <section class="block">
   <div class="wrap">
-    <h2>Coverage</h2>
-    <p class="sec-lede">The Almanac is published in two forms that differ in spatial extent and temporal resolution. California includes all years 1985-2025; CONUS includes 1990, 2000, 2010, 2020 and 2024. Both are released.</p>
-    <div class="tiers">
+    <h2>Products</h2>
+    <p class="sec-lede">The two 30&nbsp;m products come from one national run on the same grid: California is cut from it and published for every year, the contiguous U.S. as snapshots. Layer names match across all three products where the quantities match.</p>
+    <div class="tiers three">
       <div class="tier">
-        <span class="status live">Released · v2026.1</span>
-        <h3>Wildland Almanac - California</h3>
-        <p>All 21 properties, water years 1985–2025, statewide at 30&nbsp;m. The full stack, openly available now. <a href="use.html">How to access →</a></p>
+        <span class="status live">Current · v2027.0</span>
+        <h3>CONUS &middot; 30&nbsp;m</h3>
+        <p>24 properties for water years 1990, 2000, 2010, 2020, 2025 and 2026; disturbance summed over the periods between them. 142 files, about 1.5&nbsp;TB. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data &#8599;</a></p>
       </div>
       <div class="tier">
-        <span class="status live">Released · v2026.1</span>
-        <h3>Wildland Almanac - CONUS</h3>
-        <p>Conterminous U.S. coverage, applying the same code nationally - 17 properties for water years 1990, 2000, 2010, 2020, and 2024, now on Source Cooperative. Disturbance is reported cumulatively between snapshots (rather than annually as in California) and the mask is water-only. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data →</a></p>
+        <span class="status live">Current · v2027.0</span>
+        <h3>California &middot; 30&nbsp;m</h3>
+        <p>26 properties for every water year 1985&ndash;2026, including the two tree die-off risk layers. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
+      </div>
+      <div class="tier">
+        <span class="status live">Current · v2027.0</span>
+        <h3>Global &middot; 500&nbsp;m</h3>
+        <p>17 properties for every calendar year 2003&ndash;2025. 327 files, about 250&nbsp;GB. A first global release: see <a href="#global">its notes</a>. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
       </div>
     </div>
-    <div class="note warn"><b>California and CONUS are not yet on the same layer roster.</b> The California release was revised in August 2026: five water and dieoff layers were renamed to the <code>FixedPrecip</code> / <code>ObservedPrecip</code> convention, the two FlamMap fire layers were replaced by three ELMFIRE ones, and canopy height became a standalone layer. <b>CONUS still carries the earlier names</b> (<code>WaterFlux_AETmax</code>, <code>WaterFlux_AETrealized</code>, <code>WaterFlux_PminusETmax_SPI0</code>, <code>Fire_FL</code>, <code>Fire_ROS</code>) and does not include the dieoff or canopy-height layers. The layer descriptions on this page describe <b>California</b>. CONUS will be rebuilt onto the California vocabulary in a future release; until then, read the <a href="https://source.coop/wildland-almanac/conus">CONUS README</a> for its own roster.</div>
+    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 &mdash; California every year 1985&ndash;2025 (21 properties) and CONUS for 1990&ndash;2024 snapshots (17 properties, an older set of layer names) &mdash; remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>
   </div>
 </section>
 
 <!-- how to read these -->
 <section class="block">
   <div class="wrap">
-    <h2>How to read the layer specs</h2>
-    <p class="sec-lede">Units, period (temporal aggregation), and notes on method and intended use are listed for each of the 21 properties below. Most layers are single-band <code>int16</code> with a no-data value of <code>−9999</code>. Water years run October-September.</p>
+    <h2>The 30&nbsp;m layers</h2>
+    <p class="sec-lede">The same layers make up CONUS and California, except where marked. Units, period and use are listed for each. Most layers are single-band <code>int16</code> with a no-data value of <code>−9999</code>. Water years run October&ndash;September; file names carry the water year, so <code>…_2025.tif</code> is October 2024 to September 2025.</p>
     <div class="index">
       <a href="#veg">Vegetation &amp; structure (5)</a>
-      <a href="#hydro">Hydrology (6)</a>
-      <a href="#fire">Fire hazard &amp; behavior (4)</a>
-      <a href="#carbon">Carbon (2)</a>
-      <a href="#dieoff">Dieoff risk (2)</a>
+      <a href="#carbon">Carbon (6)</a>
+      <a href="#hydro">Water (6)</a>
+      <a href="#fire">Fire (5)</a>
+      <a href="#dieoff">Tree die-off risk (2, California)</a>
       <a href="#disturb">Disturbance (2)</a>
+      <a href="#global">Global 500 m (17)</a>
     </div>
   </div>
 </section>
@@ -215,11 +185,11 @@
     <div class="layer">
       <div class="head">
         <span class="id">Veg_TreeFrac · Veg_ShrubFrac · Veg_HerbFrac · Veg_BareFrac</span>
-        <span class="units"><b>units</b> fractional cover ×10,000 &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
+        <span class="units"><b>units</b> % ×100 (0–10,000) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
       </div>
       <div class="body">
-        Fractional cover of tree, shrub, herbaceous, and bare. The four layers sum to 10,000 at each valid pixel - a Veg_TreeFrac of 9,000 means trees account for 90% of cover. All cover is viewed from above; lower strata hidden beneath the canopy are not counted.
-        <div class="meta"><b>Method:</b> XGBoost on synthetic Landsat imagery (<a href="https://github.com/GERSL">COLD / CCDC</a>), trained on <a href="https://rangelands.app/">RAP</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS</a> data.</div>
+        Fractional cover of tree, shrub, herbaceous, and bare ground, viewed from above: a Veg_TreeFrac of 9,000 means trees cover 90% of the pixel. Lower strata hidden beneath the canopy are not counted. The four covers are mapped separately and need not sum to exactly 10,000; a small share of pixels (≤ 0.5%) fall outside 0–10,000, some at the int16 limits of ±32,767 &mdash; clip to 0–10,000 before use.
+        <div class="meta"><b>Made with:</b> machine learning on each pixel's Landsat record, modelled with <a href="https://github.com/GERSL">COLD / CCDC</a>; trained on <a href="https://rangelands.app/">RAP</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS Tree Canopy Cover</a>.</div>
       </div>
     </div>
 
@@ -229,150 +199,59 @@
         <span class="units"><b>units</b> centimeters (areal mean) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
       </div>
       <div class="body">
-        <b>Areal-mean</b> canopy height: a straight arithmetic mean across the 900 one-metre sub-pixels of an airborne-lidar canopy height model, gaps and bare ground included. <b>A pixel that is half closed canopy at 20&nbsp;m and half bare ground has an areal-mean height near 10&nbsp;m.</b> This is the height to use for vegetation structure, biomass allometry and change analysis, and it is the height the Carbon_AGB calibration and the dieoff layers are built on. See the note below — it is not the same quantity as the <code>CH</code> band of Fire_LCP.
-        <div class="meta"><b>Method:</b> XGBoost on synthetic Landsat, trained on the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">ALS canopy-height data</a> of Allred et al. (2025).</div>
+        <b>Areal-mean</b> canopy height: the mean over the whole 30 m pixel, gaps and bare ground included. <b>A pixel that is half closed canopy at 20&nbsp;m and half bare ground has an areal-mean height near 10&nbsp;m.</b> This is the height for vegetation structure, biomass and change analysis. It is not a stand or top height (the global product's canopy height is a top height). A few values fall slightly below zero; treat them as zero.
+        <div class="meta"><b>Made with:</b> machine learning on the Landsat record, trained on the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">airborne-lidar canopy height</a> of Allred et al. (2025).</div>
       </div>
     </div>
-
-    <div class="note"><b>Two canopy heights, and how to choose.</b> Canopy height is published <b>twice, under two different definitions</b>. <code>Veg_CanopyHt</code> is the <b>areal mean</b> - the average over the entire 30 m pixel including gaps and bare ground, in centimeters. The <code>CH</code> band of <a href="#fire">Fire_LCP</a> is a <b>stand height</b> - an estimate of the height of the taller trees in the pixel, in decimeters, which is what a fire model needs: fire models carry canopy openness separately through canopy cover, so a gap-diluted mean would count openness twice and under-shelter the surface fuels. The two differ by roughly <b>2-6×</b> on the same ground, with the largest divergence at low canopy cover. Use <code>Veg_CanopyHt</code> for structure, biomass and change; use the Fire_LCP <code>CH</code> band for fire modeling. They are not interchangeable and should not be compared directly.</div>
-  </div>
-</section>
-
-<!-- HYDROLOGY -->
-<section class="theme" id="hydro">
-  <div class="wrap">
-    <h2>Hydrology <span class="count">6 layers</span></h2>
-
-    <div class="note"><b><code>ObservedPrecip</code> and <code>FixedPrecip</code>, and how to choose.</b> The water and dieoff properties come in two forms. The <b><code>ObservedPrecip</code></b> layers use the precipitation that actually fell, and answer what conditions <i>were</i> in a particular year - these are the ones to compare against independent observations such as stream gauges. The <b><code>FixedPrecip</code></b> layers hold precipitation at a reference so that variation in space and time comes from the <i>vegetation alone</i> - these are the ones for tracking change caused by management, fire or regrowth. The reference differs by layer: <code>WaterFlux_AET_FixedPrecip</code> holds precipitation non-limiting, <code>WaterFlux_Runoff_FixedPrecip</code> holds it at the long-term mean (SPI-48 = 0), and <code>Vulner_TreeDieoff_FixedPrecip</code> holds it at severe drought (SPI-48 = −2).</div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">WaterFlux_AET_FixedPrecip</span>
-        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year; precipitation held non-limiting</span>
-      </div>
-      <div class="body">
-        Evapotranspiration if water were never limiting, given the observed vegetation structure. Depends on structure, not year-to-year precipitation, so its series is more stable than the observed-precipitation layer - useful for isolating the hydrologic effect of vegetation change (management, fire, regrowth). <i>Formerly published as <code>WaterFlux_AETmax</code>.</i>
-        <div class="meta"><b>Method:</b> regressions on <a href="https://ameriflux.lbl.gov/">AmeriFlux</a> observations, monthly Landsat, and <a href="https://prism.oregonstate.edu/">PRISM</a> meteorology.</div>
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">WaterFlux_AET_ObservedPrecip</span>
-        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
-      </div>
-      <div class="body">
-        Best estimate of evapotranspiration that actually occurred, accounting for both vegetation structure and the precipitation that fell. Always ≤ the fixed-precipitation layer; equal in wet years, lower in dry years. Can be compared to independent observations of gauged runoff. <i>Formerly published as <code>WaterFlux_AETrealized</code>.</i>
-        <div class="meta"><b>Method:</b> as above, with a precipitation-limited monthly water balance.</div>
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">WaterFlux_Soilmoisture</span>
-        <span class="units"><b>units</b> mm water-equivalent, full rooting zone &nbsp;·&nbsp; <b>period</b> end of water year (Sep)</span>
-      </div>
-      <div class="body">
-        End-of-water-year soil moisture, from the same monthly water balance that produces WaterFlux_AET_ObservedPrecip and WaterFlux_Runoff. Potentially useful for diagnosing plant-water stress, the controls on water yield, and live fuel moisture.
-      </div>
-    </div>
-    <div class="layer">
-      <div class="head">
-        <span class="id">WaterFlux_SoilmoistureFrac</span>
-        <span class="units"><b>units</b> fraction of max rooting-zone storage ×10,000 (0–10,000) &nbsp;·&nbsp; <b>period</b> end of water year (Sep)</span>
-      </div>
-      <div class="body">
-        End-of-water-year soil moisture as a fraction of the maximum rooting-zone storage: 10,000 is a full soil column at the seasonal low point, lower values are progressively drier. Normalizes for differences in storage capacity between pixels, which the absolute WaterFlux_Soilmoisture layer does not.
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">WaterFlux_Runoff</span>
-        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
-      </div>
-      <div class="body">
-        Best estimate of annual discharge (surface runoff plus subsurface percolation) calculated as precipitation minus WaterFlux_AET_ObservedPrecip within the monthly water balance.
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">WaterFlux_Runoff_FixedPrecip</span>
-        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, precip fixed at long-term mean (SPI-48 = 0)</span>
-      </div>
-      <div class="body">
-        Annual discharge predicted for an average-precipitation year (48-month SPI = 0), computed from the fixed-precipitation AET and the long-term-mean precipitation with no net soil-moisture change. Precipitation is held constant, so the layer isolates how vegetation density alone affects water yield. <i>Formerly published as <code>WaterFlux_PminusETmax_SPI0</code>.</i>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FIRE -->
-<section class="theme" id="fire">
-  <div class="wrap">
-    <h2>Fire hazard &amp; behavior <span class="count">4 layers</span></h2>
-
-    <div class="note"><b>The fire layers are the fuels equivalent of <code>FixedPrecip</code>.</b> Flame length and rate of spread use the <i>same</i> ensemble of 240 weather scenarios in every year; burn probability uses that same ensemble <i>and</i> the same ignition locations, seeding and threading, so nothing random varies between years. The fire models are not tuned over time or space. <b>These layers therefore change from year to year for one reason only: the fuels changed.</b> That is what makes them usable for tracking the effect of management, fire and regrowth — and it is also why they are not forecasts for any particular fire season.</div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">Fire_LCP</span>
-        <span class="units"><b>units</b> 8 single-band Int32 COGs (FARSITE/FlamMap landscape) &nbsp;·&nbsp; <b>period</b> bands 4–8 annual; bands 1–3 static</span>
-      </div>
-      <div class="body">
-        The components of a FARSITE/FlamMap landscape for fire-behavior models such as <a href="https://research.fs.usda.gov/firelab/projects/flammap">FlamMap</a>, delivered as eight single-band COGs rather than one multi-band file (five vary per year, three are static). The bands, in LCP order: <b>(1)</b> elevation m, <b>(2)</b> slope deg, <b>(3)</b> aspect deg, <b>(4)</b> fuel model (Scott &amp; Burgan FBFM40, categorical), <b>(5)</b> canopy cover %, <b>(6)</b> canopy height dm, <b>(7)</b> canopy base height dm, <b>(8)</b> canopy bulk density kg/m³×100. Bands 1-3 are reprojected directly from <a href="https://landfire.gov/fuel">LANDFIRE</a>; band 4 is from LightGBM; bands 5-8 from XGBoost/LightGBM predictions drawing on LANDFIRE and on internally processed observations such as the canopy cover described above. Clip and stack the bands to assemble a landscape for an area of interest - see the <a href="use.html#lcp">Use page</a> for the recipe. <b>To convert to SI:</b> divide <code>CH</code> and <code>CBH</code> by 10 for metres, and <code>CBD</code> by 100 for kg/m&sup3;; elevation, slope, aspect and canopy cover are already in their stated units. Band 6 is a <b>stand height</b>, not an areal mean.
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">Fire_ELMFire_FL</span>
-        <span class="units"><b>units</b> meters ×100 &nbsp;·&nbsp; <b>period</b> annual fuels, frequency-weighted across 240 weather scenarios</span>
-      </div>
-      <div class="body">
-        Characteristic flame length, computed with <a href="https://elmfire.io/">ELMFIRE</a> in pixel-local mode over each year's Fire_LCP. Rather than one fixed weather condition, the layer weights 240 weather scenarios by how often each occurs, so it reflects the fire behavior a pixel can be expected to support across the weather it actually experiences.
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">Fire_ELMFire_ROS</span>
-        <span class="units"><b>units</b> (m/min) ×100 &nbsp;·&nbsp; <b>period</b> annual fuels, frequency-weighted across 240 weather scenarios</span>
-      </div>
-      <div class="body">
-        Characteristic rate of spread, from the same ELMFIRE runs as Fire_ELMFire_FL; the same interpretation applies.
-      </div>
-    </div>
-
-    <div class="layer">
-      <div class="head">
-        <span class="id">Fire_ELMFire_BurnProbabilityRelative</span>
-        <span class="units"><b>units</b> relative BP × 1,000,000 (int16) &nbsp;·&nbsp; <b>period</b> annual fuels; simulated fire growth &nbsp;·&nbsp; <b>native</b> 120 m, delivered on the 30 m grid</span>
-      </div>
-      <div class="body">
-        The fraction of simulated fires that reached each pixel, from ELMFIRE in level-set (fire-growth) mode. Roughly 500,000 ignitions are drawn uniformly over each simulation domain (30&nbsp;km-buffered USGS ARD tiles) and grown under a weather scenario drawn and weighted from the local climate distribution, with initial and extended suppression. This captures exposure from fire arriving <i>from elsewhere</i>, which the pixel-local flame-length and spread-rate layers cannot. The int16 ceiling of 32,767 corresponds to a relative burn probability of 0.032767. See the caveat below before using it.
-      </div>
-    </div>
-
-    <div class="note warn"><b>Relative burn probability is not an annual probability.</b> The magnitude of <code>Fire_ELMFire_BurnProbabilityRelative</code> is set by the number of simulated ignitions - a modeling choice, not a property of the landscape. It is comparable <b>across space and across years within this dataset</b>, and it is <b>not</b> a probability of burning in a given year: do not read 0.0005 as a 0.05% annual chance. The layer is calibrated so that simulated burned-area shares by fuel class match the FPA-FOD observed record; the absolute rate is not calibrated.</div>
-
-    <div class="note"><b>The FlamMap layers have been withdrawn.</b> Earlier releases carried <code>Fire_FL</code> and <code>Fire_ROS</code>, computed with FlamMap under a single fixed weather condition (20 mph uphill wind, constant dry fuel moistures). They have been replaced by the three ELMFIRE layers above, which weight across the observed weather distribution rather than assuming one scenario. The old layers are no longer published for California; they remain in the CONUS release pending its rebuild.</div>
   </div>
 </section>
 
 <!-- CARBON -->
 <section class="theme" id="carbon">
   <div class="wrap">
-    <h2>Carbon <span class="count">2 layers</span></h2>
+    <h2>Carbon <span class="count">6 layers</span></h2>
+
+    <div class="note"><b>Two biomass layers, for two jobs.</b> <code>Carbon_AGB</code> maps each year's biomass <i>level</i> and its spatial pattern. <code>Carbon_AGBflux</code> is a biomass-<i>change</i> record that follows each pixel through time. Use <code>Carbon_AGB</code> for where biomass is, and the change record for how it changed: <b>do not difference two years of Carbon_AGB to measure change</b>. The two differ in level by design: at forest-inventory plots, the change record reads about 1.14 times the measured biomass and Carbon_AGB about 0.86 times. <code>Carbon_AGBguide</code> says which record suits a pixel and year.</div>
 
     <div class="layer">
       <div class="head">
         <span class="id">Carbon_AGB</span>
-        <span class="units"><b>units</b> metric tons / hectare (total mass, not C) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
+        <span class="units"><b>units</b> Mg/ha, dry mass (not carbon) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
       </div>
       <div class="body">
-        Aboveground live biomass, mainly tree; total mass, not carbon. A hybrid product combining <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">FIA plot observations</a> with internally processed remote sensing such as the canopy height, co-registered into the Almanac stack. Useful for nature-based-solutions accounting and biomass-dynamics tracking. <b>Caveat:</b> comparison against plot inventories shows Carbon_AGB may underestimate both absolute biomass and year-to-year increments in <b>high-AGB stands</b> — see <a href="bench-agb.html">the AGB benchmarks</a> before using it for regional accumulation accounting.
+        Aboveground live biomass, mainly tree: total dry mass, not carbon (carbon is about half). The layer for biomass level and pattern. Comparison against plot inventories shows it may underestimate biomass in the highest-biomass stands.
+        <div class="meta"><b>Made with:</b> the Almanac's canopy height and cover, calibrated to <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">Forest Inventory and Analysis (FIA)</a> plots.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGBflux</span>
+        <span class="units"><b>units</b> Mg/ha ×10 &nbsp;·&nbsp; <b>period</b> annual, 1985–2026</span>
+      </div>
+      <div class="body">
+        The biomass-change record: each pixel's aboveground biomass carried forward year by year, with growth added and natural die-off and disturbance losses taken away. The layer to use for biomass change over time. Divide by 10 for Mg/ha.
+        <div class="meta"><b>Made with:</b> growth and mortality informed by repeat measurements on FIA plots, and the disturbances detected in the Landsat record.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGBgrowth · Carbon_AGBloss</span>
+        <span class="units"><b>units</b> Mg/ha/yr ×100 &nbsp;·&nbsp; <b>period</b> annual, 1986–2026</span>
+      </div>
+      <div class="body">
+        The two gradual terms of the change record: gross annual growth, and annual natural die-off (background mortality, not fire or harvest). Divide by 100 for Mg/ha/yr. <code>Carbon_AGBloss</code> is not the same thing as the tree die-off <i>risk</i> layers below.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGBguide</span>
+        <span class="units"><b>units</b> class code (byte; no-data 255) &nbsp;·&nbsp; <b>period</b> annual, 1985–2026</span>
+      </div>
+      <div class="body">
+        Which biomass-change record suits each pixel and year: <code>0</code> either, <code>1</code> the change in Carbon_AGB, <code>2</code> Carbon_AGBflux.
       </div>
     </div>
 
@@ -382,66 +261,187 @@
         <span class="units"><b>units</b> g&nbsp;C / m² / yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
       </div>
       <div class="body">
-        Annual gross primary production (mass of carbon). Derived from NIRv, flux-tower regressions, and PRISM datasets. The layer to reach for when you need productivity patterns or the climatic and vegetation controls on carbon uptake.
+        Annual gross primary production, the carbon taken up by photosynthesis. The layer for productivity patterns and the climatic and vegetation controls on carbon uptake.
+        <div class="meta"><b>Made with:</b> the Almanac's carbon and water-balance model, driven by the Landsat vegetation record and <a href="https://prism.oregonstate.edu/">PRISM</a> weather and calibrated against <a href="https://ameriflux.lbl.gov/">AmeriFlux</a> flux towers.</div>
       </div>
     </div>
+
+    <div class="note warn"><b>A known step in the change record.</b> <code>Carbon_AGBgrowth</code>, and with it the change record, steps up at some state lines where forest-inventory regions meet (for example Missouri–Arkansas and Ohio–Kentucky). A repair is planned for a later release; read biomass change across those lines with care.</div>
+  </div>
+</section>
+
+<!-- WATER -->
+<section class="theme" id="hydro">
+  <div class="wrap">
+    <h2>Water <span class="count">6 layers</span></h2>
+
+    <div class="note"><b><code>ObservedPrecip</code> and <code>FixedPrecip</code>, and how to choose.</b> The water and die-off properties come in two forms. The <b><code>ObservedPrecip</code></b> layers use the precipitation that actually fell, and answer what conditions <i>were</i> in a particular year &mdash; these are the ones to compare against independent observations such as stream gauges. The <b><code>FixedPrecip</code></b> layers hold precipitation at a reference so that variation in space and time comes from the <i>vegetation alone</i> &mdash; these are the ones for tracking change caused by management, fire or regrowth. The reference differs by layer: <code>WaterFlux_AET_FixedPrecip</code> holds precipitation non-limiting, <code>WaterFlux_Runoff_FixedPrecip</code> holds it at the long-term mean (48-month SPI = 0), and <code>Vulner_TreeDieoff_FixedPrecip</code> holds it at a severe drought (48-month SPI = −2).</div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_AET_FixedPrecip</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year; precipitation non-limiting</span>
+      </div>
+      <div class="body">
+        Evapotranspiration if water were never limiting, given the observed vegetation. It depends on the vegetation, not on year-to-year rainfall, so its series isolates the hydrologic effect of vegetation change (management, fire, regrowth).
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_AET_ObservedPrecip</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
+      </div>
+      <div class="body">
+        Best estimate of the evapotranspiration that actually occurred, given both the vegetation and the precipitation that fell. Always ≤ the fixed-precipitation layer; equal in wet years, lower in dry ones.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_Runoff</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
+      </div>
+      <div class="body">
+        Best estimate of the water leaving the rooting zone each year: surface runoff plus deep drainage. Comparable with gauged streamflow over whole basins.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_Runoff_FixedPrecip</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual; precipitation at the long-term mean</span>
+      </div>
+      <div class="body">
+        Water yield in an average-precipitation year: long-term mean precipitation minus the fixed-precipitation evapotranspiration. It isolates how vegetation alone affects water yield, and it is negative where the vegetation's water demand exceeds average precipitation.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_Soilmoisture · WaterFlux_SoilmoistureFrac</span>
+        <span class="units"><b>units</b> mm (rooting zone) · fraction of maximum storage ×10,000 &nbsp;·&nbsp; <b>period</b> end of water year (September)</span>
+      </div>
+      <div class="body">
+        End-of-water-year soil moisture over the rooting zone, absolute and as a fraction of the maximum storage (10,000 is a full column at the seasonal low point). The fraction normalizes for differences in storage capacity between pixels. Useful for plant-water stress and the controls on water yield.
+      </div>
+    </div>
+    <p class="sec-lede" style="margin-top:6px"><b>Made with:</b> the Almanac's monthly carbon and water-balance model, driven by the Landsat vegetation record and <a href="https://prism.oregonstate.edu/">PRISM</a> weather and calibrated against <a href="https://ameriflux.lbl.gov/">AmeriFlux</a> flux towers.</p>
+  </div>
+</section>
+
+<!-- FIRE -->
+<section class="theme" id="fire">
+  <div class="wrap">
+    <h2>Fire <span class="count">5 layers</span></h2>
+    <p class="sec-lede" style="margin-bottom:8px">New in release 2027.0. How likely a pixel is to burn in a large wildfire, and how severe the fire is likely to be if it does. The fire layers carry their own year convention: each file is keyed to its <b>landscape year</b>, so the 2020 file is built on the 2020 landscape and gives the outlook for the 2021 fire season.</p>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Fire_BurnProb · Fire_BurnProbStandReplacing</span>
+        <span class="units"><b>units</b> annual probability ×100,000 (500 = 0.5% per year)</span>
+      </div>
+      <div class="body">
+        The yearly probability that the pixel burns in a large wildfire, and in a stand-replacing one. Pixels without burnable vegetation are 0. Landscapes that are mostly not burnable (farmland, towns) were not modelled and are no-data: about 4% of California's mapped area and 1.5% of CONUS's. The stand-replacing layer is no-data where tree cover is under 5%.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Fire_SeverityStandReplacing · Fire_SeverityTreeLoss · Fire_SeverityMTBSHigh</span>
+        <span class="units"><b>units</b> ×10,000 &nbsp;·&nbsp; <b>conditional on burning</b></span>
+      </div>
+      <div class="body">
+        If the pixel burns: the probability that the fire is stand-replacing (relative tree-cover loss above 75%); the expected relative loss of tree cover (10,000 = total loss); and the probability of MTBS high severity. The first two are no-data where tree cover the year before is under 5%; the MTBS layer is mapped everywhere in the mask.
+        <div class="meta"><b>Made with:</b> machine learning that learns where large wildfires burned (<a href="https://www.mtbs.gov/">MTBS</a> perimeters) and how severely (MTBS severity and the Almanac's own tree-cover loss) from each year's landscape: vegetation cover, canopy height and biomass, recent disturbance and burn history, terrain, and long-term climate (PRISM normals). Every score is on fires the models did not see.</div>
+      </div>
+    </div>
+
+    <div class="note warn"><b>Things to know about the fire layers.</b> (1) They are long-run levels, not a seasonal forecast: they carry no weather beyond climate normals, and change between years is landscape change. (2) Each past year's map comes from a model trained without that year's fires, so the California annual stack changes model between blocks of years &mdash; for burn probability between landscape years 2004–05, 2009–10, 2014–15, 2019–20 and 2023–24 (and 1994–95, 1999–2000 in the early years); for severity between 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24. Read change across a boundary as partly a change of model. (3) Burn probability targets large fires mapped by MTBS (generally 1,000 acres and up in the West, 500 in the East). (4) The late-1980s maps see a shortened fire history and run somewhat high. (5) Unlike the v2026.1 fire layers, no-data here is <code>−9999</code>, not 0.</div>
   </div>
 </section>
 
 <!-- DIEOFF -->
 <section class="theme" id="dieoff">
   <div class="wrap">
-    <h2>Forest dieoff risk <span class="count">2 layers</span></h2>
+    <h2>Tree die-off risk <span class="count">2 layers · California</span></h2>
+    <p class="sec-lede" style="margin-bottom:8px">Posted for California, every year 1985&ndash;2026. Not posted for CONUS in 2027.0.</p>
 
     <div class="layer">
       <div class="head">
         <span class="id">Vulner_TreeDieoff_ObservedPrecip</span>
-        <span class="units"><b>units</b> unitless index, 0&ndash;32,767 (int16) &nbsp;·&nbsp; <b>period</b> rolling four-water-year deficit</span>
+        <span class="units"><b>units</b> unitless index (int16) &nbsp;·&nbsp; <b>period</b> rolling four-water-year deficit</span>
       </div>
       <div class="body">
-        <b>&ldquo;Is dieoff likely here, now?&rdquo;</b> Canopy height multiplied by the rectified four-water-year cumulative water deficit, using the precipitation that actually fell. Varies with both vegetation and recent drought, which makes it the layer for predicting which pixels are most at risk <i>in a given year</i>, and the one to compare against independent observations such as aerial dieoff mapping. It is correspondingly poor at isolating the effect of vegetation density, or at showing the benefit of management. Read as a relative index; the units are not interpretable in absolute physical terms.
+        <b>&ldquo;How exposed was this canopy to drought, given the rain that fell?&rdquo;</b> An index of the tree canopy's drought exposure: taller, denser canopies under larger multi-year water deficits score higher. It varies with both vegetation and recent drought. Read it as a relative index; the units are not interpretable in physical terms.
       </div>
     </div>
 
     <div class="layer">
       <div class="head">
         <span class="id">Vulner_TreeDieoff_FixedPrecip</span>
-        <span class="units"><b>units</b> unitless index, 0&ndash;32,767 (int16) &nbsp;·&nbsp; <b>period</b> annual, precip fixed at severe drought (SPI-48 = −2)</span>
+        <span class="units"><b>units</b> unitless index (int16) &nbsp;·&nbsp; <b>period</b> annual; precipitation at a severe drought (48-month SPI = −2)</span>
       </div>
       <div class="body">
-        <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo; &mdash; the planning layer.</b> The same canopy-height × deficit calculation, but with precipitation held at the SPI-48 = −2 climatology rather than what fell. Because the drought is held constant, all variation comes from the vegetation, which makes this the layer for isolating the effect of density and for showing the benefit of management. It is correspondingly poor at predicting which pixels will die off in a particular year. Note this is <i>a</i> specified severe drought, not the worst possible one. <i>Replaces the earlier <code>Vulner_TreeDieoff_SPI-2</code>.</i>
+        <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo; &mdash; the planning layer.</b> The same index with the drought held fixed, so all variation comes from the vegetation: the layer for isolating the effect of stand density and for showing the benefit of management. It is <i>a</i> specified severe drought, not the worst possible one.
       </div>
     </div>
 
-    <div class="note warn"><b>Dieoff spin-up years.</b> <code>Vulner_TreeDieoff_ObservedPrecip</code> uses a rolling four-water-year window that cannot be filled at the start of the record. Water years <b>1985-1988</b> sum the available years and scale to a four-year equivalent (1985 is a single year scaled ×4). They are retained rather than nulled, but they are not comparable with 1989 onward and should be treated as questionable.</div>
+    <div class="note warn"><b>An exposure index, not a mortality map.</b> In tests against aerial-survey maps of where trees died in 2015&ndash;16, the index has shown little skill at ranking which places died. Use it for relative exposure, not to locate mortality. Water years 1985&ndash;1988 are spin-up years for the four-year window and should be treated as questionable.</div>
   </div>
 </section>
 
 <!-- DISTURBANCE -->
 <section class="theme" id="disturb">
   <div class="wrap">
-    <h2>Disturbance severity <span class="count">2 layers</span></h2>
-    <p class="sec-lede" style="margin-bottom:8px">Observed event-based loss at pixels identified as disturbed by COLD. Pixels with no disturbance in a given year are encoded as <code>0</code>; <code>−9999</code> marks pixels outside the study area, masked, or where the pre/post reference is unavailable. Available for water years 1986–2024 - the first and last years of the series cannot be computed.</p>
+    <h2>Disturbance <span class="count">2 layers</span></h2>
+    <p class="sec-lede" style="margin-bottom:8px">Tree cover and biomass lost at disturbances &mdash; fire, harvest, insects, drought and storms &mdash; detected in each pixel's Landsat record (<a href="https://github.com/GERSL">COLD</a>). Positive values are losses; pixels with no disturbance are <code>0</code>.</p>
 
     <div class="layer">
       <div class="head">
-        <span class="id">Disturbance_TreeFrac</span>
-        <span class="units"><b>units</b> Δ fraction ×10,000 (positive = loss) &nbsp;·&nbsp; <b>period</b> event delta</span>
+        <span class="id">Disturbance_TreeFrac · Disturbance_AGB</span>
+        <span class="units"><b>units</b> Δ % ×100 · Δ Mg/ha ×10 (positive = loss) &nbsp;·&nbsp; <b>period</b> California: annual, 1986–2025</span>
       </div>
       <div class="body">
-        Annual loss of tree fractional cover at disturbed pixels. A value of 3,000 means an absolute loss of 30% tree cover (e.g. 40% → 10%). Disturbance timing for some pixels may be attributed to a slightly different year than the actual occurrence - more often, but not always, the following year.
+        California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing can be attributed to a neighbouring year, more often the following one. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
       </div>
     </div>
 
     <div class="layer">
       <div class="head">
-        <span class="id">Disturbance_AGB</span>
-        <span class="units"><b>units</b> Δ tons/ha ×10 (positive = loss) &nbsp;·&nbsp; <b>period</b> event delta</span>
+        <span class="id">Disturbance_TreeFrac_cumulative · Disturbance_AGB_cumulative</span>
+        <span class="units"><b>units</b> as above &nbsp;·&nbsp; <b>period</b> CONUS: summed over 1986–90, 1991–2000, 2001–10, 2011–20, 2021–25</span>
       </div>
       <div class="body">
-        Annual loss of aboveground biomass at disturbed pixels, as the change in Carbon_AGB across pre- and post-disturbance years. Caveats as for Disturbance_TreeFrac. <b>Watch the scaling:</b> Carbon_AGB is stored in tons/ha with no scaling, but Disturbance_AGB is stored at <b>ten times</b> that — divide by 10 before comparing it against a difference you computed yourself from Carbon_AGB.
+        CONUS: the same losses summed over each period between snapshots; the file year is the period's last year (<code>…_cumulative_2010.tif</code> covers 2001–2010). The sums are signed, so a pixel that lost and regained cover within a period nets some of it out. Repeated disturbance (e.g. two harvests) adds up.
       </div>
     </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section class="theme" id="global">
+  <div class="wrap">
+    <h2>Global 500&nbsp;m <span class="count">17 layers</span></h2>
+    <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Each cell's reflectance history (NASA MODIS) is modelled with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are mapped with machine learning trained on GEDI lidar and Copernicus land-cover data, and the carbon and water layers come from the Almanac's carbon and water-balance model, calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the quantities match.</p>
+    <table class="gl">
+      <thead><tr><th>Layer</th><th>Unit (stored as)</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Veg_TreeFrac · ShrubFrac · HerbFrac · BareFrac</td><td>% (% ×100)</td><td>share of the cell covered by trees, shrubs, herbaceous vegetation and bare ground; mapped separately, each clipped to 0–100%</td></tr>
+        <tr><td>Veg_CanopyHt</td><td>m (cm)</td><td>canopy <b>top</b> height: about 5&nbsp;m above the 30&nbsp;m areal mean over the U.S.</td></tr>
+        <tr><td>Carbon_AGB</td><td>Mg/ha</td><td>live aboveground biomass, dry mass</td></tr>
+        <tr><td>Disturbance_Occurrence</td><td>% (0 or 10,000)</td><td>where an abrupt disturbance was detected that year, 2003–2025</td></tr>
+        <tr><td>Disturbance_TreeFrac · Disturbance_AGB</td><td>pp (×100) · Mg/ha (×10)</td><td>tree cover and biomass lost at the disturbance, 2004–2025 (positive = loss)</td></tr>
+        <tr><td>Disturbance_*_cumulative</td><td>as above</td><td>the same, summed over 2004–2010, 2011–2020 and 2021–2025 (files 2010, 2020, 2025)</td></tr>
+        <tr><td>Carbon_GPP</td><td>g C/m²/yr</td><td>gross primary production</td></tr>
+        <tr><td>WaterFlux_AET_ObservedPrecip · _FixedPrecip</td><td>mm/yr</td><td>evapotranspiration that occurred, and if water were never limiting</td></tr>
+        <tr><td>WaterFlux_Runoff</td><td>mm/yr</td><td>water leaving the rooting zone (runoff plus deep drainage)</td></tr>
+        <tr><td>WaterFlux_Soilmoisture</td><td>mm</td><td>rooting-zone water, 12-month mean</td></tr>
+        <tr><td>WaterFlux_MaxDSD</td><td>mm</td><td>largest dry-season drawdown of rooting-zone water: one static map</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn"><b>A first global release: read these before relying on it.</b> (1) <b>2024 and 2025 are provisional</b>: the MODIS satellites are drifting in orbit and their near-infrared signal brightens from 2024, so biomass and productivity rise faster than is plausible at the end of the record. (2) <b>Biomass change is under-estimated</b>: the focus of this release is level, and on undisturbed U.S. inventory plots Carbon_AGB gains about a fifth of the measured growth; use it for change with caution. (3) North of 51.6°&nbsp;N, where GEDI collects no data, height and biomass are extrapolated. (4) Most detected disturbance area is in cells under 10% tree cover (rainfall and cropping swings); combine Disturbance_Occurrence with tree cover or a loss layer to isolate forest disturbance. (5) Every layer is a calendar year, where the 30&nbsp;m products use water years.</div>
+    <div class="note"><b>Grid and mask.</b> Each file covers the whole MODIS grid (43,200 × 86,400 cells of 463.3&nbsp;m, MODIS sinusoidal projection on a sphere; no EPSG code, the WKT is in every file). Vegetation and disturbance layers exclude cells that are mostly cropland, permanent water, snow or ocean (Copernicus LC100, 2019) and cells north of 80°&nbsp;N; carbon and water layers exclude only water and ocean. No-data is <code>−9999</code>.</div>
   </div>
 </section>
 
@@ -449,12 +449,11 @@
 <section class="block">
   <div class="wrap">
     <h2>Before you analyze</h2>
-    <div class="note"><b>Check the benchmarks first.</b> The <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">quality benchmarks PDF</a> sets out, layer by layer, what each was compared against and how well it agreed - the independent reference data, the comparison method, and the result. It is the right place to judge whether a given layer is good enough for what you intend to do with it. Some layers are better constrained than others, and the differences matter.</div>
-    <div class="note warn"><b>v2026.1 stabilized on 29 August 2026 - re-sync if you pulled it earlier.</b> This is the first complete and stable release. Reaching it took several in-place revisions through June and August 2026, the last of which corrected the fire-behavior layers (<code>Fire_ELMFire_FL</code>, <code>Fire_ELMFire_ROS</code>, <code>Fire_ELMFire_BurnProbabilityRelative</code>) and changed their values materially. A copy pulled before 29 August 2026 is not the same data as v2026.1 today; copies pulled on or after that date are current. From here, any change that alters a quantitative result will be published as v2026.2 alongside it.</div>
-    <div class="note warn"><b>Use one release end-to-end.</b> Every annual version reprocesses the full 1985-onward series under one code base, so values for a given year may differ between versions. Do not splice years from different versions in a time-series analysis.</div>
-    <div class="note"><b>Masking.</b> Layers are masked to the California wildland extent. Excluded and set to no-data: open water, ocean and inland, from the LANDFIRE Existing Vegetation Type layer; everything outside California; urban, agricultural, water, barren and unclassified land (CALFIRE FVEG WHR types 0 and 46&ndash;49); and a set of non-target EPA Level-IV ecoregions (the Central Valley and specified deserts). This release drops a vegetation-richness threshold used in earlier CECS products, so slightly more pixels are retained. The mask is not necessarily complete. For landscape-scale statistics (e.g. total biomass over a watershed), treat masked pixels as missing, not zero.</div>
-    <div class="note"><b>Grid.</b> EPSG:5070 (NAD83 / CONUS Albers) at 30&nbsp;m, on the same continental grid as the CONUS release. California is <b>45,000 rows × 30,000 columns</b>, extent &minus;2,415,585, 1,214,805 to &minus;1,515,585, 2,564,805. All layers are co-registered to sub-pixel precision, so the 21 properties can be treated as a single stack. Files are LZW-compressed BigTIFF COGs with overviews — mode resampling for the categorical fuel-model band, nearest for aspect, average for everything else.</div>
-    <div class="note"><b>No-data and recent years.</b> No-data is <code>&minus;9999</code> for most layers, but <code>0</code> for all seven fire layers &mdash; the eight Fire_LCP bands by FARSITE convention, and <code>Fire_ELMFire_FL</code>, <code>_ROS</code> and <code>_BurnProbabilityRelative</code>, in which masked ground is stored as zero rather than as a fill value. On those three, genuinely non-burnable ground inside the mask is also 0, so a zero cannot be distinguished from no-data on the raster alone. Some recent water years are less constrained - WY2023 reflects extreme California snowpack, and WY2025 is subject to refinement in future releases. For year-specific work, compare against nearby years.</div>
+    <div class="note"><b>Check the benchmarks.</b> The <a href="benchmarking.html">Benchmarking</a> pages set out, layer by layer, what each was compared against and how well it agreed. They currently describe California v2026.1; the benchmarks for release 2027.0 are being prepared. Some layers are better constrained than others, and the differences matter for what you can ask of them.</div>
+    <div class="note warn"><b>Use one release end to end.</b> Every release reprocesses the full record under one code base, so values for a given year differ between releases. Do not splice years from different releases in a time-series analysis, and cite the release you used.</div>
+    <div class="note"><b>Masking (30&nbsp;m).</b> Layers are masked to the wildland extent. Set to no-data: open water; land outside the U.S. (and, for California, outside the state); land mapped as cultivated crops or pasture/hay by NLCD in any of five NLCD years; and medium- and high-intensity developed land. Barren land, wetlands and low-intensity developed land are kept. The California mask differs from v2026.1's, which also removed the Central Valley and some desert ecoregions. Water is masked on a single date, so lakes whose level changed (the Great Salt Lake, Goose Lake, Owens Lake) can show spurious change along their shores. Treat masked pixels as missing, not zero.</div>
+    <div class="note"><b>Grid (30&nbsp;m).</b> EPSG:5070 (NAD83 / CONUS Albers), 30&nbsp;m. CONUS is 105,000 rows × 160,000 columns with its upper-left corner at (&minus;2,415,585, 3,314,805); California is 45,000 rows × 30,000 columns at (&minus;2,415,585, 2,564,805), a subset of the same grid. All layers are co-registered and can be treated as one stack. Files are int16 Cloud-Optimized GeoTIFFs with overviews (the biomass guide is byte, no-data 255).</div>
+    <div class="note"><b>Recent years.</b> Water year 2026 is provisional: some of its weather inputs were preliminary when the record was processed, and a few coastal areas are no-data. For year-specific work, compare against nearby years.</div>
   </div>
 </section>
 
@@ -464,7 +463,9 @@
     <h2>License &amp; citation</h2>
     <p class="sec-lede">Released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY)</a>. Free to use, share, and adapt with attribution. Offered as is, with no promise of technical support; please file feedback and reports of errors on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a>.</p>
     <div class="note warn"><b>University of California disclaimer.</b> The University of California ("UC") makes these materials available pursuant to the following disclaimers: the materials are offered "as is"; user assumes any and all risks, of any kind or amount, of using these materials; user shall use the materials only in accordance with law; user releases, waives, discharges and promises not to sue UC, its directors, officers, employees or agents, from liability from any and all claims, including the negligence of UC, resulting in personal injury (including death), accidents or illnesses, property loss, as well as any and all loss of business and/or profit in connection with user's use of the materials; and user shall indemnify and hold UC harmless from any and all claims, actions, suits, procedures, costs, expenses, damages, and liabilities, including attorney's fees, arising out of user's use of the materials and shall reimburse UC for any such incurred expenses, fees or costs. Use of these materials implies user consent to these terms.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac - California (Version v2026.1). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
   </div>
 </section>
 
@@ -479,9 +480,3 @@
 
 </body>
 </html>
-
-
-
-
-
-

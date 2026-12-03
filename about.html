@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -83,46 +83,29 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
-  "@type": "Dataset",
-  "name": "The Wildland Almanac - California",
-  "alternateName": "Wildland Almanac CA (v2026.1)",
-  "description": "A 30 m Landsat-derived data cube of California wildland ecosystem properties across forests, shrublands, and grasslands, water years 1985–2025. Twenty-one layers in six themes: vegetation cover and structure, hydrology, fire hazard and behavior, carbon, drought-driven tree-dieoff risk, and disturbance severity. Reconciled through a single consistent pipeline; distributed as Cloud-Optimized GeoTIFFs with a STAC catalog.",
+  "@type": "DataCatalog",
+  "name": "The Wildland Almanac",
+  "description": "An open record of how forests, shrublands and grasslands change: vegetation cover and structure, carbon, water, fire and disturbance, mapped at 30 m from Landsat for the contiguous United States and California (water years 1985-2026) and at 500 m from MODIS for the world (2003-2025). Release 2027.0, distributed as Cloud-Optimized GeoTIFFs.",
   "url": "https://wildlandalmanac.org/",
-  "sameAs": "https://source.coop/wildland-almanac/california",
-  "version": "v2026.1",
-  "keywords": ["wildland","ecosystem","California","Landsat","remote sensing","vegetation","fire hazard","biomass","hydrology","disturbance","canopy height","30m","time series","Cloud-Optimized GeoTIFF","STAC"],
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "isAccessibleForFree": true,
-  "creator": {
-    "@type": "Organization",
-    "name": "The Wildland Almanac, University of California, Irvine",
-    "url": "https://wildlandalmanac.org/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Source Cooperative",
-    "url": "https://source.coop/wildland-almanac/california"
-  },
-  "includedInDataCatalog": {
-    "@type": "DataCatalog",
-    "name": "Source Cooperative",
-    "url": "https://source.coop/wildland-almanac/california"
-  },
-  "spatialCoverage": {
-    "@type": "Place",
-    "name": "California, USA",
-    "geo": {
-      "@type": "GeoShape",
-      "box": "32.5 -124.5 42.1 -114.1"
-    }
-  },
-  "temporalCoverage": "1985-10-01/2025-09-30",
-  "variableMeasured": ["tree cover fraction","shrub cover fraction","herbaceous cover fraction","bare ground fraction","canopy height","evapotranspiration under fixed precipitation","evapotranspiration under observed precipitation","soil moisture","soil moisture fraction","runoff","runoff under fixed precipitation","fire behavior fuel model","flame length","rate of spread","relative burn probability","aboveground biomass","gross primary production","tree-dieoff vulnerability under observed precipitation","tree-dieoff vulnerability under fixed precipitation","disturbance severity"],
-  "distribution": {
-    "@type": "DataDownload",
-    "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized",
-    "contentUrl": "https://data.source.coop/wildland-almanac/california/v2026.1/"
-  }
+  "creator": {"@type": "Organization", "name": "The Wildland Almanac, University of California, Irvine", "url": "https://wildlandalmanac.org/"},
+  "dataset": [
+    {"@type": "Dataset", "name": "The Wildland Almanac - CONUS 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/conus",
+     "description": "Twenty-four 30 m Landsat-derived properties of the contiguous U.S. wildland surface for water years 1990, 2000, 2010, 2020, 2025 and 2026.",
+     "spatialCoverage": {"@type": "Place", "name": "Contiguous United States"}, "temporalCoverage": "1985-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/conus/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - California 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/california",
+     "description": "Twenty-six 30 m Landsat-derived properties of California's wildland surface for every water year 1985-2026.",
+     "spatialCoverage": {"@type": "Place", "name": "California, USA"}, "temporalCoverage": "1984-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/california/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - Global 500 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/global",
+     "description": "Seventeen 500 m MODIS-derived properties of the world's vegetated land for every calendar year 2003-2025.",
+     "spatialCoverage": {"@type": "Place", "name": "Global land"}, "temporalCoverage": "2003-01-01/2025-12-31",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/global/v2027.0/"}}
+  ]
 }
 </script>
 </head>
@@ -134,6 +117,7 @@
     <nav class="nav">
       <a href="data.html">The Data</a>
       <a href="explore.html">Every Layer</a>
+      <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
       <a href="#" class="here">About</a>
@@ -156,8 +140,8 @@
 <section class="block">
   <div class="wrap">
     <h2>How the data are produced</h2>
-    <p>The Wildland Almanac is built from the full Landsat archive through a unified pipeline of roughly thirty programs - written mostly in MATLAB and R - that run sequentially under one code base. The pipeline is built to be re-run end-to-end for each annual update, which is what makes it possible to reprocess the entire 1985-onward time series consistently with every release rather than splicing new years onto old. Production runs on UCI&rsquo;s <a href="https://rcic.uci.edu/hpc3/hpc3.html">HPC3 cluster</a> and consumes approximately one million core-hours annually and 800&nbsp;TB of storage.</p>
-    <p>The methodological backbone is straightforward: Landsat observations are processed through the <a href="https://github.com/GERSL">COLD</a> change-detection package to identify disturbances and to synthesize gap-free imagery for each pixel and year; those synthetic images are combined with top-tier training data (the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">ALS-derived canopy-height model</a> of Allred et al. for height; FIA plots for biomass; AmeriFlux towers for water and carbon fluxes; and so on); and the resulting properties are estimated with gradient-boosted machine learning (XGBoost and LightGBM) or regressions. Additional information on training data and methods for each property is in <a href="data.html">The Data</a>, how well each one performs is in <a href="benchmarking.html">Benchmarking</a>, and the full specifications are in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation.pdf">documentation PDF</a>.</p>
+    <p>The Wildland Almanac is built from the full Landsat archive (and, for the global product, the MODIS record) through a unified pipeline of roughly thirty programs - written mostly in MATLAB and R - that run sequentially under one code base. The pipeline is built to be re-run end-to-end for each annual update, which is what makes it possible to reprocess the entire 1985-onward time series consistently with every release rather than splicing new years onto old. Production runs on UCI&rsquo;s <a href="https://rcic.uci.edu/hpc3/hpc3.html">HPC3 cluster</a> and consumes approximately one million core-hours annually and 800&nbsp;TB of storage.</p>
+    <p>The approach is straightforward. Each pixel's Landsat (or MODIS) record is modelled with the <a href="https://github.com/GERSL">COLD</a> change-detection algorithm, which finds disturbances and gives a consistent view of every pixel in every year. The properties are then estimated with machine learning trained on leading reference data &mdash; airborne-lidar canopy height, forest-inventory plots, rangeland and tree-cover maps, and, for the global product, GEDI lidar and global land-cover maps &mdash; and with a carbon and water-balance model calibrated against flux towers. Which reference data each layer draws on is listed in <a href="data.html">The Data</a>; how well each one performs is in <a href="benchmarking.html">Benchmarking</a>; and the README and documentation for each release are at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
   </div>
 </section>
 
@@ -169,13 +153,17 @@
     ones it leans on hardest.</p>
     <div class="compare">
       <div class="r"><div class="n">Landsat</div><div class="d">USGS and NASA. Forty-one continuous years of free, calibrated, openly licensed imagery is the single thing that makes a record like this possible.</div></div>
-      <div class="r"><div class="n"><a href="https://elmfire.io/">ELMFIRE</a></div><div class="d">Chris Lautenberger, Reax Engineering. The open-source fire spread model behind flame length, rate of spread and burn probability.</div></div>
-      <div class="r"><div class="n">Pyrologix</div><div class="d">Pioneered the weighted-weather approach to flame length that the Almanac follows, along with the burn-probability and benchmarking methods much of this work is built on.</div></div>
+      <div class="r"><div class="n"><a href="https://modis.gsfc.nasa.gov/">MODIS</a></div><div class="d">NASA. Twenty-plus years of daily global reflectance, behind every layer of the global product.</div></div>
+      <div class="r"><div class="n"><a href="https://www.mtbs.gov/">MTBS</a></div><div class="d">Monitoring Trends in Burn Severity (USGS and USDA Forest Service). The burned-area perimeters and severity maps the 2027.0 fire layers learn from, and the fire perimeters on the &ldquo;What It Shows&rdquo; pages.</div></div>
+      <div class="r"><div class="n"><a href="https://gedi.umd.edu/">GEDI</a>, <a href="https://land.copernicus.eu/">Copernicus LC100</a>, <a href="https://www.climatologylab.org/terraclimate.html">TerraClimate</a> and <a href="https://fluxnet.org/">FLUXNET</a></div><div class="d">Spaceborne lidar, global land cover, global weather and the worldwide flux-tower network, behind the global product.</div></div>
+      <div class="r"><div class="n"><a href="https://www.mrlc.gov/">NLCD</a></div><div class="d">The National Land Cover Database, used to set the 30 m wildland mask (water, cropland and developed land).</div></div>
+      <div class="r"><div class="n"><a href="https://elmfire.io/">ELMFIRE</a></div><div class="d">Chris Lautenberger, Reax Engineering. The open-source fire spread model behind the v2026.1 flame length, rate of spread and burn probability layers.</div></div>
+      <div class="r"><div class="n">Pyrologix</div><div class="d">Pioneered the weighted-weather approach to flame length that the v2026.1 fire layers follow, along with the burn-probability and benchmarking methods much of this work is built on.</div></div>
       <div class="r"><div class="n"><a href="https://github.com/GERSL">COLD / CCDC</a></div><div class="d">Zhe Zhu and the Global Environmental Remote Sensing Lab. Change detection and the gap-free synthetic imagery every other layer is built from.</div></div>
       <div class="r"><div class="n"><a href="https://rangelands.app/">RAP</a></div><div class="d">Rangeland Analysis Platform. Training data for shrub, herbaceous and bare cover, and the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">ALS canopy-height model</a> of Allred et al. that the height layer is trained on.</div></div>
-      <div class="r"><div class="n"><a href="https://landfire.gov/fuel">LANDFIRE</a></div><div class="d">Fuel model, canopy base height and bulk density training, plus the static terrain bands of the fire landscape.</div></div>
+      <div class="r"><div class="n"><a href="https://landfire.gov/fuel">LANDFIRE</a></div><div class="d">Fuel model, canopy base height and bulk density training, plus the static terrain bands of the v2026.1 fire landscape.</div></div>
       <div class="r"><div class="n"><a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">FIA</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS TCC</a></div><div class="d">Forest Inventory and Analysis plots for biomass, and the national tree-canopy-cover product for tree fraction.</div></div>
-      <div class="r"><div class="n"><a href="https://ameriflux.lbl.gov/">AmeriFlux</a> and <a href="https://prism.oregonstate.edu/">PRISM</a></div><div class="d">Eddy-covariance flux towers and gridded meteorology, behind every water and carbon layer.</div></div>
+      <div class="r"><div class="n"><a href="https://ameriflux.lbl.gov/">AmeriFlux</a> and <a href="https://prism.oregonstate.edu/">PRISM</a></div><div class="d">Eddy-covariance flux towers and gridded meteorology, behind every 30 m water and carbon layer, and PRISM climate normals behind the fire layers.</div></div>
       <div class="r"><div class="n">Benchmark references</div><div class="d">MTBS, Hansen/UMD Global Forest Change, GEDI, NLCD tree canopy cover, RCMAP, USGS NWIS and CDEC gauge records, USFS Forests-to-Faucets, the USFS aerial detection survey, Brodrick and Asner's canopy water content, Moran et al., and Pyrologix &mdash; the independent yardsticks used in <a href="benchmarking.html">Benchmarking</a>. Several of them are better than the Almanac at what they were built for, and the benchmarks say so where that is the case.</div></div>
       <div class="r"><div class="n"><a href="https://source.coop/wildland-almanac">Source Cooperative</a></div><div class="d">Hosting, at no cost, for a dataset that would otherwise need a budget line just to stay reachable.</div></div>
     </div>

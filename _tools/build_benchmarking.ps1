@@ -115,6 +115,7 @@ $CSS
     <nav class="nav">
       <a href="data.html">The Data</a>
       <a href="explore.html">Every Layer</a>
+      <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html"$(if($here -eq 'bench'){' class="here"'})>Benchmarking</a>
       <a href="use.html">Use It</a>
       <a href="about.html">About</a>
@@ -122,6 +123,10 @@ $CSS
     </nav>
   </div>
 </header>
+<div class="wrap"><div class="note warn" style="margin:14px 0 0;max-width:none"><b>These benchmarks describe the California v2026.1 release.</b>
+Benchmarks for release 2027.0 (CONUS and California at 30&nbsp;m, and global at 500&nbsp;m) are being prepared. Some 2027.0 layers
+differ from those tested here: the fire layers are new, and California is now cut from the national run.
+<a href="data.html">What is in release 2027.0 &rarr;</a></div></div>
 "@
 }
 

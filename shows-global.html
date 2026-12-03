@@ -1,0 +1,905 @@
+<meta charset="utf-8">
+<title>Wildland Almanac Global Findings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>/* Layout: the wildlandalmanac.org page frame (980 px column, Georgia heads, system sans, mono labels), plus a dark theme. */
+:root {
+  --paper: #fbfaf7; --card: #ffffff; --ink: #1f2421; --ink2: #4a524c; --muted: #767d77; --rule: #e3e1da; --rule2: #d2cfc6;
+  --accent: #2f5d3a; --accentsoft: #e8efe6; --link: #1a4f78; --warn: #7a5200; --warnbg: #fbf2df; --mock: #7a3b9a; --mockbg: #f4ecf8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cover: #2f7a3f; --loss: #c2502a; --teal: #21706d; --olive: #66791f; --blue: #2a78d6;
+  --prov: rgba(150, 120, 60, 0.10); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
+  --dneg: #2a78d6; --dmid: #f0efec; --dpos: #e34948; --band: rgba(47, 93, 58, 0.10);
+  --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); } }
+:root[data-theme="dark"] {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); margin: 0; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mockbar { background: var(--mockbg); color: var(--mock); font: 600 12.5px/1.4 var(--mono); letter-spacing: .02em; border-bottom: 1px solid var(--rule); }
+.mockbar .wrap { padding-block: 7px; }
+header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px; }
+.brand { font: 700 19px/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; }
+nav.site a { color: var(--ink2); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+nav.site a.on { color: var(--accent); border-bottom-color: var(--accent); }
+.crumbs { font: 12.5px/1.4 var(--mono); color: var(--muted); padding-top: 18px; }
+.crumbs a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.12; margin: 10px 0 8px; font-weight: 700; }
+h2 { font-size: 25px; line-height: 1.2; margin: 0 0 6px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 66ch; margin: 0 0 14px; }
+.spec { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: .02em; text-transform: uppercase; padding: 8px 0 22px; border-bottom: 1px solid var(--rule); }
+section.block { padding: 30px 0 8px; border-bottom: 1px solid var(--rule); }
+section.block > p, .prose { max-width: 70ch; color: var(--ink2); }
+.eyebrow { font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 18px; margin: 4px 0 8px; }
+.grid4 > div { min-width: 0; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 14px 12px; min-width: 0; }
+.tile .k { font: 600 11.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tile .v { font: 700 30px/1.15 var(--serif); margin: 6px 0 4px; color: var(--ink); }
+.tile .v small { font: 600 14px var(--sans); color: var(--ink2); margin-left: 4px; }
+.tile .d { font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+.tile.flag { border-color: var(--rule2); }
+.tile.flag .k::after { content: " · size uncertain"; color: var(--warn); }
+figure.map { margin: 18px 0 6px; }
+.capt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font: 600 12.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 6px; }
+.capt .when { color: var(--muted); font-weight: 500; }
+.mapimg { display: block; width: 100%; height: auto; margin: 8px 0 4px; }
+.mapimg.dk { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapimg.lt { display: none; } :root:not([data-theme="light"]) .mapimg.dk { display: block; } }
+:root[data-theme="dark"] .mapimg.lt { display: none; } :root[data-theme="dark"] .mapimg.dk { display: block; }
+.scale { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink2); flex-wrap: wrap; }
+.scale .bar { height: 10px; width: min(320px, 60vw); border-radius: 2px; }
+.scale .ends { display: flex; justify-content: space-between; width: min(320px, 60vw); font: 12px var(--mono); color: var(--muted); }
+.srcline { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 26px; margin: 18px 0 8px; }
+.grid2 > div, .grid3 > div { min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin: 14px 0 8px; }
+.ctitle { font: 600 14.5px/1.35 var(--sans); color: var(--ink); margin: 0 0 2px; }
+.csub { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.chart .svgholder { width: 100%; }
+.chart svg { display: block; overflow: visible; font-family: var(--sans); }
+.chart .ax { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .cat { font-size: 12px; fill: var(--ink2); }
+.chart .val { font-size: 11.5px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+.chart .dl { font-size: 12px; fill: var(--ink2); font-weight: 600; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .base { stroke: var(--base); stroke-width: 1; }
+.chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .end { stroke: var(--paper); stroke-width: 2; }
+.chart .hov { stroke: var(--paper); stroke-width: 2; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .prov { fill: var(--prov); }
+.chart .provlab { font: 10.5px var(--mono); fill: var(--warn); }
+.chart .bar, .chart .seg { stroke: var(--paper); stroke-width: 1; }
+.chart .bar.on, .chart .seg.on { filter: brightness(1.12); }
+.chart .refl { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink2); margin: 2px 0 4px; }
+.legend i, .tt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tt { position: fixed; z-index: 20; pointer-events: none; background: var(--ttbg); color: var(--ink); border: 1px solid var(--rule2); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 260px; }
+.tt b { font-weight: 700; } .tt em { color: var(--warn); font-style: normal; font-size: 11px; margin-left: 4px; }
+.tt span { float: right; margin-left: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tt .tot { border-top: 1px solid var(--rule); margin-top: 3px; padding-top: 3px; } .tt .note { color: var(--muted); font-size: 11.5px; }
+details.datatable { margin: 4px 0 2px; font-size: 12.5px; }
+details.datatable summary { cursor: pointer; color: var(--link); width: max-content; }
+.tablewrap { overflow-x: auto; max-height: 260px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 4px; margin-top: 4px; }
+.tablewrap table, table.ev, table.spec { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tablewrap th, .tablewrap td { padding: 3px 8px; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.tablewrap td.n { text-align: right; } .tablewrap th { position: sticky; top: 0; background: var(--card); color: var(--ink2); font-weight: 600; }
+.note-box { background: var(--warnbg); border: 1px solid var(--rule2); border-radius: 6px; padding: 14px 16px; margin: 18px 0; color: var(--ink); }
+.note-box h3 { margin-bottom: 6px; } .note-box ul { margin: 6px 0 0 18px; padding: 0; } .note-box li { margin: 3px 0; color: var(--ink2); }
+.synth { background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; padding: 16px 18px; margin: 20px 0; }
+.pill { display: inline-block; font: 600 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; margin-right: 6px; }
+.pill.hi { background: var(--accent); color: var(--paper); } .pill.lo { background: var(--warnbg); color: var(--warn); border: 1px solid var(--rule2); }
+.evwrap { overflow-x: auto; }
+table.ev th, table.ev td { border: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; text-align: left; font-size: 14px; color: var(--ink2); }
+table.ev th { background: var(--card); color: var(--ink); font-family: var(--serif); font-size: 15px; }
+table.ev td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+table.ev ul { margin: 0; padding-left: 16px; } table.ev li { margin: 2px 0; }
+.pref { font: 600 11.5px var(--mono); color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px 8px; min-width: 0; }
+.panel .plab, .capt .plab { font: 700 13px var(--mono); color: var(--accent); margin-right: 8px; text-transform: none; }
+table.spec td { border-bottom: 1px solid var(--rule); padding: 7px 8px; vertical-align: top; font-size: 14px; color: var(--ink2); }
+table.spec td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+footer.site { padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 24px; margin: 16px 0 6px; }
+.finding { border-top: 2px solid var(--accent); padding-top: 8px; min-width: 0; }
+.finding h3 { font-size: 16.5px; } .finding p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink2); }
+.finding.caveat { border-top-color: var(--warn); }
+.dk-only { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lt-only { display: none !important; } :root:not([data-theme="light"]) .dk-only { display: block !important; } }
+:root[data-theme="dark"] .lt-only { display: none !important; } :root[data-theme="dark"] .dk-only { display: block !important; }
+.maps2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 26px; }
+.maps2 > figure { min-width: 0; margin: 14px 0 4px; }
+.flagtag { font: 600 11px var(--mono); color: var(--warn); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; }
+/* chart extras: reference lines, highlighted range, MODIS tile map */
+.chart .reflab { font: 11px var(--sans); fill: var(--ink2); }
+.chart .band { fill: var(--band); }
+.chart .cat.hl { fill: var(--accent); font-weight: 700; }
+.chart .tileframe { fill: none; stroke: var(--rule); }
+.chart .tile { stroke: var(--paper); stroke-width: .5; cursor: crosshair; }
+.chart .tile.on { stroke: var(--ink); stroke-width: 1.5; }
+/* benchmark page structures shared by the 30 m and 500 m sets */
+.sec-lede { max-width: 72ch; color: var(--ink2); margin: 0 0 14px; }
+figure.bench { margin: 14px 0 18px; }
+figure.bench img { display: block; width: 100%; height: auto; border: 1px solid var(--rule2); border-radius: 6px; background: #ffffff; }
+figure.bench figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+p.panels { font-size: 14.5px; color: var(--ink2); margin: 0 0 8px; max-width: 80ch; }
+p.panels b { font: 700 12.5px var(--mono); color: var(--accent); margin-right: 6px; }
+.tw { overflow-x: auto; margin: 14px 0 20px; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+.tw th { text-align: left; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 0 14px 8px 0; border-bottom: 1px solid var(--rule2); vertical-align: bottom; }
+.tw td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink2); vertical-align: top; }
+.tw tr:last-child td { border-bottom: none; }
+.tw td.axis { color: var(--ink); font-weight: 600; white-space: nowrap; width: 160px; }
+.tw td ul { margin: 0; padding-left: 16px; } .tw td li { margin: 2px 0; }
+table.spectable td { padding: 8px 14px 8px 0; font-size: 14px; }
+table.spectable td:first-child { color: var(--ink); font-weight: 600; width: 28%; }
+.note { margin: 16px 0; padding: 14px 18px; max-width: 82ch; background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; font-size: 14.5px; color: var(--ink2); }
+.note.warn { background: var(--warnbg); } .note b { color: var(--ink); }
+.axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 8px; }
+.axcard { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--card); padding: 14px 16px; min-width: 0; }
+.axcard h3 { font-size: 15.5px; margin: 0 0 6px; } .axcard p { margin: 0; font-size: 14px; color: var(--ink2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
+a.card-link { display: block; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); padding: 14px 16px; color: inherit; text-decoration: none; min-width: 0; }
+a.card-link:hover, a.card-link:focus-visible { border-color: var(--accent); }
+a.card-link .k { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+a.card-link h3 { font-size: 16.5px; margin: 4px 0; } a.card-link p { margin: 0; font-size: 14px; color: var(--ink2); }
+a.card-link .verdict { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+a.card-link.soon { border-style: dashed; }
+.panel.pending { border-style: dashed; background: transparent; }
+.panel.pending .pendnote { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; }
+.product { border-top: 2px solid var(--ink); margin-top: 26px; padding-top: 10px; }
+.product > .eyebrow { margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px}
+.theme-grid .finding h3 .n,.sec-n{display:inline-block;min-width:1.6em;margin-right:.25em;font-variant-numeric:tabular-nums;opacity:.6}
+.theme-grid .finding a.go{font-size:13px;text-decoration:none;opacity:.75}
+.issue{font-size:13px;opacity:.8;margin-top:6px}
+.sub-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:18px 0 6px}
+.annomap{position:relative}
+.annomap svg.lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.annomap svg.lead line{stroke:var(--ink,#1d232b);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.annomap .anno{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.annomap .anno i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ink,#1d232b)}
+.annomap .anno b{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;font:700 10.5px/1 Inter,system-ui,sans-serif;
+  border:2px solid var(--ink,#1d232b);background:var(--paper,#fff);color:var(--ink,#1d232b)}
+.annomap .anno b.t{border-color:var(--cover);color:var(--cover)}
+.annomap .anno b.d{border-color:var(--warn);color:var(--warn)}
+.annokey{display:flex;flex-wrap:wrap;gap:2px 14px;list-style:none;padding:0;margin:6px 0 0;font-size:12.5px;opacity:.9}
+.annokey b{font-weight:700;margin-right:4px}
+.annokey li.t b{color:var(--cover)} .annokey li.d b{color:var(--warn)}
+.xref{width:100%;border-collapse:collapse;font-size:14.5px}
+.xref th,.xref td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line,#d5d9e0);vertical-align:top}
+.xref td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xref tr.t td.c{color:var(--cover);font-weight:600} .xref tr.d td.c{color:var(--warn);font-weight:600}
+.tablewrap2{overflow-x:auto}
+.flowctl{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:18px 0 4px}
+.flowctl select{font:inherit;padding:3px 6px;border:1px solid var(--rule2);border-radius:4px;background:var(--card);color:var(--ink)}
+</style>
+<style>header.top .wrap{justify-content:space-between}</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">The Wildland Almanac</a>
+  <nav class="site" aria-label="Site">
+    <a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html" class="on">What It Shows</a><a href="benchmarking.html">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="shows.html">What It Shows</a> / Global</div>
+  <h1>What the global data show, 2003–2025</h1>
+  <p class="lede">Twenty-three years of the world's vegetation at 500 m: where tree cover grew and shrank, where biomass sits, where
+  forests were cleared or burned, and how much water the land cycles each year.</p>
+  <div class="spec"><span>Global · 500 m</span><span>MODIS</span><span>Release v2027.0</span><span>Calendar years 2003–2025</span></div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Aboveground biomass</div><div class="v"><span data-v="agb20"></span><small>Pg</small></div>
+      <div class="d">dry mass in 2020, about <span data-v="agbC"></span> Pg of carbon; <span data-v="tropShare"></span> of it in the tropics</div></div>
+    <div class="tile"><div class="k">Tree cover</div><div class="v"><span data-v="tree20"></span><small>Mha</small></div>
+      <div class="d">area of tree canopy in 2020, <span data-v="treePct"></span> of the land mapped</div></div>
+    <div class="tile"><div class="k">Net tree-cover change</div><div class="v"><span data-v="dTree"></span><small>Mha</small></div>
+      <div class="d">2003–05 to 2021–23; the places are firmer than the size</div></div>
+    <div class="tile"><div class="k">Tree canopy lost to disturbance</div><div class="v"><span data-v="loss"></span><small>Mha/yr</small></div>
+      <div class="d">clearing, stand-replacing fire and storms, 2004–2025 average; a lower bound</div></div>
+    <div class="tile"><div class="k">Gross primary production (annual photosynthesis)</div><div class="v"><span data-v="gpp"></span><small>Pg C/yr</small></div>
+      <div class="d">2003–2025 average</div></div>
+    <div class="tile"><div class="k">Evapotranspiration and runoff</div><div class="v"><span data-v="aet"></span><small>k km³/yr</small></div>
+      <div class="d">water returned to the air, 2003–2025 average; runoff <span data-v="ro"></span> thousand km³/yr</div></div>
+  </div>
+
+  <figure class="map">
+    <div class="capt"><span>■ Aboveground biomass · Global</span><span class="when">2020</span></div>
+    <img class="mapimg lt" src="img/shows/global/agb_2020_light.png" alt="Map of aboveground biomass in 2020, highest in the Amazon, the Congo basin and Southeast Asia, low across the deserts">
+    <img class="mapimg dk" src="img/shows/global/agb_2020_dark.png" alt="Map of aboveground biomass in 2020 (dark theme)">
+    <div class="scale" data-scale="teal" data-lo="0" data-hi="300 Mg/ha" data-unit="dry mass · grey: not mapped (cropland, water, ice)"></div>
+    <p class="srcline">Wildland Almanac – Global 500 m, v2027.0 · ~9 km block means · Equal Earth projection</p>
+  </figure>
+
+  <section class="block">
+    <div class="eyebrow">What stands out</div>
+    <h2>Eight things the record shows</h2>
+    <p class="sub-eyebrow">The big picture</p>
+    <div class="theme-grid">
+      <div class="finding"><h3><span class="n">1</span>The maps follow the climate</h3><p>Biomass, photosynthesis and evapotranspiration peak in the wet
+        tropics and thin out toward the deserts and the cold north. The tropics hold <span data-v="tropShare"></span> of the world's aboveground
+        biomass, South America alone <span data-v="saShare"></span>.</p><a class="go" href="#s1">The maps ↓</a></div>
+      <div class="finding"><h3><span class="n">2</span>The global totals line up with earlier estimates</h3><p>Evapotranspiration
+        (<span data-v="aet"></span> thousand km³ a year) and forest biomass sit inside the published ranges; photosynthesis is about
+        <span data-v="gppVs"></span> above a widely used estimate, and runoff a little below river discharge, on a smaller footprint.</p>
+        <a class="go" href="#s2">The comparison ↓</a></div>
+      <div class="finding"><h3><span class="n">3</span>The world's tree cover grew, and its bare ground shrank</h3><p>Tree cover rose by
+        <span data-v="dTreeAbs"></span> Mha and bare ground fell by <span data-v="dBare"></span> Mha between 2003–05 and 2021–23, mostly bare ground
+        turning to grass and grass to trees. The places are well established; part of the size is sensor drift.</p><a class="go" href="#s3">Cover change ↓</a></div>
+      <div class="finding"><h3><span class="n">4</span>Losses are clear; gains in biomass are harder to see</h3><p>At least
+        <span data-v="cumLoss"></span> Mha of tree canopy was lost to clearing, fire and storms from 2004 to 2025. Biomass rose by
+        <span data-v="agbPct"></span>, likely an underestimate.</p><a class="go" href="#s4">Disturbance and biomass ↓</a></div>
+    </div>
+    <p class="sub-eyebrow">Region by region</p>
+    <div class="theme-grid">
+      <div class="finding"><h3><span class="n">5</span>Asia led the gain</h3><p>Asia (excluding Russia) added <span data-v="asiaTree"></span> Mha
+        of tree cover, the most of any region: southern China (<span data-v="chinaPp"></span> points) and central India.</p>
+        <a class="go" href="#s5">Tree hot spots ↓</a></div>
+      <div class="finding"><h3><span class="n">6</span>South America lost trees; Africa both ways</h3><p>South America is the only region where
+        tree cover fell (<span data-v="saTree"></span> Mha), along the Amazon arc and in the Gran Chaco. In Africa, savanna north of the Congo
+        forest gained trees while the miombo woodlands lost them.</p><a class="go" href="#s5">Tree hot spots ↓</a></div>
+      <div class="finding"><h3><span class="n">7</span>The boreal north grew greener, with fire scars</h3><p>Tree cover rose across eastern Siberia,
+        western Canada and European Russia, broken by large burns such as Yakutia's 2019–21 fires.</p><a class="go" href="#s5">Tree hot spots ↓</a></div>
+      <div class="finding"><h3><span class="n">8</span>Drylands moved, mostly greener</h3><p>Bare ground fell along the southern Sahara edge
+        (<span data-v="sahelPp"></span> points), in the Indus basin (<span data-v="indusPp"></span>) and on the Loess Plateau, and rose in the Kazakh
+        steppe and Central Asian deserts (<span data-v="kazPp"></span>). Part of the desert greening is sensor drift.</p><a class="go" href="#s8">Dryland hot spots ↓</a></div>
+    </div>
+  </section>
+
+  <section class="block" id="s1">
+    <div class="eyebrow"><span class="sec-n">1</span>Biogeography</div>
+    <h2>Where the biomass, the photosynthesis and the water are</h2>
+    <div class="maps2">
+      <figure><div class="capt"><span>■ Gross primary production</span><span class="when">2003–2025 mean</span></div>
+        <img class="mapimg lt" src="img/shows/global/gpp_mean_light.png" alt="Map of mean gross primary production, highest in the humid tropics"><img class="mapimg dk" src="img/shows/global/gpp_mean_dark.png" alt="Map of mean gross primary production (dark theme)">
+        <div class="scale" data-scale="olive" data-lo="0" data-hi="3,000 g C/m²/yr" data-unit="annual photosynthesis"></div></figure>
+      <figure><div class="capt"><span>■ Evapotranspiration</span><span class="when">2003–2025 mean</span></div>
+        <img class="mapimg lt" src="img/shows/global/aet_mean_light.png" alt="Map of mean evapotranspiration, highest in the humid tropics"><img class="mapimg dk" src="img/shows/global/aet_mean_dark.png" alt="Map of mean evapotranspiration (dark theme)">
+        <div class="scale" data-scale="blue" data-lo="0" data-hi="1,400 mm/yr" data-unit="water returned to the air"></div></figure>
+      <figure><div class="capt"><span>■ Runoff</span><span class="when">2003–2025 mean</span></div>
+        <img class="mapimg lt" src="img/shows/global/ro_mean_light.png" alt="Map of mean runoff"><img class="mapimg dk" src="img/shows/global/ro_mean_dark.png" alt="Map of mean runoff (dark theme)">
+        <div class="scale" data-scale="blue" data-lo="0" data-hi="1,500 mm/yr" data-unit="runoff and deep drainage"></div></figure>
+      <div><p class="ctitle">Aboveground biomass by region</p><p class="csub">Pg dry mass, 2020</p><div id="c_agbreg"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="s2">
+    <div class="eyebrow"><span class="sec-n">2</span>Global totals</div>
+    <h2>The totals beside earlier estimates</h2>
+    <p>The totals cover the mapped land only (<span data-v="mapW"></span> Mha for carbon and water, <span data-v="mapC"></span> Mha for cover and
+    biomass): ice sheets, open water, and cells that are mostly cropland are left out, so they should sit at or a little below whole-land estimates.</p>
+    <div class="tablewrap2"><table class="xref" id="t_tot"><thead><tr><th>Quantity</th><th>This record</th><th>Earlier estimate</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><p class="ctitle">Evapotranspiration</p><p class="csub">thousand km³ per year</p><div id="c_aet"></div></div>
+      <div><p class="ctitle">Runoff</p><p class="csub">thousand km³ per year; line: river discharge, Dai &amp; Trenberth 2002</p><div id="c_ro"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="s3">
+    <div class="eyebrow"><span class="sec-n">3</span>Cover change worldwide</div>
+    <h2>Tree cover grew and bare ground shrank</h2>
+    <p class="ctitle">Change since 2003, by cover type</p><p class="csub">global, Mha, every year; the same scale in each panel</p>
+    <div class="grid4" id="c_cov"></div>
+    <div class="grid2">
+      <div><p class="ctitle">Net change by cover type</p><p class="csub">global, Mha, 2003–05 to 2021–23</p><div id="c_covnet"></div></div>
+      <div><p class="ctitle">Net tree-cover change by region</p><p class="csub">Mha, 2003–05 to 2021–23</p><div id="c_treereg"></div></div>
+    </div>
+    <div id="w_flows">
+      <div class="flowctl"><label for="flowsel">What turned into what in</label><select id="flowsel"></select></div>
+      <div class="grid2">
+        <div><p class="ctitle">What turned into what, with the cover that stayed</p><p class="csub">Mha, 2003–05 (left) to 2021–23 (right); faint bands: cover that stayed</p><div id="c_flowsAll"></div></div>
+        <div><p class="ctitle">The changes only, both ways</p><p class="csub">Mha, 2003–05 to 2021–23</p><div id="c_flowsChg"></div></div>
+      </div>
+      <p class="issue">Exchanges are counted cell by cell (500 m) and summed: changes that pass through a third type, or cancel inside a cell, do
+        not show, and year-to-year noise adds to both directions. Part of the bare-ground loss is sensor drift, so the sizes are less certain than
+        the directions.</p>
+    </div>
+  </section>
+
+  <section class="block" id="s4">
+    <div class="eyebrow"><span class="sec-n">4</span>Disturbance and biomass</div>
+    <h2>Where forests were cleared or burned, and where biomass changed</h2>
+    <div class="grid2">
+      <div><p class="ctitle">Tree canopy lost to disturbance</p><p class="csub">Mha per year, by latitude band</p><div id="c_loss"></div></div>
+      <div><p class="ctitle">Tree canopy lost by region</p><p class="csub">Mha, 2004–2025 total</p><div id="c_lossreg"></div></div>
+    </div>
+    <figure class="map"><div class="capt"><span>■ Tree canopy lost to disturbance · Global</span><span class="when">2004–2025</span></div>
+      <img class="mapimg lt" src="img/shows/global/loss_cum_light.png" alt="Map of tree canopy lost to disturbance, 2004-2025, concentrated in the southern Amazon, Southeast Asia, the boreal forests of Canada and Siberia, and the southeastern United States"><img class="mapimg dk" src="img/shows/global/loss_cum_dark.png" alt="Map of tree canopy lost to disturbance (dark theme)">
+      <div class="scale" data-scale="loss" data-lo="0" data-hi="20 pp" data-unit="tree cover lost, averaged over each ~9 km block"></div></figure>
+    <div class="grid2">
+      <div><p class="ctitle">Global aboveground biomass</p><p class="csub">Pg dry mass, every year</p><div id="c_agb"></div></div>
+      <figure><div class="capt"><span>■ Biomass change</span><span class="when">2003–05 to 2021–23</span></div>
+        <img class="mapimg lt" src="img/shows/global/agb_change_light.png" alt="Map of aboveground biomass change: losses along the Amazon arc and in fire-scarred boreal forest, gains across China and the boreal north"><img class="mapimg dk" src="img/shows/global/agb_change_dark.png" alt="Map of biomass change (dark theme)">
+        <div class="scale" data-scale="div" data-lo="−40" data-hi="+40" data-unit="Mg/ha · brown less, green more"></div></figure>
+    </div>
+    <p class="issue"><b>Read biomass change with caution.</b> Measuring biomass change from space is a long-standing challenge. Satellite signals
+      saturate in dense forest, so these layers likely underestimate the overall change; the spatial pattern is more reliable than the global total.</p>
+  </section>
+
+  <section class="block" id="s5">
+    <div class="eyebrow"><span class="sec-n">5–7</span>Tree hot spots</div>
+    <h2>Where tree cover grew and shrank</h2>
+    <figure class="map">
+      <div class="capt"><span>■ Tree cover change · Global</span><span class="when">2003–05 to 2021–23</span></div>
+      <div class="annomap" id="m_tree"><img class="mapimg lt" src="img/shows/global/tree_change_light.png" alt="Map of tree cover change from 2003-05 to 2021-23. Gains in green across southern China, India, the boreal north and the savanna north of the Congo; losses in brown along the southern Amazon arc, the Gran Chaco and the miombo woodlands.">
+      <img class="mapimg dk" src="img/shows/global/tree_change_dark.png" alt="Map of tree cover change from 2003-05 to 2021-23 (dark theme)."></div>
+      <div class="scale" data-scale="div" data-lo="−20" data-hi="+20" data-unit="percentage points of tree cover · brown less, green more · grey no data"></div>
+      <p class="srcline">Means of 2003–05 and 2021–23 on ~9 km blocks; the end stops before the satellites' late orbit drift.</p>
+    </figure>
+    <p class="ctitle" style="margin-top:20px">The tree hot spots, and what earlier work says about them</p>
+    <p class="csub">box means, 2003–05 to 2021–23; green numbers are marked on the map above</p>
+    <div class="tablewrap2"><table class="xref" id="t_tree"><thead><tr><th>#</th><th>Place</th><th>Tree cover</th><th>With it</th><th>Earlier records and drivers</th><th>Agree?</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="block" id="s8">
+    <div class="eyebrow"><span class="sec-n">8</span>Dryland hot spots</div>
+    <h2>Where the drylands moved</h2>
+    <figure class="map">
+      <div class="capt"><span>■ Bare ground change · Global</span><span class="when">2003–05 to 2021–23</span></div>
+      <div class="annomap" id="m_dry"><img class="mapimg lt" src="img/shows/global/bare_change_light.png" alt="Map of bare ground change from 2003-05 to 2021-23. Less bare ground (green) along the southern edge of the Sahara, in the Indus basin and on the Loess Plateau; more (brown) in the Kazakh steppe and Central Asian deserts.">
+      <img class="mapimg dk" src="img/shows/global/bare_change_dark.png" alt="Map of bare ground change from 2003-05 to 2021-23 (dark theme)."></div>
+      <div class="scale" data-scale="div" data-lo="−20" data-hi="+20" data-unit="percentage points of plant cover · brown more bare ground, green less · grey no data"></div>
+      <p class="srcline">Means of 2003–05 and 2021–23 on ~9 km blocks; less bare ground means more grass, shrub or tree cover.</p>
+    </figure>
+    <p class="ctitle" style="margin-top:20px">The dryland hot spots, and what earlier work says about them</p>
+    <p class="csub">box means, 2003–05 to 2021–23; amber numbers are marked on the map above</p>
+    <div class="tablewrap2"><table class="xref" id="t_dry"><thead><tr><th>#</th><th>Place</th><th>Bare ground</th><th>With it</th><th>Earlier records and drivers</th><th>Agree?</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <div class="note-box">
+    <h3>Reading these results</h3>
+    <ul>
+      <li><b>The last years carry a sensor drift.</b> The MODIS satellites drift in orbit from about 2022, and the late record brightens. Change
+        maps and numbers therefore end at 2021–23; the charts show every year to 2025.</li>
+      <li><b>Places are firmer than sizes.</b> Part of the global gain in tree cover and loss of bare ground comes from sensor drift; the hot spots
+        stand out from their neighbours by far more than any drift.</li>
+      <li><b>Photosynthesis: the level, not the trend.</b> The trend in photosynthesis is held back while a possible drift in the near-infrared band
+        is checked; the maps and the total give its level.</li>
+      <li><b>Biomass: trust the level and the pattern; treat the global trend with caution.</b> Gains in dense stands are underestimated, and the
+        boreal north of 51.6° N is extrapolated.</li>
+      <li><b>Disturbance losses are a lower bound.</b> Small clearings and most savanna and grassland fire are not detected.</li>
+      <li>Comparisons with independent data for each layer will be on the <a href="benchmarking.html">Benchmarking</a> pages for this release.</li>
+    </ul>
+  </div>
+</main>
+<footer class="site"><div class="wrap">The Wildland Almanac &ndash; Global 500 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/global">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">The Data</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="shows.html">What It Shows</a></div></footer>
+
+<script>/* Small SVG chart kit for the Wildland Almanac global mock-ups. No libraries. Colors come from CSS custom properties
+   (style="stroke:var(--s1)"), so a theme switch needs no re-render. Every chart gets a hover tooltip and a
+   "Show the numbers" table. Charts re-render on resize to keep text at its real size. */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const charts = [];
+  let tt;
+  function tip() {
+    if (!tt) { tt = document.createElement('div'); tt.className = 'tt'; tt.hidden = true; document.body.appendChild(tt); }
+    return tt;
+  }
+  function showTip(html, ev) {
+    const t = tip(); t.innerHTML = html; t.hidden = false;
+    const pad = 14, w = t.offsetWidth, h = t.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+    t.style.left = Math.max(8, x) + 'px'; t.style.top = Math.max(8, y) + 'px';
+  }
+  function hideTip() { if (tt) tt.hidden = true; }
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, cls, anchor) {
+    const t = el('text', { x, y, class: cls || 'ax', 'text-anchor': anchor || 'start' }, parent);
+    t.textContent = s; return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function nice(lo, hi, n) {
+    const span = hi - lo || Math.abs(hi) || 1, step0 = span / (n || 5), mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) || 10 * mag;
+    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, ticks = [];
+    for (let v = a; v <= b + step / 1e6; v += step) ticks.push(+v.toFixed(10));
+    return { lo: a, hi: b, ticks };
+  }
+  function table(host, head, rows) {
+    const d = document.createElement('details'); d.className = 'datatable';
+    const s = document.createElement('summary'); s.textContent = 'Show the numbers'; d.appendChild(s);
+    const wrap = document.createElement('div'); wrap.className = 'tablewrap';
+    let h = '<table><thead><tr>' + head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
+    rows.forEach(r => { h += '<tr>' + r.map((x, i) => (i ? '<td class="n">' : '<td>') + esc(x) + '</td>').join('') + '</tr>'; });
+    wrap.innerHTML = h + '</tbody></table>'; d.appendChild(wrap); host.appendChild(d);
+  }
+  function legend(host, series) {
+    if (series.length < 2) return;
+    const l = document.createElement('div'); l.className = 'legend';
+    l.innerHTML = series.map(s => '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + '</span>').join('');
+    host.appendChild(l);
+  }
+  function mount(host, spec, draw) {
+    host.classList.add('chart');
+    const holder = document.createElement('div'); holder.className = 'svgholder';
+    host.appendChild(holder);
+    const render = () => { holder.innerHTML = ''; draw(holder, Math.max(160, holder.clientWidth || host.clientWidth || 600)); };
+    // draw now, and again once the page has laid out: a chart added to an auto-fit grid before its siblings first measures
+    // the whole row, and small multiples need the narrower width
+    charts.push(render); render();
+    let lastW = holder.clientWidth;
+    requestAnimationFrame(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; render(); } });
+  }
+  let rt; const redraw = () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(f => f()), 120); };
+  window.addEventListener('resize', redraw);
+  // charts that interpolate colors (tiles) read CSS variables at draw time, so redraw on a theme change
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw); } catch (e) { }
+  try { new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); } catch (e) { }
+  function cssv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888888'; }
+  function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+  function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; }
+
+  /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool,
+     dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px]}; x may be uneven */
+  function line(host, sp) {
+    legend(host, sp.series);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, direct = sp.labels !== false && sp.series.length > 1 && sp.series.length <= 4;
+      const m = { l: 52, r: direct ? 92 : 16, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'chart' }, holder);
+      const xs = sp.x, all = sp.series.flatMap(s => s.values.filter(v => v != null)).concat((sp.refs || []).map(r => r.value));
+      let lo = Math.min(...all), hi = Math.max(...all);
+      if (sp.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      if (sp.yDomain) { lo = sp.yDomain[0]; hi = sp.yDomain[1]; }
+      const ny = nice(lo, hi, 4), x0 = xs[0], x1 = xs[xs.length - 1];
+      const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const a = X(sp.prov[0] - 0.5), b = X(Math.min(sp.prov[1] + 0.5, x1 + 0.5));
+        el('rect', { x: a, y: m.t, width: Math.min(b, W - m.r + 6) - a, height: H - m.t - m.b, class: 'prov' }, svg);
+        txt(svg, Math.min(b, W - m.r + 6), m.t - 7, 'provisional', 'provlab', 'end');
+      }
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 5 : (W < 700 ? 4 : 2);
+      if (sp.xticks) (W < 300 && sp.xticksNarrow ? sp.xticksNarrow : sp.xticks).forEach(v => txt(svg, X(v), H - 8, String(v), 'ax', 'middle'));
+      else xs.forEach((v, i) => { if ((v - x0) % step === 0 || i === xs.length - 1 && (v - x0) % step > step / 2) txt(svg, X(v), H - 8, String(v), 'ax', 'middle'); });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        txt(svg, m.l + 6, Y(rf.value) - 5, rf.label, 'reflab');
+      });
+      sp.series.forEach(s => {
+        let d = '', pen = false;   // a missing year breaks the line
+        s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(xs[i]).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
+        el('path', { d, class: 'ln', style: 'stroke:' + s.color + (s.dash ? ';stroke-dasharray:5 4;stroke-width:2.5' : '') }, svg);
+        if (sp.dots) s.values.forEach((v, i) => { if (v != null) el('circle', { cx: X(xs[i]), cy: Y(v), r: 3, class: 'end', style: 'fill:' + s.color }, svg); });
+        let li = s.values.length - 1; while (li > 0 && s.values[li] == null) li--;
+        el('circle', { cx: X(xs[li]), cy: Y(s.values[li]), r: 3.5, class: 'end', style: 'fill:' + s.color }, svg);
+      });
+      if (direct) {   // end labels, nudged apart
+        const lastv = s => { for (let i = s.values.length - 1; i >= 0; i--) if (s.values[i] != null) return s.values[i]; return 0; };
+        const ends = sp.series.map(s => ({ s, y: Y(lastv(s)) })).sort((a, b) => a.y - b.y);
+        for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+        ends.forEach(e => txt(svg, W - m.r + 8, e.y + 4, e.s.name, 'dl'));
+      }
+      const cross = el('line', { y1: m.t, y2: H - m.b, class: 'cross', visibility: 'hidden' }, svg);
+      const dots = sp.series.map(s => el('circle', { r: 4.5, class: 'hov', style: 'fill:' + s.color, visibility: 'hidden' }, svg));
+      const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
+      const move = ev => {
+        const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+        let i = 0;   // the nearest point, so uneven x (snapshot years) works too
+        xs.forEach((v, k) => { if (Math.abs(X(v) - px) < Math.abs(X(xs[i]) - px)) i = k; });
+        cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
+        sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
+        const pv = sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '';
+        showTip('<b>' + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
+      };
+      hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+      hit.addEventListener('pointerleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
+    });
+    table(host, ['Year', ...sp.series.map(s => s.name)], sp.x.map((y, i) => [y, ...sp.series.map(s => sp.fmt(s.values[i]))]));
+  }
+
+  /* horizontal bars: {items:[{label, value, note}], fmt, color, zero:bool} sorted by caller */
+  function hbar(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const rowH = 26, m = { l: Math.min(150, W * 0.34), r: 64, t: 6, b: 22 }, H = m.t + m.b + rowH * sp.items.length;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bar chart' }, holder);
+      // sp.min (optional): extend the axis below the data, so a long negative bar's value label clears the category labels
+      const vals = sp.items.map(d => d.value), lo = Math.min(sp.min != null ? sp.min : 0, ...vals), hi = Math.max(0, ...vals), ny = nice(lo, hi, 4);
+      const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
+      ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, X(t), H - 6, sp.fmt(t, true), 'ax', 'middle'); });
+      sp.items.forEach((d, i) => {
+        const y = m.t + i * rowH + 4, h = rowH - 8, a = X(Math.min(0, d.value)), b = X(Math.max(0, d.value));
+        txt(svg, m.l - 8, y + h / 2 + 4, d.label, 'cat', 'end');
+        const r = el('rect', { x: a, y, width: Math.max(1, b - a), height: h, rx: 3, class: 'bar', style: 'fill:' + (d.color || sp.color) }, svg);
+        txt(svg, d.value >= 0 ? b + 6 : a - 6, y + h / 2 + 4, sp.fmt(d.value), 'val', d.value >= 0 ? 'start' : 'end');
+        const hit = el('rect', { x: m.l, y: y - 4, width: W - m.l - m.r, height: rowH, class: 'hit' }, svg);
+        const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(d.label) + '</b><div>' + sp.fmt(d.value) + (d.note ? ' · ' + esc(d.note) : '') + '</div>', ev); };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+      });
+    });
+    table(host, ['', sp.unit || 'value'], sp.items.map(d => [d.label, sp.fmt(d.value)]));
+  }
+
+  /* vertical stacked bars by year: {x:[years], stacks:[{name, values, color}], fmt, prov} */
+  function stack(host, sp) {
+    legend(host, sp.stacks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 52, r: 12, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'stacked bars' }, holder);
+      const tot = sp.x.map((_, i) => sp.stacks.reduce((a, s) => a + Math.max(0, s.values[i]), 0)), ny = nice(0, Math.max(...tot), 4);
+      const bw = (W - m.l - m.r) / sp.x.length, Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const i0 = sp.x.indexOf(sp.prov[0]);
+        if (i0 >= 0) { el('rect', { x: m.l + i0 * bw, y: m.t, width: (sp.x.length - i0) * bw, height: H - m.t - m.b, class: 'prov' }, svg); txt(svg, W - m.r, m.t - 7, 'provisional', 'provlab', 'end'); }
+      }
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 5 : (W < 700 ? 3 : 2);
+      sp.x.forEach((v, i) => {
+        if ((v - sp.x[0]) % step === 0) txt(svg, m.l + (i + 0.5) * bw, H - 8, String(v), 'ax', 'middle');
+        let acc = 0; const segs = [];
+        sp.stacks.forEach(s => {
+          const v0 = Math.max(0, s.values[i]); const y1 = Y(acc + v0), y0 = Y(acc);
+          segs.push(el('rect', { x: m.l + i * bw + bw * 0.14, y: y1, width: bw * 0.72, height: Math.max(0, y0 - y1 - (acc + v0 > 0 ? 1 : 0)), class: 'seg', style: 'fill:' + s.color }, svg));
+          acc += v0;
+        });
+        const hit = el('rect', { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+        const mv = ev => {
+          segs.forEach(r => r.classList.add('on'));
+          const pv = sp.prov && v >= sp.prov[0] ? ' <em>provisional</em>' : '';
+          showTip('<b>' + v + '</b>' + pv + sp.stacks.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join('') + '<div class="tot">Total <span>' + sp.fmt(tot[i]) + '</span></div>', ev);
+        };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { segs.forEach(r => r.classList.remove('on')); hideTip(); });
+      });
+    });
+    table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
+  }
+
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  function group(host, sp) {
+    legend(host, sp.series);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
+      const hi = sp.yMax || Math.max(...sp.series.flatMap(s => s.values)), ny = nice(0, hi, 4);
+      const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      sp.groups.forEach((g, gi) => {
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
+        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        sp.series.forEach((s, k) => {
+          const v = s.values[gi]; if (v == null) return;
+          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(v), width: bw - 2, height: Y(0) - Y(v), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+      });
+      if (sp.ref) {
+        sp.ref.forEach(rf => {
+          const gi = rf.group, cx = m.l + (gi + 0.5) * gw;
+          el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        });
+      }
+    });
+    table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
+     hl marks this dataset's row */
+  function range(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const rowH = 28, m = { l: Math.min(190, W * 0.4), r: 18, t: 6, b: 24 }, H = m.t + m.b + rowH * sp.rows.length;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'ranges' }, holder);
+      const vals = sp.rows.flatMap(r => [r.lo, r.hi]), ny = nice(sp.min != null ? sp.min : Math.min(...vals), Math.max(...vals), 4);
+      const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
+      ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: 'grid' }, svg); txt(svg, X(t), H - 7, sp.fmt(t, true), 'ax', 'middle'); });
+      const ours = sp.rows.find(r => r.hl);
+      if (ours) el('rect', { x: X(ours.lo), y: m.t, width: Math.max(2, X(ours.hi) - X(ours.lo)), height: H - m.t - m.b, class: 'band' }, svg);
+      sp.rows.forEach((r, i) => {
+        const y = m.t + i * rowH + rowH / 2, c = r.hl ? 'var(--accent)' : 'var(--s1)';
+        txt(svg, m.l - 10, y + 4, r.label, r.hl ? 'cat hl' : 'cat', 'end');
+        const shapes = [];
+        if (r.hi > r.lo) shapes.push(el('rect', { x: X(r.lo), y: y - 5, width: X(r.hi) - X(r.lo), height: 10, rx: 5, class: 'bar', style: 'fill:' + c }, svg));
+        else shapes.push(el('circle', { cx: X(r.lo), cy: y, r: 6, class: 'bar', style: 'fill:' + c }, svg));
+        const hit = el('rect', { x: 0, y: y - rowH / 2, width: W, height: rowH, class: 'hit' }, svg);
+        const mv = ev => { shapes.forEach(s => s.classList.add('on')); showTip('<b>' + esc(r.label) + '</b><div>' + (r.hi > r.lo ? sp.fmt(r.lo) + ' – ' + sp.fmt(r.hi) : sp.fmt(r.lo)) + ' ' + esc(sp.unit || '') + '</div>' + (r.note ? '<div class="note">' + esc(r.note) + '</div>' : ''), ev); };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { shapes.forEach(s => s.classList.remove('on')); hideTip(); });
+      });
+    });
+    table(host, ['', 'low', 'high', 'note'], sp.rows.map(r => [r.label, sp.fmt(r.lo), sp.fmt(r.hi), r.note || '']));
+  }
+
+  /* MODIS tile heatmap: {cells:[[h, v, ratio, weight]], lo:0.5, hi:2} — ratio on a log scale, diverging around 1 */
+  function tiles(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const nx = 36, ny = 18, cw = W / nx, H = Math.round(cw * ny) + 34;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'tile map' }, holder);
+      el('rect', { x: 0, y: 0, width: W, height: cw * ny, rx: 4, class: 'tileframe' }, svg);
+      const neg = cssv('--dneg'), mid = cssv('--dmid'), pos = cssv('--dpos'), L = Math.log2(sp.hi || 2);
+      const col = r => { const t = Math.max(-1, Math.min(1, Math.log2(r) / L)); return t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t); };
+      sp.cells.forEach(c => {
+        const [h, v, r, w] = c, x = h * cw, y = v * cw;
+        const rc = el('rect', { x: x + 0.5, y: y + 0.5, width: cw - 1, height: cw - 1, rx: 1.5, class: 'tile', style: 'fill:' + col(r) }, svg);
+        const mv = ev => { rc.classList.add('on'); showTip('<b>Tile h' + String(h).padStart(2, '0') + 'v' + String(v).padStart(2, '0') + '</b><div>ratio <span>' + r.toFixed(2) + '</span></div>' + (sp.wfmt ? '<div class="note">' + sp.wfmt(w) + '</div>' : ''), ev); };
+        rc.addEventListener('pointermove', mv); rc.addEventListener('pointerdown', mv);
+        rc.addEventListener('pointerleave', () => { rc.classList.remove('on'); hideTip(); });
+      });
+      const gy = cw * ny + 12, gw = Math.min(240, W * 0.5), gx = (W - gw) / 2, n = 24;
+      for (let i = 0; i < n; i++) { const t = -1 + 2 * (i + 0.5) / n; el('rect', { x: gx + i * gw / n, y: gy, width: gw / n + 0.5, height: 8, style: 'fill:' + (t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t)) }, svg); }
+      const lo = sp.lo || 0.5, hi = sp.hi || 2;
+      txt(svg, gx - 6, gy + 8, lo + '×', 'ax', 'end'); txt(svg, gx + gw / 2, gy + 21, '1×', 'ax', 'middle'); txt(svg, gx + gw + 6, gy + 8, hi + '×', 'ax');
+      if (sp.legend) txt(svg, W, gy + 21, sp.legend, 'ax', 'end');
+    });
+    table(host, ['Tile', 'Ratio'], sp.cells.slice().sort((a, b) => b[2] - a[2]).map(c => ['h' + String(c[0]).padStart(2, '0') + 'v' + String(c[1]).padStart(2, '0'), c[2].toFixed(2)]));
+  }
+
+  /* signed stacked bars with a net line (12-02, the 30 m findings): {x:[years], pos:[{name, values, color}], neg:[{name, values,
+     color}] (magnitudes, drawn below zero), net:{name, values, color}, fmt, h, prov:[y0], xticks:[years]} */
+  function diverge(host, sp) {
+    legend(host, [...sp.pos, ...sp.neg, ...(sp.net ? [sp.net] : [])]);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 260, m = { l: 52, r: 14, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'gains and losses' }, holder);
+      const up = sp.x.map((_, i) => sp.pos.reduce((a, s) => a + Math.max(0, s.values[i] || 0), 0));
+      const dn = sp.x.map((_, i) => sp.neg.reduce((a, s) => a + Math.max(0, s.values[i] || 0), 0));
+      const nv = sp.net ? sp.net.values.filter(v => v != null) : [];
+      const ny = nice(Math.min(-Math.max(...dn), ...nv, 0), Math.max(...up, ...nv, 0), 5);
+      const bw = (W - m.l - m.r) / sp.x.length, Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const i0 = sp.x.indexOf(sp.prov[0]);
+        if (i0 >= 0) { el('rect', { x: m.l + i0 * bw, y: m.t, width: (sp.x.length - i0) * bw, height: H - m.t - m.b, class: 'prov' }, svg); txt(svg, W - m.r, m.t - 7, 'provisional', 'provlab', 'end'); }
+      }
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 10 : (W < 700 ? 5 : 5);
+      sp.x.forEach((v, i) => {
+        if (sp.xticks ? sp.xticks.includes(v) : (v % step === 0)) txt(svg, m.l + (i + 0.5) * bw, H - 8, String(v), 'ax', 'middle');
+        const segs = []; let a = 0;
+        sp.pos.forEach(s => { const v0 = Math.max(0, s.values[i] || 0); segs.push(el('rect', { x: m.l + i * bw + bw * 0.12, y: Y(a + v0), width: bw * 0.76, height: Math.max(0, Y(a) - Y(a + v0)), class: 'seg', style: 'fill:' + s.color }, svg)); a += v0; });
+        a = 0;
+        sp.neg.forEach(s => { const v0 = Math.max(0, s.values[i] || 0); segs.push(el('rect', { x: m.l + i * bw + bw * 0.12, y: Y(-a), width: bw * 0.76, height: Math.max(0, Y(-a - v0) - Y(-a)), class: 'seg', style: 'fill:' + s.color }, svg)); a += v0; });
+        const hit = el('rect', { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+        const mv = ev => {
+          segs.forEach(r => r.classList.add('on'));
+          const pv = sp.prov && v >= sp.prov[0] ? ' <em>provisional</em>' : '';
+          showTip('<b>' + v + '</b>' + pv + sp.pos.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>+' + sp.fmt(s.values[i]) + '</span></div>').join('')
+            + sp.neg.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>−' + sp.fmt(s.values[i]) + '</span></div>').join('')
+            + (sp.net ? '<div class="tot">' + esc(sp.net.name) + ' <span>' + (sp.net.values[i] > 0 ? '+' : '') + sp.fmt(sp.net.values[i]) + '</span></div>' : ''), ev);
+        };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { segs.forEach(r => r.classList.remove('on')); hideTip(); });
+      });
+      if (sp.net) {
+        let d = '', pen = false;
+        sp.net.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + (m.l + (i + 0.5) * bw).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
+        const p = el('path', { d, class: 'ln', style: 'stroke:' + sp.net.color + ';pointer-events:none' }, svg);
+        svg.appendChild(p);
+      }
+    });
+    table(host, ['Year', ...sp.pos.map(s => s.name), ...sp.neg.map(s => s.name), ...(sp.net ? [sp.net.name] : [])],
+      sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
+  }
+
+  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  function scatter(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
+      // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
+      const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
+      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
+      txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
+      const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
+      if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
+      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
+      const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
+      const mv = ev => {
+        const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+        let best = null, bd = 1e9;
+        sp.points.forEach(p => { const d = (X(p[0]) - px) ** 2 + (Y(p[1]) - py) ** 2; if (d < bd) { bd = d; best = p; } });
+        if (!best || bd > 400) { hot.setAttribute('visibility', 'hidden'); hideTip(); return; }
+        hot.setAttribute('cx', X(best[0])); hot.setAttribute('cy', Y(best[1])); hot.setAttribute('visibility', 'visible');
+        showTip((best[2] ? '<b>' + esc(best[2]) + '</b>' : '') + '<div>' + esc(sp.xLabel) + ' <span>' + fx(best[0]) + '</span></div><div>' + esc(sp.yLabel) + ' <span>' + sp.fmt(best[1]) + '</span></div>', ev);
+      };
+      hit.addEventListener('pointermove', mv); hit.addEventListener('pointerleave', () => { hot.setAttribute('visibility', 'hidden'); hideTip(); });
+    });
+    if (sp.summary) table(host, ['Statistic', 'Value'], sp.summary);
+  }
+
+  /* two-column flow diagram, losing class -> gaining class: {nodes:[name], colors:[css], links:[{from, to, value}], fmt, h} */
+  function flows(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 300, m = { l: 92, r: 92, t: 10, b: 10 }, gap = 10, nw = 12;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'flows' }, holder);
+      const n = sp.nodes.length, out = Array(n).fill(0), inn = Array(n).fill(0);
+      sp.links.forEach(l => { out[l.from] += l.value; inn[l.to] += l.value; });
+      const tot = out.reduce((a, b) => a + b, 0), k = (H - m.t - m.b - gap * (n - 1)) / Math.max(tot, 1e-9);
+      const lay = arr => { let y = m.t; return arr.map(v => { const a = y; y += v * k + gap; return a; }); };
+      const ly = lay(out), ry = lay(inn), lo = ly.slice(), ro = ry.slice(), xl = m.l, xr = W - m.r;
+      sp.links.slice().sort((a, b) => a.from - b.from || a.to - b.to).forEach(l => {
+        const h = l.value * k, y0 = lo[l.from], y1 = ro[l.to]; lo[l.from] += h; ro[l.to] += h;
+        const cx = (xl + nw + xr) / 2;
+        const d = `M${xl + nw},${y0} C${cx},${y0} ${cx},${y1} ${xr},${y1} L${xr},${y1 + h} C${cx},${y1 + h} ${cx},${y0 + h} ${xl + nw},${y0 + h} Z`;
+        const op = l.from === l.to ? '.13' : '.5';   // the cover that stayed: faint, so the changes read
+        const p = el('path', { d, style: 'fill:' + sp.colors[l.from] + ';fill-opacity:' + op }, svg);
+        const what = l.from === l.to ? ' (stayed)' : '';
+        p.addEventListener('pointermove', ev => { p.style.fillOpacity = '.75'; showTip('<b>' + esc(sp.nodes[l.from]) + ' → ' + esc(sp.nodes[l.to]) + what + '</b><div>' + sp.fmt(l.value) + '</div>', ev); });
+        p.addEventListener('pointerleave', () => { p.style.fillOpacity = op; hideTip(); });
+      });
+      sp.nodes.forEach((nm, i) => {
+        if (out[i] > 0) { el('rect', { x: xl, y: ly[i], width: nw, height: out[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xl - 8, ly[i] + out[i] * k / 2 + 4, nm + ' ' + sp.fmt(out[i], true), 'dl', 'end'); }
+        if (inn[i] > 0) { el('rect', { x: xr, y: ry[i], width: nw, height: inn[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xr + nw + 8, ry[i] + inn[i] * k / 2 + 4, nm + ' ' + sp.fmt(inn[i], true), 'dl'); }
+      });
+      txt(svg, xl, H - 1, sp.leftLabel || 'lost', 'ax', 'start'); txt(svg, xr + nw, H - 1, sp.rightLabel || 'gained', 'ax', 'end');
+    });
+    table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
+  }
+
+  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+})();
+</script>
+<script>
+const D = {"source":"Wildland Almanac - Global 500 m v2027.0 release COGs; 9.27 km block sums","years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"cover_global_mha":{"tree":[4045.2,4054.8,4058.0,4067.3,4071.8,4077.4,4085.8,4104.8,4119.0,4119.2,4118.3,4127.7,4132.5,4139.3,4149.1,4147.8,4148.6,4155.4,4165.5,4171.0,4177.5,4183.3,4185.9],"shrub":[1476.2,1478.5,1480.4,1481.2,1481.2,1480.8,1479.6,1481.2,1491.0,1491.3,1490.4,1490.3,1489.6,1494.0,1494.0,1490.5,1491.9,1493.8,1492.8,1489.2,1487.0,1484.7,1478.3],"herb":[3946.9,3942.4,3939.7,3934.7,3938.2,3936.8,3935.7,3930.8,3921.8,3920.5,3919.2,3913.3,3914.8,3918.0,3914.0,3910.6,3919.6,3914.2,3910.8,3912.5,3916.4,3922.9,3950.6],"bare":[2477.4,2468.4,2465.3,2459.6,2452.3,2448.4,2442.0,2426.9,2410.9,2412.0,2414.6,2410.9,2405.7,2391.7,2385.8,2394.0,2382.5,2379.8,2375.3,2373.3,2366.3,2358.2,2336.7]},"cover_region_mha":{"N America":{"tree":[701.14,703.28,705.36,704.35,705.79,706.67,708.12,710.71,711.29,712.09,713.9,716.6,719.51,721.06,722.8,723.07,724.51,725.94,726.52,726.97,727.52,728.43,727.69],"shrub":[241.51,241.7,243.37,243.22,242.39,243.31,243.55,243.55,245.95,245.29,244.96,245.31,244.58,245.27,245.56,245.55,245.87,246.52,245.6,245.36,243.97,242.92,240.67],"herb":[749.37,749.81,751.26,751.31,751.67,750.18,749.26,746.83,741.58,740.13,739.6,739.68,742.11,740.32,738.82,737.91,737.41,735.42,735.07,734.61,735.89,734.75,736.25],"bare":[200.94,198.15,192.84,193.99,193.13,192.82,192.05,191.6,193.36,194.63,193.9,190.95,186.73,186.29,185.92,186.56,185.34,185.27,186.4,186.64,186.15,187.31,189.44]},"S America":{"tree":[904.68,903.62,902.14,900.86,899.99,898.51,898.78,899.38,898.59,896.8,895.66,897.16,897.06,895.45,895.48,895.27,894.94,893.57,892.05,890.88,890.73,889.88,888.72],"shrub":[221.8,222.12,222.76,222.52,222.34,222.47,222.25,221.13,221.1,221.36,220.92,220.37,220.58,221.4,220.85,220.64,220.28,220.67,220.83,219.93,218.68,217.01,213.97],"herb":[417.17,417.78,418.68,419.98,420.79,422.39,422.42,423.39,424.48,426.2,428.04,427.81,428.55,429.63,431.4,431.97,432.63,433.47,434.59,436.44,438.79,441.66,446.17],"bare":[114.42,114.08,113.94,114.06,114.26,113.97,113.78,113.41,113.07,112.75,112.61,112.03,111.22,111.09,109.94,109.78,109.79,110.02,110.14,110.6,109.91,109.78,110.0]},"Europe":{"tree":[217.3,217.77,218.08,218.59,219.14,219.51,219.93,220.41,220.83,221.23,221.7,222.1,222.48,222.88,223.21,223.43,223.74,224.07,224.4,224.7,225.07,225.47,225.86],"shrub":[54.21,54.13,54.12,54.04,53.95,53.86,53.78,53.68,53.6,53.51,53.41,53.32,53.23,53.14,53.06,53.01,52.94,52.86,52.77,52.69,52.59,52.45,52.32],"herb":[126.93,126.58,126.25,125.87,125.48,125.22,124.91,124.59,124.29,124.01,123.72,123.45,123.21,122.96,122.75,122.6,122.42,122.24,122.05,121.88,121.68,121.47,121.28],"bare":[13.62,13.54,13.51,13.42,13.33,13.28,13.23,13.16,13.1,13.05,12.98,12.94,12.88,12.82,12.77,12.73,12.68,12.62,12.58,12.54,12.5,12.48,12.44]},"Russia":{"tree":[794.67,796.09,798.24,799.79,801.52,803.33,804.77,806.49,808.08,809.44,810.37,811.79,812.72,814.3,815.16,816.0,817.17,817.8,818.27,818.1,818.36,817.96,816.51],"shrub":[148.73,148.68,148.59,148.56,148.54,148.55,148.53,148.54,148.7,148.76,148.9,149.09,149.1,149.19,149.24,149.42,149.71,149.94,150.2,150.55,150.8,151.14,151.18],"herb":[572.49,571.76,570.49,569.64,568.6,567.45,566.62,565.45,564.19,563.2,562.54,561.39,560.93,559.87,559.46,559.02,558.2,557.53,556.77,556.95,557.32,557.73,559.12],"bare":[55.08,54.41,53.7,53.15,52.64,52.12,51.69,51.31,50.96,50.72,50.53,50.25,50.0,49.67,49.48,49.2,48.82,48.82,48.96,48.91,48.58,48.79,49.41]},"Asia":{"tree":[632.76,634.18,636.6,639.33,641.77,643.97,647.17,650.34,653.89,657.16,660.23,663.44,666.38,670.33,673.66,675.56,678.58,681.18,684.14,687.39,689.98,694.57,696.06],"shrub":[232.49,232.46,232.17,231.95,233.4,233.16,233.38,233.45,234.47,235.11,235.56,236.21,236.43,238.14,238.29,237.41,239.29,239.77,238.86,238.87,239.81,241.19,240.72],"herb":[855.12,855.94,852.12,848.61,849.1,847.13,847.07,846.04,843.62,843.46,843.22,841.82,841.58,844.4,843.97,842.08,846.89,842.53,834.52,829.4,830.86,830.75,834.96],"bare":[945.11,943.34,944.87,945.74,941.22,941.01,937.51,935.54,933.26,929.65,926.3,923.94,920.81,912.43,909.39,910.2,900.34,901.79,907.83,909.31,904.3,898.51,893.84]},"Africa":{"tree":[608.56,612.34,612.14,617.11,617.75,619.37,620.37,621.54,622.85,622.1,621.85,623.68,622.95,622.79,626.03,625.87,624.96,628.22,631.12,630.51,629.5,629.34,634.52],"shrub":[411.77,414.4,415.91,417.13,417.97,419.15,419.02,418.52,419.43,419.95,421.13,421.68,422.03,423.25,422.4,422.47,423.69,424.07,423.81,421.78,420.34,420.86,421.32],"herb":[801.08,798.51,797.73,798.67,798.61,801.18,801.19,798.95,802.02,801.8,801.88,798.02,795.87,796.21,794.75,794.27,798.02,797.73,803.41,805.07,808.36,809.89,823.22],"bare":[1064.31,1059.79,1059.13,1052.25,1050.63,1045.29,1044.15,1045.71,1040.39,1040.6,1038.84,1039.75,1042.07,1040.71,1039.82,1040.38,1036.2,1032.9,1025.38,1026.61,1026.46,1024.75,1005.64]},"Oceania":{"tree":[171.37,172.76,170.71,172.53,171.02,171.18,171.83,181.12,188.62,185.49,179.69,178.02,176.51,177.62,177.85,173.67,169.71,169.69,174.0,177.49,181.33,182.58,181.46],"shrub":[162.06,161.4,159.88,160.15,158.96,156.74,155.43,158.75,164.15,163.71,161.93,160.68,160.02,160.01,160.99,158.41,156.54,156.38,157.13,156.44,157.16,155.55,154.55],"herb":[410.1,407.35,408.42,405.86,409.19,408.56,409.52,410.82,406.88,406.88,405.43,406.35,407.73,409.8,408.05,407.96,409.16,410.45,409.57,413.29,408.64,411.8,414.72],"bare":[77.39,78.63,80.92,80.62,80.73,83.55,83.25,69.87,60.47,64.3,73.22,74.77,75.81,72.49,72.35,79.03,83.23,82.3,77.95,72.61,72.32,70.49,69.89]}},"cover_band_mha":{"boreal >=50N":{"tree":[1199.11,1200.95,1203.79,1205.92,1208.57,1211.18,1213.57,1216.33,1219.0,1221.55,1223.7,1225.98,1227.72,1230.31,1232.63,1233.71,1235.62,1237.64,1239.81,1240.26,1240.46,1240.92,1238.45],"shrub":[264.31,264.36,264.54,264.84,265.09,265.21,265.31,265.48,265.97,266.14,266.23,266.49,266.47,266.87,267.12,267.2,267.56,267.85,268.08,268.39,268.25,268.62,268.23],"herb":[1019.89,1019.42,1017.73,1016.75,1015.28,1013.93,1012.75,1011.13,1008.97,1007.46,1006.5,1005.02,1004.25,1002.57,1001.34,1001.25,1000.43,999.35,998.1,997.91,998.44,997.65,1000.57],"bare":[189.32,187.82,186.5,185.17,183.91,182.75,181.66,180.6,179.72,178.77,177.8,177.01,176.37,175.46,174.52,173.77,172.68,171.81,171.09,170.85,170.75,171.23,172.11]},"N temperate":{"tree":[755.58,759.21,762.88,763.58,766.95,769.12,772.97,777.54,780.3,783.2,786.87,791.69,796.6,800.97,803.75,805.06,808.65,811.02,812.18,814.61,817.97,822.96,825.15],"shrub":[341.54,341.68,342.68,342.29,342.37,342.8,343.79,343.41,346.2,345.91,345.89,346.49,345.9,347.88,348.21,347.5,349.53,350.55,348.9,348.84,348.71,349.01,346.96],"herb":[1164.59,1166.22,1164.11,1161.48,1162.2,1158.98,1160.85,1157.02,1149.72,1148.4,1147.53,1146.26,1148.61,1149.97,1149.0,1146.05,1150.08,1143.5,1135.28,1129.76,1131.29,1130.12,1133.9],"bare":[1318.31,1313.38,1310.61,1312.77,1308.56,1308.9,1301.98,1301.45,1302.61,1301.33,1298.59,1294.59,1288.01,1280.27,1278.16,1280.38,1270.48,1273.69,1282.57,1285.27,1280.43,1276.23,1272.93]},"tropics":{"tree":[1894.18,1898.21,1896.47,1903.09,1902.88,1903.27,1905.72,1909.55,1911.91,1908.8,1905.75,1907.79,1906.6,1906.41,1911.05,1910.39,1908.43,1911.78,1915.73,1915.66,1918.87,1917.65,1919.84],"shrub":[672.63,673.92,675.16,675.49,675.85,675.32,674.06,674.93,676.06,676.4,678.05,678.53,679.26,681.13,679.26,678.09,679.36,680.78,680.8,677.65,675.92,674.32,671.86],"herb":[1314.4,1310.34,1310.18,1308.4,1310.56,1315.0,1312.95,1308.33,1312.2,1315.26,1317.63,1314.7,1313.94,1315.21,1315.7,1316.1,1320.98,1320.72,1325.1,1328.66,1332.5,1339.43,1356.32],"bare":[807.72,805.34,805.49,799.86,797.61,793.36,793.81,793.36,785.85,785.65,783.98,783.75,784.94,781.89,778.79,780.08,775.4,770.63,762.84,762.99,758.62,755.52,739.72]},"S temperate":{"tree":[196.33,196.41,194.89,194.74,193.38,193.78,193.52,201.39,207.78,205.62,201.95,202.2,201.59,201.64,201.7,198.65,195.87,195.0,197.78,200.51,200.21,201.74,202.44],"shrub":[197.72,198.54,198.03,198.57,197.86,197.51,196.4,197.43,202.79,202.84,200.25,198.75,197.96,198.15,199.42,197.76,195.48,194.64,195.04,194.35,194.07,192.77,191.28],"herb":[448.07,446.45,447.66,448.05,450.12,448.93,449.18,454.32,450.93,449.33,447.53,447.34,447.99,450.24,447.97,447.23,448.06,450.63,452.33,456.15,454.14,455.71,459.79],"bare":[162.01,161.85,162.73,161.83,162.25,163.4,164.55,151.52,142.76,146.26,154.28,155.52,156.4,154.07,154.36,159.79,163.97,163.71,158.83,154.23,156.52,155.22,151.98]}},"cover_epoch_change_mha":{"tree":{"global":118.7,"N America":23.7,"S America":-12.3,"Europe":7.0,"Russia":21.9,"Asia":52.7,"Africa":19.4,"Oceania":6.0},"shrub":{"global":11.3,"N America":2.8,"S America":-2.4,"Europe":-1.5,"Russia":1.8,"Asia":6.8,"Africa":7.9,"Oceania":-4.2},"herb":{"global":-29.8,"N America":-15.0,"S America":18.7,"Europe":-4.7,"Russia":-14.6,"Asia":-22.8,"Africa":6.5,"Oceania":1.9},"bare":{"global":-98.7,"N America":-10.9,"S America":-3.9,"Europe":-1.0,"Russia":-5.6,"Asia":-37.3,"Africa":-34.9,"Oceania":-4.7}},"tree_mean_pct":{"2003":33.9,"2019":34.77,"2020":34.83,"2023":35.01},"agb_global_pg":[622.52,622.8,623.13,623.92,624.68,625.48,626.75,628.99,630.83,631.63,632.47,634.21,635.76,637.16,639.19,640.39,641.95,643.67,645.77,647.96,650.89,653.86,656.79],"agb_region_pg":{"N America":[96.71,96.88,97.13,97.06,97.22,97.31,97.52,97.94,98.09,98.3,98.65,99.05,99.53,99.83,100.14,100.38,100.68,101.01,101.16,101.43,102.02,102.46,102.95],"S America":[164.5,163.54,162.69,161.96,161.47,160.87,160.58,160.43,160.06,159.72,159.55,159.59,159.46,159.1,159.07,159.01,159.06,158.97,158.85,158.98,159.33,159.79,160.32],"Europe":[31.57,31.68,31.8,31.93,32.08,32.22,32.36,32.51,32.67,32.82,32.98,33.13,33.29,33.44,33.59,33.72,33.86,34.0,34.14,34.28,34.43,34.59,34.76],"Russia":[109.69,109.97,110.44,110.85,111.36,111.85,112.32,112.88,113.43,113.96,114.45,115.07,115.62,116.23,116.76,117.31,117.96,118.59,119.18,119.64,120.22,120.87,121.39],"Asia":[115.45,115.67,115.99,116.38,116.65,116.95,117.36,117.87,118.48,118.97,119.48,120.03,120.59,121.22,121.87,122.39,123.05,123.61,124.31,125.1,125.85,126.85,127.55],"Africa":[79.31,79.58,79.68,80.12,80.27,80.46,80.63,80.78,80.95,80.95,80.96,81.09,81.08,81.1,81.39,81.44,81.45,81.75,82.05,82.16,82.28,82.4,82.91],"Oceania":[23.76,23.95,23.87,24.07,24.09,24.27,24.43,25.03,25.6,25.34,24.81,24.68,24.61,24.65,24.78,24.55,24.28,24.12,24.46,24.76,25.14,25.25,25.27],"Antarctica":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"Islands":[0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01],"Unassigned":[1.52,1.52,1.53,1.53,1.53,1.54,1.54,1.55,1.55,1.56,1.56,1.57,1.57,1.58,1.58,1.59,1.59,1.6,1.6,1.61,1.61,1.62,1.62]},"agb_region_2020_pg_blocks":{"N America":100.7,"S America":158.9,"Europe":33.9,"Russia":118.4,"Asia":123.3,"Africa":81.7,"Oceania":24.0},"agb_band_2020_pg":{"boreal >=50N":174.5,"N temperate":128.6,"tropics":318.4,"S temperate":22.2},"dist_years":[2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"dist_tree_gross_mha":[10.79,10.4,9.62,9.94,7.79,7.8,9.36,12.07,13.13,9.96,10.05,10.9,8.13,12.4,12.57,12.98,11.38,12.73,12.85,14.44,16.82,9.84],"dist_tree_net_mha":[5.74,5.12,5.96,6.36,4.09,-0.66,2.85,8.82,9.34,5.9,6.59,6.21,4.5,9.53,9.23,7.66,6.29,8.05,7.48,9.12,10.66,6.25],"dist_agb_gross_pg":[1.732,1.621,1.541,1.54,1.277,1.161,1.393,1.565,1.743,1.401,1.42,1.796,1.31,1.664,1.666,2.024,1.858,1.862,1.802,1.907,2.289,1.295],"dist_agb_net_pg":[1.052,0.931,0.962,1.053,0.795,0.349,0.777,1.142,1.288,0.895,0.94,1.17,0.877,1.29,1.227,1.404,1.304,1.319,1.143,1.116,1.33,0.353],"dist_tree_gross_band_mha":{"boreal >=50N":[2.19,2.08,1.8,1.59,1.79,1.74,2.23,1.8,2.51,2.54,2.76,2.44,2.03,2.96,2.43,2.55,2.55,3.87,3.5,4.64,5.68,3.62],"N temperate":[1.99,3.3,1.87,2.41,1.46,1.23,2.68,2.04,1.66,1.42,1.54,1.67,1.7,2.68,1.79,1.97,3.24,2.84,2.0,1.72,2.42,1.39],"tropics":[5.05,3.76,4.23,4.43,3.53,4.0,3.66,6.78,5.89,3.88,4.42,5.6,3.18,4.28,5.68,4.55,4.39,4.84,5.37,6.75,7.14,3.85],"S temperate":[1.56,1.26,1.72,1.51,1.01,0.83,0.78,1.46,3.07,2.12,1.33,1.19,1.23,2.48,2.67,3.91,1.2,1.18,1.99,1.33,1.59,0.97]},"dist_tree_gross_region_mha":{"N America":[2.85,3.47,2.08,2.17,1.52,1.52,3.14,2.22,1.78,2.02,2.12,2.41,1.61,2.93,2.37,2.16,2.83,3.5,3.26,4.12,4.39,3.02],"S America":[2.76,2.44,1.97,2.45,1.79,2.0,1.92,3.45,2.04,1.71,1.75,3.0,1.9,2.13,1.64,3.39,3.18,3.12,2.83,3.32,3.93,1.87],"Europe":[0.27,0.12,0.1,0.13,0.13,0.1,0.1,0.11,0.11,0.11,0.11,0.11,0.15,0.27,0.2,0.19,0.18,0.22,0.18,0.17,0.16,0.14],"Russia":[0.5,0.86,0.97,0.76,0.99,0.74,1.11,1.03,1.79,1.29,1.42,1.14,1.45,1.29,1.2,1.6,2.05,2.28,1.32,1.68,2.75,1.18],"Asia":[1.74,1.73,1.8,1.98,1.68,1.7,1.59,1.57,1.55,1.6,1.67,1.75,1.19,1.89,1.52,1.76,1.55,1.42,1.93,1.67,2.33,1.61],"Africa":[1.16,0.83,0.99,0.81,1.02,0.98,0.94,1.75,1.58,0.71,1.32,1.42,0.98,0.94,2.28,0.96,1.03,1.56,2.19,2.39,1.55,0.87],"Oceania":[1.49,0.92,1.71,1.64,0.66,0.74,0.53,1.92,4.27,2.48,1.64,1.05,0.83,2.94,3.35,2.89,0.56,0.6,1.11,1.06,1.68,1.13]},"dist_occurrence_mha":[388.2,332.4,317.8,297.4,273.6,247.0,224.3,332.8,314.6,318.0,288.5,240.3,256.1,280.8,250.8,272.5,312.3,274.1,252.7,303.6,306.2,303.4,328.5],"dist_cum_tree_gross_mha":218.1,"dist_cum_agb_gross_pg":32.58,"gpp_pgc":[131.01,132.56,132.07,133.54,133.41,132.33,133.35,134.31,135.76,134.9,134.11,135.67,135.91,136.94,137.52,136.39,137.53,139.85,139.29,139.28,141.45,143.0,142.07],"aet_tkm3":[68.1,67.86,67.46,67.81,67.81,66.53,66.82,68.1,68.42,68.03,66.89,67.46,67.58,68.3,68.18,67.5,67.45,68.28,67.65,66.95,68.63,68.89,67.61],"runoff_tkm3":[31.07,30.85,30.85,32.14,33.47,35.15,33.61,34.63,36.01,32.49,34.54,33.38,30.94,32.16,35.05,33.82,33.3,33.76,33.09,33.5,29.22,30.25,32.68],"w33":{"totals":{"gpp":{"mean":136.2,"min":131.0,"max":143.0},"aet":{"mean":67.8,"min":66.5,"max":68.9},"runoff":{"mean":32.9,"min":29.2,"max":36.0},"agb_2010_all_pg":629.0,"agb_2010_tree30_pg":561.0,"mapped_mha_cover":11931.0,"mapped_mha_water":13009.0},"refs":{"gpp":{"source":"Beer et al. 2010, Science 329:834","value":123.0,"pm_or_hi":8.0,"unit":"Pg C/yr","note":"flux towers and diagnostic models; all land"},"aet":{"source":"Pan et al. 2020, Hydrol. Earth Syst. Sci. 24:1485","value":65.6,"pm_or_hi":68.7,"unit":"thousand km³/yr","note":"ensemble of global estimates; all land"},"runoff":{"source":"Dai & Trenberth 2002, J. Hydrometeorol. 3:660","value":37.288,"pm_or_hi":0.662,"unit":"thousand km³/yr","note":"river discharge from the continents"},"agb":{"source":"Santoro et al. 2021, Earth Syst. Sci. Data 13:3927","value":522.0,"pm_or_hi":null,"unit":"Pg dry mass","note":"forests, around 2010; published forest estimates 426–571"}},"hotspots":[{"name":"Southern China","box":[22,34,100,120],"cls":"tree","callout":[26.5,110.0],"area_mha":214.9,"2021-23":{"tree":{"from":51.9,"to":62.6,"pp":10.67,"mha":22.94},"shrub":{"from":13.5,"to":11.7,"pp":-1.83,"mha":-3.93},"herb":{"from":31.8,"to":23.5,"pp":-8.32,"mha":-17.88},"bare":{"from":2.4,"to":1.8,"pp":-0.54,"mha":-1.16},"agb_pct":26.0},"2023-25":{"tree":{"from":51.9,"to":63.3,"pp":11.44,"mha":24.6},"shrub":{"from":13.5,"to":11.5,"pp":-2.04,"mha":-4.38},"herb":{"from":31.8,"to":23.0,"pp":-8.84,"mha":-19.0},"bare":{"from":2.4,"to":1.8,"pp":-0.57,"mha":-1.22},"agb_pct":29.2},"x":79.01,"y":32.95,"set":"tree","cx":85.01,"cy":37.95},{"name":"Central and southern India","box":[12,26,74,88],"cls":"tree","callout":[21.0,82.0],"area_mha":71.1,"2021-23":{"tree":{"from":30.9,"to":38.3,"pp":7.47,"mha":5.32},"shrub":{"from":22.4,"to":20.5,"pp":-1.95,"mha":-1.39},"herb":{"from":40.8,"to":36.0,"pp":-4.76,"mha":-3.39},"bare":{"from":4.2,"to":3.1,"pp":-1.04,"mha":-0.74},"agb_pct":27.9},"2023-25":{"tree":{"from":30.9,"to":39.0,"pp":8.15,"mha":5.8},"shrub":{"from":22.4,"to":20.1,"pp":-2.3,"mha":-1.64},"herb":{"from":40.8,"to":35.8,"pp":-4.99,"mha":-3.55},"bare":{"from":4.2,"to":3.1,"pp":-1.11,"mha":-0.79},"agb_pct":31.2},"x":72.05,"y":37.44,"set":"tree","cx":70.05,"cy":48.44},{"name":"Savanna north of the Congo forest","box":[3,10,15,35],"cls":"tree","callout":[6.5,24.0],"area_mha":170.7,"2021-23":{"tree":{"from":41.6,"to":47.0,"pp":5.34,"mha":9.12},"shrub":{"from":19.2,"to":19.5,"pp":0.32,"mha":0.54},"herb":{"from":38.5,"to":33.1,"pp":-5.42,"mha":-9.26},"bare":{"from":1.0,"to":0.6,"pp":-0.41,"mha":-0.69},"agb_pct":9.8},"2023-25":{"tree":{"from":41.6,"to":47.4,"pp":5.82,"mha":9.93},"shrub":{"from":19.2,"to":19.4,"pp":0.18,"mha":0.31},"herb":{"from":38.5,"to":32.7,"pp":-5.8,"mha":-9.9},"bare":{"from":1.0,"to":0.6,"pp":-0.4,"mha":-0.68},"agb_pct":11.0},"x":56.65,"y":49.64,"set":"tree","cx":47.65,"cy":56.64},{"name":"Eastern Siberia","box":[55,70,100,140],"cls":"tree","callout":[63.0,120.0],"area_mha":334.4,"2021-23":{"tree":{"from":60.2,"to":62.0,"pp":1.76,"mha":5.88},"shrub":{"from":8.8,"to":8.9,"pp":0.13,"mha":0.43},"herb":{"from":27.5,"to":25.9,"pp":-1.59,"mha":-5.32},"bare":{"from":2.8,"to":2.6,"pp":-0.15,"mha":-0.51},"agb_pct":9.9},"2023-25":{"tree":{"from":60.2,"to":61.4,"pp":1.21,"mha":4.06},"shrub":{"from":8.8,"to":9.0,"pp":0.21,"mha":0.7},"herb":{"from":27.5,"to":26.5,"pp":-1.07,"mha":-3.57},"bare":{"from":2.8,"to":2.7,"pp":-0.1,"mha":-0.34},"agb_pct":10.4},"x":74.36,"y":7.57,"set":"tree","cx":77.36,"cy":3.0},{"name":"European Russia","box":[52,62,34,52],"cls":"tree","callout":[57.0,43.0],"area_mha":96.9,"2021-23":{"tree":{"from":73.6,"to":76.4,"pp":2.84,"mha":2.75},"shrub":{"from":6.5,"to":6.1,"pp":-0.47,"mha":-0.46},"herb":{"from":20.0,"to":18.1,"pp":-1.95,"mha":-1.89},"bare":{"from":0.5,"to":0.4,"pp":-0.03,"mha":-0.03},"agb_pct":8.2},"2023-25":{"tree":{"from":73.6,"to":76.6,"pp":3.06,"mha":2.97},"shrub":{"from":6.5,"to":6.0,"pp":-0.49,"mha":-0.48},"herb":{"from":20.0,"to":17.9,"pp":-2.1,"mha":-2.03},"bare":{"from":0.5,"to":0.4,"pp":-0.03,"mha":-0.03},"agb_pct":9.1},"x":59.26,"y":10.98,"set":"tree","cx":55.26,"cy":3.0},{"name":"Western Canadian boreal","box":[58,68,-125,-100],"cls":"tree","callout":[63.0,-114.0],"area_mha":119.9,"2021-23":{"tree":{"from":34.1,"to":37.0,"pp":2.92,"mha":3.5},"shrub":{"from":12.0,"to":12.7,"pp":0.73,"mha":0.88},"herb":{"from":44.8,"to":43.0,"pp":-1.76,"mha":-2.11},"bare":{"from":9.6,"to":7.8,"pp":-1.75,"mha":-2.1},"agb_pct":8.5},"2023-25":{"tree":{"from":34.1,"to":36.4,"pp":2.22,"mha":2.66},"shrub":{"from":12.0,"to":12.6,"pp":0.56,"mha":0.68},"herb":{"from":44.8,"to":43.5,"pp":-1.29,"mha":-1.55},"bare":{"from":9.6,"to":8.1,"pp":-1.44,"mha":-1.73},"agb_pct":10.4},"x":26.86,"y":7.57,"set":"tree","cx":33.86,"cy":12.57},{"name":"Amazon deforestation arc","box":[-16,-4,-66,-48],"cls":"tree","callout":[-10.0,-55.0],"area_mha":251.5,"2021-23":{"tree":{"from":74.0,"to":69.9,"pp":-4.1,"mha":-10.31},"shrub":{"from":8.5,"to":9.2,"pp":0.71,"mha":1.79},"herb":{"from":17.1,"to":20.5,"pp":3.4,"mha":8.54},"bare":{"from":0.4,"to":0.4,"pp":0.02,"mha":0.06},"agb_pct":-9.9},"2023-25":{"tree":{"from":74.0,"to":69.3,"pp":-4.71,"mha":-11.85},"shrub":{"from":8.5,"to":9.3,"pp":0.77,"mha":1.94},"herb":{"from":17.1,"to":21.1,"pp":3.96,"mha":9.97},"bare":{"from":0.4,"to":0.5,"pp":0.04,"mha":0.1},"agb_pct":-10.2},"x":34.83,"y":63.73,"set":"tree","cx":42.83,"cy":60.73},{"name":"Gran Chaco","box":[-28,-18,-66,-56],"cls":"tree","callout":[-23.0,-61.0],"area_mha":107.9,"2021-23":{"tree":{"from":45.6,"to":42.8,"pp":-2.86,"mha":-3.09},"shrub":{"from":21.8,"to":21.9,"pp":0.07,"mha":0.08},"herb":{"from":27.8,"to":31.2,"pp":3.31,"mha":3.57},"bare":{"from":3.5,"to":3.2,"pp":-0.24,"mha":-0.26},"agb_pct":-6.3},"2023-25":{"tree":{"from":45.6,"to":42.8,"pp":-2.79,"mha":-3.01},"shrub":{"from":21.8,"to":21.2,"pp":-0.61,"mha":-0.66},"herb":{"from":27.8,"to":31.9,"pp":4.1,"mha":4.43},"bare":{"from":3.5,"to":3.2,"pp":-0.29,"mha":-0.31},"agb_pct":-3.4},"x":33.7,"y":74.59,"set":"tree","cx":25.7,"cy":79.59},{"name":"Miombo (Mozambique, Malawi, Zambia)","box":[-20,-10,28,40],"cls":"tree","callout":[-15.0,34.0],"area_mha":122.3,"2021-23":{"tree":{"from":41.2,"to":38.8,"pp":-2.4,"mha":-2.93},"shrub":{"from":26.8,"to":25.9,"pp":-0.89,"mha":-1.08},"herb":{"from":31.4,"to":34.5,"pp":3.09,"mha":3.78},"bare":{"from":0.6,"to":0.7,"pp":0.13,"mha":0.16},"agb_pct":-3.4},"2023-25":{"tree":{"from":41.2,"to":38.5,"pp":-2.79,"mha":-3.41},"shrub":{"from":26.8,"to":25.7,"pp":-1.08,"mha":-1.32},"herb":{"from":31.4,"to":35.0,"pp":3.64,"mha":4.45},"bare":{"from":0.6,"to":0.7,"pp":0.17,"mha":0.21},"agb_pct":-3.6},"x":59.29,"y":67.95,"set":"tree","cx":67.29,"cy":70.95},{"name":"Southern Sahara edge (Sahel)","box":[12,21,-12,30],"cls":"bare","callout":[16.0,10.0],"area_mha":440.0,"2021-23":{"tree":{"from":1.7,"to":2.0,"pp":0.29,"mha":1.28},"shrub":{"from":7.3,"to":8.6,"pp":1.38,"mha":6.06},"herb":{"from":25.5,"to":28.9,"pp":3.44,"mha":15.12},"bare":{"from":65.3,"to":60.2,"pp":-5.05,"mha":-22.21},"agb_pct":16.2},"2023-25":{"tree":{"from":1.7,"to":2.1,"pp":0.4,"mha":1.78},"shrub":{"from":7.3,"to":9.1,"pp":1.8,"mha":7.91},"herb":{"from":25.5,"to":29.7,"pp":4.27,"mha":18.79},"bare":{"from":65.3,"to":59.0,"pp":-6.29,"mha":-27.68},"agb_pct":25.1},"x":52.73,"y":41.59,"set":"dry","cx":50.73,"cy":32.59},{"name":"Indus basin","box":[24,34,64,76],"cls":"bare","callout":[29.0,70.0],"area_mha":83.9,"2021-23":{"tree":{"from":3.0,"to":4.5,"pp":1.48,"mha":1.24},"shrub":{"from":12.2,"to":14.7,"pp":2.49,"mha":2.09},"herb":{"from":23.3,"to":30.2,"pp":6.92,"mha":5.81},"bare":{"from":61.0,"to":50.1,"pp":-10.92,"mha":-9.16},"agb_pct":35.8},"2023-25":{"tree":{"from":3.0,"to":4.8,"pp":1.75,"mha":1.47},"shrub":{"from":12.2,"to":14.8,"pp":2.57,"mha":2.16},"herb":{"from":23.3,"to":32.3,"pp":9.09,"mha":7.63},"bare":{"from":61.0,"to":47.7,"pp":-13.29,"mha":-11.15},"agb_pct":43.4},"x":68.27,"y":30.94,"set":"dry","cx":65.27,"cy":39.94},{"name":"Loess Plateau and Ordos","box":[34,42,100,114],"cls":"bare","callout":[38.0,108.0],"area_mha":100.0,"2021-23":{"tree":{"from":8.1,"to":12.6,"pp":4.48,"mha":4.48},"shrub":{"from":7.8,"to":9.9,"pp":2.08,"mha":2.08},"herb":{"from":50.0,"to":49.2,"pp":-0.81,"mha":-0.81},"bare":{"from":35.0,"to":29.4,"pp":-5.64,"mha":-5.64},"agb_pct":37.4},"2023-25":{"tree":{"from":8.1,"to":13.2,"pp":5.13,"mha":5.13},"shrub":{"from":7.8,"to":10.0,"pp":2.2,"mha":2.2},"herb":{"from":50.0,"to":48.7,"pp":-1.26,"mha":-1.26},"bare":{"from":35.0,"to":29.0,"pp":-5.97,"mha":-5.98},"agb_pct":42.7},"x":76.91,"y":23.97,"set":"dry","cx":82.91,"cy":14.97},{"name":"Kazakh steppe and Central Asian deserts","box":[40,52,48,72],"cls":"bare","callout":[44.0,60.0],"area_mha":209.0,"2021-23":{"tree":{"from":3.3,"to":2.8,"pp":-0.55,"mha":-1.15},"shrub":{"from":10.1,"to":10.7,"pp":0.64,"mha":1.34},"herb":{"from":59.7,"to":55.6,"pp":-4.02,"mha":-8.4},"bare":{"from":27.6,"to":31.6,"pp":4.03,"mha":8.41},"agb_pct":-10.6},"2023-25":{"tree":{"from":3.3,"to":3.3,"pp":-0.07,"mha":-0.15},"shrub":{"from":10.1,"to":11.1,"pp":0.98,"mha":2.04},"herb":{"from":59.7,"to":55.2,"pp":-4.44,"mha":-9.29},"bare":{"from":27.6,"to":31.2,"pp":3.59,"mha":7.51},"agb_pct":-2.6},"x":64.39,"y":19.57,"set":"dry","cx":59.39,"cy":9.57},{"name":"Inland eastern Australia","box":[-30,-22,136,146],"cls":"bare","callout":[-26.0,141.0],"area_mha":88.8,"2021-23":{"tree":{"from":4.8,"to":6.0,"pp":1.13,"mha":1.0},"shrub":{"from":16.1,"to":17.2,"pp":1.06,"mha":0.94},"herb":{"from":48.7,"to":50.7,"pp":2.06,"mha":1.83},"bare":{"from":30.5,"to":26.1,"pp":-4.39,"mha":-3.9},"agb_pct":27.5},"2023-25":{"tree":{"from":4.8,"to":7.0,"pp":2.19,"mha":1.95},"shrub":{"from":16.1,"to":17.6,"pp":1.52,"mha":1.35},"herb":{"from":48.7,"to":52.2,"pp":3.52,"mha":3.13},"bare":{"from":30.5,"to":23.3,"pp":-7.23,"mha":-6.42},"agb_pct":51.0},"x":87.26,"y":77.03,"set":"dry","cx":96.26,"cy":77.03}]},"map_scales":{"tree_change":{"ramp":"div","vmax":20},"bare_change":{"ramp":"div","vmax":20},"agb_change":{"ramp":"div","vmax":40},"tree_2020":{"ramp":"green","vmax":100},"agb_2020":{"ramp":"teal","vmax":300},"loss_cum":{"ramp":"loss","vmax":20},"gpp_mean":{"ramp":"olive","vmax":3000},"aet_mean":{"ramp":"blue","vmax":1400},"ro_mean":{"ramp":"blue","vmax":1500}},"ramps":{"green":{"light":["#eef2e4","#b9d39a","#6fa860","#2f7a3f","#174d28"],"dark":["#1f2a1f","#2c5a32","#3f8a46","#73bd6a","#c4e8a8"]},"teal":{"light":["#e8f1f0","#a9d1cc","#5aa7a0","#21706d","#0b3f43"],"dark":["#16272a","#1e4f52","#2b8079","#5fb7aa","#bfe8de"]},"olive":{"light":["#f3f1dc","#d8d68f","#a4ad4a","#66791f","#34460c"],"dark":["#25261a","#4d5222","#7c8a2c","#b4c352","#e6eda8"]},"loss":{"light":["#e6e3dc","#f3b48f","#e0703f","#b23d17","#6e1d07"],"dark":["#2c2d2a","#6a2e17","#b04a1f","#e8804c","#ffc9a6"]},"blue":{"light":["#eaf1f8","#a9c8e6","#5b97cf","#24609f","#0d3462"],"dark":["#172230","#1f4468","#2f6fa8","#64a2db","#c4defa"]},"div":{"light":["#7a4a12","#c08a4a","#dad6cc","#6aa86c","#1d5e2c"],"dark":["#a8742f","#7a5a33","#3b3a36","#3f7d47","#7cc77a"]}},"flows":{"epochs":["2003–05","2021–23"],"classes":["tree","shrub","herb","bare"],"by_group":{"global":{"gross":[[0.0,39.81,122.34,14.92],[60.01,0.0,34.41,13.6],[190.25,42.76,0.0,37.73],[27.58,35.7,89.82,0.0]],"persist":[3855.0,1353.1,3624.4,2295.0],"m1":[4052.7,1478.4,3943.0,2470.4],"m2":[4171.3,1489.7,3913.2,2371.7],"valid_mha":11931.2},"N America":{"gross":[[0.0,7.74,23.43,3.67],[10.94,0.0,4.48,1.72],[37.62,7.4,0.0,3.63],[6.27,4.34,7.55,0.0]],"persist":[664.5,222.4,693.0,175.8],"m1":[703.3,242.2,750.1,197.3],"m2":[727.0,245.0,735.2,186.4],"valid_mha":1895.4},"S America":{"gross":[[0.0,9.77,32.31,1.75],[8.89,0.0,8.23,1.34],[20.28,4.6,0.0,1.47],[1.92,2.58,3.44,0.0]],"persist":[856.0,200.6,386.8,104.7],"m1":[903.5,222.2,417.9,114.1],"m2":[891.2,219.8,436.6,110.2],"valid_mha":1658.5},"Europe":{"gross":[[0.0,1.42,4.17,0.27],[2.99,0.0,0.4,0.08],[8.35,0.55,0.0,0.16],[0.72,0.22,0.42,0.0]],"persist":[210.7,50.0,115.7,11.9],"m1":[217.7,54.2,126.6,13.6],"m2":[224.7,52.7,121.9,12.5],"valid_mha":412.2},"Russia":{"gross":[[0.0,7.27,23.53,2.3],[9.5,0.0,2.03,0.41],[37.5,3.93,0.0,0.9],[3.77,1.66,2.91,0.0]],"persist":[759.5,134.9,522.5,44.7],"m1":[796.3,148.7,571.6,54.4],"m2":[818.2,150.5,557.0,48.8],"valid_mha":1563.9},"Asia":{"gross":[[0.0,5.53,14.68,2.36],[14.06,0.0,4.87,3.91],[49.47,10.36,0.0,19.9],[6.66,12.58,39.54,0.0]],"persist":[609.2,206.5,763.0,877.7],"m1":[634.5,232.4,854.4,944.4],"m2":[687.2,239.2,831.6,907.1],"valid_mha":2660.2},"Africa":{"gross":[[0.0,6.86,17.34,2.11],[10.06,0.0,8.67,3.76],[28.25,11.86,0.0,8.46],[4.55,11.37,30.41,0.0]],"persist":[580.9,387.4,740.0,1008.9],"m1":[611.0,414.0,799.1,1061.1],"m2":[630.4,422.0,805.6,1026.1],"valid_mha":2883.6},"Oceania":{"gross":[[0.0,1.1,6.44,2.37],[3.41,0.0,5.66,2.34],[8.23,4.0,0.0,3.11],[3.55,2.87,5.27,0.0]],"persist":[160.2,147.9,389.7,65.4],"m1":[171.6,161.1,408.6,79.0],"m2":[177.6,156.9,410.5,74.3],"valid_mha":818.0},"boreal >=50N":{"gross":[[0.0,11.74,38.34,4.44],[16.04,0.0,3.77,0.93],[61.68,7.04,0.0,2.11],[8.81,4.4,8.82,0.0]],"persist":[1140.7,240.6,937.2,162.1],"m1":[1201.3,264.4,1019.0,187.9],"m2":[1240.2,268.2,998.1,170.9],"valid_mha":2660.7},"N temperate":{"gross":[[0.0,5.2,16.52,3.85],[14.3,0.0,7.15,5.91],[54.22,14.11,0.0,24.9],[7.31,13.75,40.47,0.0]],"persist":[729.8,310.3,1055.8,1243.4],"m1":[759.2,342.0,1165.0,1314.1],"m2":[814.9,348.8,1132.1,1282.8],"valid_mha":3574.8},"tropics":{"gross":[[0.0,20.85,57.29,3.72],[25.41,0.0,16.55,3.56],[64.53,17.15,0.0,6.79],[7.53,12.96,33.85,0.0]],"persist":[1805.9,620.6,1206.0,744.8],"m1":[1896.3,673.9,1311.6,806.2],"m2":[1916.8,678.1,1328.8,761.5],"valid_mha":4693.3},"S temperate":{"gross":[[0.0,2.02,10.2,2.91],[4.26,0.0,6.94,3.21],[9.82,4.45,0.0,3.94],[3.93,4.59,6.68,0.0]],"persist":[178.7,181.5,425.5,144.7],"m1":[195.9,198.1,447.4,162.2],"m2":[199.5,194.5,454.2,156.5],"valid_mha":1002.4}}},"bench":{"groups":{"ALL":{"cells":75822859,"events":9017087,"prec":0.73,"base":0.05,"lift":14.06,"p1":0.7,"p2":0.76,"p3":0.72,"rc25":0.73,"pm1":0.9,"slope":0.63,"sumvh":0.44},"moist tropics":{"cells":33471689,"events":4003693,"prec":0.72,"base":0.07,"lift":10.87,"p1":0.69,"p2":0.73,"p3":0.74,"rc25":0.68,"pm1":0.85,"slope":0.6,"sumvh":0.38},"dry tropics":{"cells":8433767,"events":1574884,"prec":0.46,"base":0.04,"lift":12.85,"p1":0.49,"p2":0.52,"p3":0.38,"rc25":0.83,"pm1":0.94,"slope":0.69,"sumvh":0.87},"boreal":{"cells":24958673,"events":2430807,"prec":0.88,"base":0.03,"lift":29.57,"p1":0.86,"p2":0.92,"p3":0.87,"rc25":0.79,"pm1":0.97,"slope":0.65,"sumvh":0.47},"temperate":{"cells":8958730,"events":1007703,"prec":0.79,"base":0.07,"lift":10.81,"p1":0.78,"p2":0.83,"p3":0.78,"rc25":0.7,"pm1":0.95,"slope":0.66,"sumvh":0.35}},"recall":{"any":[0.18,0.33,0.66,0.89],"event":[0.12,0.24,0.54,0.78]},"tmf":{"N America":0.615,"S America":0.827,"Europe":0.0,"Russia":0.0,"Asia":0.692,"Africa":0.538,"Oceania":0.792,"Islands":0.0,"Unassigned":0.717},"tmf_all":0.772,"rep_years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"rep_a":[388.2,332.4,317.8,297.4,273.6,247.0,224.3,332.8,314.6,318.0,288.5,240.3,256.1,280.8,250.8,272.5,312.3,274.1,252.7,303.6,306.2,303.4,328.5],"rep_b":[388.5,332.8,318.3,297.9,274.1,247.3,224.5,333.0,314.8,318.2,288.7,240.4,256.3,281.1,251.1,272.7,312.5,274.2,252.8,303.8,306.3,303.6,331.5],"rep_r_min":0.965331,"rep_tot_maxpct":0.8927386167529527}};
+(function () {
+  const Y = D.years, iy = y => Y.indexOf(y), W = D.w33 || {}, TT = W.totals || {}, RF = W.refs || {};
+  const f0 = v => v == null ? '' : Math.round(v).toLocaleString('en-US');
+  const f1 = v => v == null ? '' : v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const sg = v => Math.round(v) === 0 ? '0' : (v > 0 ? '+' : '−') + f0(Math.abs(v));
+  const sg1 = v => (v > 0 ? '+' : '−') + f1(Math.abs(v));
+  const REG = { 'N America': 'North America', 'S America': 'South America', 'Europe': 'Europe', 'Russia': 'Russia', 'Asia': 'Asia (excl. Russia)', 'Africa': 'Africa', 'Oceania': 'Oceania' };
+  const BAND = [['boreal >=50N', 'North of 50° N', 'var(--s1)'], ['N temperate', '23.5–50° N', 'var(--s2)'], ['tropics', 'Tropics', 'var(--s3)'], ['S temperate', 'South of 23.5° S', 'var(--s4)']];
+  const tropics = D.agb_band_2020_pg['tropics'], agbTot20 = Object.values(D.agb_band_2020_pg).reduce((a, b) => a + b, 0);
+  const lossMean = D.dist_tree_gross_mha.reduce((a, b) => a + b, 0) / D.dist_tree_gross_mha.length;
+  const HS = W.hotspots || [], hs = n => HS.find(h => h.name === n) || null;
+  const pp = (n, c) => { const h = hs(n); return h ? sg1(h['2021-23'][c].pp) : ''; };
+  const agb = D.agb_global_pg, agbPct = 100 * (agb[iy(2023)] / agb[iy(2003)] - 1);
+  const V = {
+    agb20: f0(agb[iy(2020)]), agbC: f0(agb[iy(2020)] * 0.47), tropShare: Math.round(100 * tropics / agbTot20) + ' %',
+    saShare: Math.round(100 * D.agb_region_2020_pg_blocks['S America'] / agbTot20) + ' %',
+    tree20: f0(D.cover_global_mha.tree[iy(2020)]), treePct: f0(D.tree_mean_pct['2020']) + ' %',
+    dTree: sg(D.cover_epoch_change_mha.tree.global), dBare: f0(Math.abs(D.cover_epoch_change_mha.bare.global)),
+    loss: f1(lossMean), cumLoss: f0(D.dist_tree_gross_mha.reduce((a, b) => a + b, 0)),
+    gpp: f0(TT.gpp ? TT.gpp.mean : 0), aet: f1(TT.aet ? TT.aet.mean : 0), ro: f1(TT.runoff ? TT.runoff.mean : 0),
+    gppVs: TT.gpp ? Math.round(100 * (TT.gpp.mean / RF.gpp.value - 1)) + ' %' : '',
+    asiaTree: sg(D.cover_epoch_change_mha.tree['Asia']), saTree: f0(Math.abs(D.cover_epoch_change_mha.tree['S America'])),
+    agbPct: f1(Math.abs(agbPct)) + ' % from 2003 to 2023', dTreeAbs: f0(Math.abs(D.cover_epoch_change_mha.tree.global)),
+    chinaPp: pp('Southern China', 'tree'), sahelPp: pp('Southern Sahara edge (Sahel)', 'bare'), indusPp: pp('Indus basin', 'bare'),
+    kazPp: pp('Kazakh steppe and Central Asian deserts', 'bare'), mapW: f0(TT.mapped_mha_water), mapC: f0(TT.mapped_mha_cover)
+  };
+  document.querySelectorAll('[data-v]').forEach(e => { e.textContent = V[e.dataset.v]; });
+  document.querySelectorAll('.scale').forEach(s => {
+    const r = D.ramps[s.dataset.scale];
+    const bar = t => '<div class="' + (t === 'light' ? 'lt-only' : 'dk-only') + '"><div class="bar" style="background:linear-gradient(90deg,' + r[t].join(',') + ')"></div></div>';
+    s.innerHTML = '<div>' + bar('light') + bar('dark') + '<div class="ends"><span>' + s.dataset.lo + '</span><span>' + s.dataset.hi + '</span></div></div><div>' + s.dataset.unit + '</div>';
+  });
+  // 2: the totals table (W33-3), each earlier estimate checked against its source. Photosynthesis: its level only (W33 round 2: the
+  // trend is held back pending a near-infrared drift check)
+  const tot = [];
+  if (TT.gpp) tot.push(['Gross primary production', f0(TT.gpp.mean) + ' Pg C/yr, 2003–2025 mean', '123 ± 8 Pg C/yr, all land', RF.gpp.source]);
+  if (TT.aet) tot.push(['Evapotranspiration', f1(TT.aet.mean) + ' thousand km³/yr (' + f1(TT.aet.min) + '–' + f1(TT.aet.max) + ')', '65.6–68.7 thousand km³/yr, all land', RF.aet.source]);
+  if (TT.runoff) tot.push(['Runoff', f1(TT.runoff.mean) + ' thousand km³/yr (' + f1(TT.runoff.min) + '–' + f1(TT.runoff.max) + ')', '37.3 ± 0.7 thousand km³/yr of river discharge from the continents', RF.runoff.source]);
+  if (TT.agb_2010_all_pg) tot.push(['Aboveground biomass, 2010', f0(TT.agb_2010_tree30_pg) + ' Pg where tree cover is 30 % or more; ' + f0(TT.agb_2010_all_pg) + ' Pg on all mapped land', '522 Pg in forests (published forest estimates 426–571)', RF.agb.source]);
+  const tb = document.querySelector('#t_tot tbody');
+  tot.forEach(r => { const tr = document.createElement('tr'); r.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }); tb.appendChild(tr); });
+  // 5-8: the hot-spot tables and map callouts, trees and drylands apart (W33 round 2); numbers run on from one set to the next
+  const LIT = {
+    'Southern China': ['Reported across sensors and in national inventories (Chen et al. 2019)', 'afforestation and plantations', 'Yes'],
+    'Loess Plateau and Ordos': ['The core of China\'s greening (Chen et al. 2019)', 'the Grain for Green and Three-North programmes', 'Yes'],
+    'Central and southern India': ['India\'s greening is mostly cropland (Chen et al. 2019); a tree gain this size is not documented', '—', 'Partly'],
+    'Savanna north of the Congo forest': ['Woody encroachment in African savannas (Mitchard & Flintrop 2013)', 'less fire, rainfall or CO₂; not settled', 'Yes'],
+    'Eastern Siberia': ['Greening at the cold edge of the boreal forest (Berner & Goetz 2022)', 'warming; recovery from fire', 'Yes in sign'],
+    'European Russia': ['Europe\'s largest net forest gain (Potapov et al. 2022)', 'farmland abandonment', 'Yes'],
+    'Western Canadian boreal': ['Boreal greening is reported (Berner & Goetz 2022)', 'warming; recovery from older fires untested', 'Yes in sign'],
+    'Amazon deforestation arc': ['Every sensor and national monitoring', 'clearing for pasture and crops', 'Yes'],
+    'Gran Chaco': ['Landsat studies of clearing', 'deforestation for pasture and soy', 'Yes'],
+    'Miombo (Mozambique, Malawi, Zambia)': ['Landsat studies of clearing', 'clearing for farms and charcoal', 'Yes'],
+    'Southern Sahara edge (Sahel)': ['Trees counted in very-high-resolution imagery (Brandt et al. 2020); field biomass matches', 'wetter rainy seasons since the 1980s droughts', 'Mostly'],
+    'Indus basin': ['Regional studies', 'irrigation; wetter years, the 2022 floods', 'Partly'],
+    'Kazakh steppe and Central Asian deserts': ['Little published', 'drought or grazing', 'Untested'],
+    'Inland eastern Australia': ['Weather at the end points', 'drought in 2003–05, La Niña before 2021–23', 'Endpoint weather']
+  };
+  const cname = { tree: 'tree', shrub: 'shrub', herb: 'herbaceous', bare: 'bare' };
+  const sets = [['tree', 't', 't_tree', 'm_tree'], ['dry', 'd', 't_dry', 'm_dry']];
+  let num = 0;
+  sets.forEach(([set, cl, tid, mid]) => {
+    const list = HS.filter(h => (h.set || (h.cls === 'tree' ? 'tree' : 'dry')) === set).map(h => [h, ++num]);
+    const body = document.querySelector('#' + tid + ' tbody');
+    list.forEach(([h, n]) => {
+      const e = h['2021-23'], m = e[h.cls], L = LIT[h.name] || ['', '', ''];
+      const others = ['tree', 'shrub', 'herb', 'bare'].filter(c => c !== h.cls && Math.abs(e[c].pp) >= 1).map(c => cname[c] + ' ' + sg1(e[c].pp));
+      const cells = [String(n), h.name, f1(m.from) + ' → ' + f1(m.to) + ' % (' + sg1(m.mha) + ' Mha)', others.join(', ') || '—', L[0] + (L[1] && L[1] !== '—' ? '; ' + L[1] : ''), L[2]];
+      const tr = document.createElement('tr'); tr.className = cl;
+      cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; td.className = (i === 0 ? 'n ' : '') + (i < 3 ? 'c' : ''); tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    const mt = document.getElementById(mid), marked = list.filter(p => p[0].cx != null);
+    if (!mt || !marked.length) return;
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'lead'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    marked.forEach(([h]) => { const ln = document.createElementNS(ns, 'line'); ln.setAttribute('x1', h.x); ln.setAttribute('y1', h.y); ln.setAttribute('x2', h.cx); ln.setAttribute('y2', h.cy); svg.appendChild(ln); });
+    mt.appendChild(svg);
+    marked.forEach(([h, n]) => {
+      const p = document.createElement('div'); p.className = 'anno'; p.style.left = h.x + '%'; p.style.top = h.y + '%'; p.setAttribute('aria-hidden', 'true'); p.innerHTML = '<i></i>'; mt.appendChild(p);
+      const d = document.createElement('div'); d.className = 'anno'; d.style.left = h.cx + '%'; d.style.top = h.cy + '%'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<b class="' + cl + '">' + n + '</b>'; mt.appendChild(d);
+    });
+    const key = document.createElement('ol'); key.className = 'annokey';
+    key.innerHTML = marked.map(([h, n]) => '<li class="' + cl + '"><b>' + n + '</b>' + h.name + '</li>').join('');
+    mt.insertAdjacentElement('afterend', key);
+  });
+  // 3: cover small multiples (change since 2003, shared scale), net change, and what turned into what
+  const cls = [['tree', 'Tree', 'var(--cover)'], ['shrub', 'Shrub', 'var(--teal)'], ['herb', 'Herbaceous', 'var(--olive)'], ['bare', 'Bare', 'var(--loss)']];
+  const ch = cls.map(c => D.cover_global_mha[c[0]].map(v => +(v - D.cover_global_mha[c[0]][0]).toFixed(1)));
+  const all = ch.flat(), dom = [Math.min(...all), Math.max(...all)];
+  const host = document.getElementById('c_cov');
+  cls.forEach((c, k) => {
+    const d = document.createElement('div'); d.innerHTML = '<p class="csub" style="margin:4px 0 0;color:var(--ink2);font-weight:600">' + c[1] + '</p>'; host.appendChild(d);
+    const cdiv = document.createElement('div'); d.appendChild(cdiv);
+    WAC.line(cdiv, { x: Y, series: [{ name: c[1], values: ch[k], color: c[2] }], fmt: (v, t) => v == null ? '' : (t ? sg(v) : sg(v) + ' Mha'), zero: true, yDomain: dom, h: 150, title: c[1] + ' cover change since 2003' });
+  });
+  const reg = Object.keys(REG);
+  WAC.hbar(document.getElementById('c_covnet'), { items: cls.map(c => ({ label: c[1], value: D.cover_epoch_change_mha[c[0]].global, color: c[2] })),
+    fmt: (v, t) => sg(v), unit: 'Mha', min: 1.6 * Math.min(0, ...cls.map(c => D.cover_epoch_change_mha[c[0]].global)), title: 'Net change by cover type' });
+  WAC.hbar(document.getElementById('c_treereg'), { items: reg.map(r => ({ label: REG[r], value: D.cover_epoch_change_mha.tree[r] })).sort((a, b) => b.value - a.value),
+    fmt: (v, t) => sg(v), color: 'var(--cover)', unit: 'Mha', title: 'Net tree-cover change by region' });
+  const FL = D.flows;
+  if (FL && FL.by_group) {
+    const sel = document.getElementById('flowsel'), groups = ['global', ...reg].filter(g => FL.by_group[g]);
+    sel.innerHTML = groups.map(g => '<option value="' + g + '">' + (g === 'global' ? 'the world' : REG[g]) + '</option>').join('');
+    const nodes = cls.map(c => c[1]), colors = cls.map(c => c[2]);
+    const draw = g => {
+      const f = FL.by_group[g], tot = f.m1.reduce((a, b) => a + b, 0), cut = 0.0005 * tot;
+      const la = [], lc = [];
+      for (let i = 0; i < 4; i++) { la.push({ from: i, to: i, value: f.persist[i] }); for (let j = 0; j < 4; j++) if (i !== j && f.gross[i][j] > cut) { la.push({ from: i, to: j, value: f.gross[i][j] }); lc.push({ from: i, to: j, value: f.gross[i][j] }); } }
+      const nm = g === 'global' ? 'the world' : REG[g];
+      ['c_flowsAll', 'c_flowsChg'].forEach(id => { const e = document.getElementById(id); e.innerHTML = ''; });
+      WAC.flows(document.getElementById('c_flowsAll'), { nodes, colors, links: la, fmt: (v, t) => t ? f0(v) : f0(v) + ' Mha', leftLabel: '2003–05', rightLabel: '2021–23', h: 340, title: 'Cover in 2003-05 and 2021-23, with the exchanges, ' + nm });
+      WAC.flows(document.getElementById('c_flowsChg'), { nodes, colors, links: lc, fmt: (v, t) => t ? f0(v) : f1(v) + ' Mha', leftLabel: 'lost', rightLabel: 'gained', h: 340, title: 'Exchanges between cover types, both ways, ' + nm });
+    };
+    draw('global'); sel.addEventListener('change', () => draw(sel.value));
+  } else document.getElementById('w_flows').style.display = 'none';
+  // 1, 4
+  WAC.hbar(document.getElementById('c_agbreg'), { items: reg.map(r => ({ label: REG[r], value: D.agb_region_2020_pg_blocks[r] })).sort((a, b) => b.value - a.value),
+    fmt: (v, t) => f0(v), color: 'var(--teal)', unit: 'Pg', title: 'Aboveground biomass by region, 2020' });
+  WAC.line(document.getElementById('c_agb'), { x: Y, series: [{ name: 'Global', values: agb, color: 'var(--teal)' }], fmt: (v, t) => v == null ? '' : (t ? f0(v) : f1(v) + ' Pg'), h: 240, title: 'Global aboveground biomass' });
+  const dy = D.dist_years;
+  WAC.stack(document.getElementById('c_loss'), { x: dy, stacks: BAND.map(b => ({ name: b[1], values: D.dist_tree_gross_band_mha[b[0]], color: b[2] })),
+    fmt: (v, t) => v == null ? '' : (t ? f0(v) : f1(v) + ' Mha'), title: 'Tree canopy lost to disturbance by latitude band' });
+  WAC.hbar(document.getElementById('c_lossreg'), { items: reg.map(r => ({ label: REG[r], value: D.dist_tree_gross_region_mha[r].reduce((a, b) => a + b, 0) })).sort((a, b) => b.value - a.value),
+    fmt: (v, t) => f0(v), color: 'var(--loss)', unit: 'Mha', title: 'Tree canopy lost by region' });
+  // 2: water series (the photosynthesis series is held back, W33 round 2)
+  const sm = (id, vals, color, fmt, name, refs) => WAC.line(document.getElementById(id), { x: Y, series: [{ name, values: vals, color }], fmt, h: 190, refs, title: name });
+  sm('c_aet', D.aet_tkm3, 'var(--blue)', (v, t) => v == null ? '' : (t ? f1(v) : f1(v) + ' k km³'), 'Evapotranspiration');
+  sm('c_ro', D.runoff_tkm3, 'var(--s3)', (v, t) => v == null ? '' : (t ? f0(v) : f1(v) + ' k km³'), 'Runoff', [{ value: 37.288, label: '37.3 (Dai & Trenberth 2002)' }]);
+})();
+</script>

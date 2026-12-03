@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Wildland Almanac - an open 30 m record of forests, shrublands &amp; grasslands</title>
+<title>The Wildland Almanac - an open record of forests, shrublands &amp; grasslands</title>
 <style>
   :root{
     --ink:#1b1b1b;
@@ -131,7 +131,7 @@
 
   /* ---------- showcase: real layer in the real viewer ---------- */
   .showcase{padding:30px 0 6px;border-bottom:1px solid var(--line)}
-  .show-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:34px;align-items:start}
+  .show-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:start}
   @media(max-width:760px){.show-grid{grid-template-columns:1fr;gap:22px}}
   .chrome{border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;background:#12081f;
     box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 26px -18px rgba(0,0,0,.45)}
@@ -265,54 +265,42 @@
     word-break:break-word;
   }
 </style>
+<style>
+  .prop-table .prod{font-weight:600;color:var(--ink);white-space:nowrap}
+  .prop-table .prod small{display:block;font-weight:400;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+  .vtag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  @media(max-width:640px){.prop-table .prod{white-space:normal}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
-  "@type": "Dataset",
-  "name": "The Wildland Almanac - California",
-  "alternateName": "Wildland Almanac CA (v2026.1)",
-  "description": "A 30 m Landsat-derived data cube of managed and unmanaged forests, shrublands, and grasslands across California, water years 1985-2025. Covers the vegetated, non-irrigated land surface from backcountry to wildland-urban interface, including managed forests, plantations, and recently disturbed stands; does not cover open water, urbanized land, or intensively managed cropland. Twenty-one layers in six themes: vegetation cover and structure, hydrology, fire hazard and behavior, carbon, drought-driven tree-dieoff risk, and disturbance severity. Reconciled through a single consistent pipeline; distributed as Cloud-Optimized GeoTIFFs with a STAC catalog.",
+  "@type": "DataCatalog",
+  "name": "The Wildland Almanac",
+  "description": "An open record of how forests, shrublands and grasslands change: vegetation cover and structure, carbon, water, fire and disturbance, mapped at 30 m from Landsat for the contiguous United States and California (water years 1985-2026) and at 500 m from MODIS for the world (2003-2025). Release 2027.0, distributed as Cloud-Optimized GeoTIFFs.",
   "url": "https://wildlandalmanac.org/",
-  "sameAs": "https://source.coop/wildland-almanac/california",
-  "version": "v2026.1",
-  "keywords": ["wildland","ecosystem","California","Landsat","remote sensing","vegetation","fire hazard","biomass","hydrology","disturbance","canopy height","30m","time series","Cloud-Optimized GeoTIFF","STAC"],
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "isAccessibleForFree": true,
-  "creator": {
-    "@type": "Organization",
-    "name": "The Wildland Almanac, University of California, Irvine",
-    "url": "https://wildlandalmanac.org/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Source Cooperative",
-    "url": "https://source.coop/wildland-almanac/california"
-  },
-  "includedInDataCatalog": {
-    "@type": "DataCatalog",
-    "name": "Source Cooperative",
-    "url": "https://source.coop/wildland-almanac/california"
-  },
-  "spatialCoverage": {
-    "@type": "Place",
-    "name": "California, USA",
-    "geo": {
-      "@type": "GeoShape",
-      "box": "32.5 -124.5 42.1 -114.1"
-    }
-  },
-  "temporalCoverage": "1985-10-01/2025-09-30",
-  "variableMeasured": ["tree cover fraction","shrub cover fraction","herbaceous cover fraction","bare ground fraction","canopy height","evapotranspiration under fixed precipitation","evapotranspiration under observed precipitation","soil moisture","soil moisture fraction","runoff","runoff under fixed precipitation","fire behavior fuel model","flame length","rate of spread","relative burn probability","aboveground biomass","gross primary production","tree-dieoff vulnerability under observed precipitation","tree-dieoff vulnerability under fixed precipitation","disturbance severity"],
-  "distribution": {
-    "@type": "DataDownload",
-    "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized",
-    "contentUrl": "https://data.source.coop/wildland-almanac/california/v2026.1/"
-  }
+  "creator": {"@type": "Organization", "name": "The Wildland Almanac, University of California, Irvine", "url": "https://wildlandalmanac.org/"},
+  "dataset": [
+    {"@type": "Dataset", "name": "The Wildland Almanac - CONUS 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/conus",
+     "description": "Twenty-four 30 m Landsat-derived properties of the contiguous U.S. wildland surface for water years 1990, 2000, 2010, 2020, 2025 and 2026.",
+     "spatialCoverage": {"@type": "Place", "name": "Contiguous United States"}, "temporalCoverage": "1985-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/conus/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - California 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/california",
+     "description": "Twenty-six 30 m Landsat-derived properties of California's wildland surface for every water year 1985-2026.",
+     "spatialCoverage": {"@type": "Place", "name": "California, USA"}, "temporalCoverage": "1984-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/california/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - Global 500 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/global",
+     "description": "Seventeen 500 m MODIS-derived properties of the world's vegetated land for every calendar year 2003-2025.",
+     "spatialCoverage": {"@type": "Place", "name": "Global land"}, "temporalCoverage": "2003-01-01/2025-12-31",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/global/v2027.0/"}}
+  ]
 }
 </script>
 </head>
 <body>
-
 
 <!-- top bar -->
 <header class="topbar">
@@ -321,6 +309,7 @@
     <nav class="nav">
       <a href="data.html">The Data</a>
       <a href="explore.html">Every Layer</a>
+      <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
       <a href="about.html">About</a>
@@ -333,12 +322,14 @@
 <section class="masthead">
   <div class="wrap">
     <h1 class="title">The Wildland Almanac</h1>
-    <p class="tagline">An open, up-to-date set of 30&nbsp;m rasters for managed and unmanaged forests, shrublands, and grasslands - 41+&nbsp;years of annual vegetation, carbon, water, fuels, fire hazard, and disturbance. It maps both near-current (2025) conditions and change over time (1985–2025). California is released as annual layers (1985–2025); the contiguous U.S. is now released as decadal snapshots (1990–2024).</p>
+    <p class="tagline">An open, regularly updated record of how forests, shrublands and grasslands change &mdash; their vegetation,
+    carbon, water, fire and disturbance. Mapped at 30&nbsp;m from Landsat across the contiguous U.S. and California since 1985, and
+    at 500&nbsp;m from MODIS across the world since 2003.</p>
     <div class="specs">
-      <span><b>CA + CONUS</b>&nbsp;released</span>
-      <span><b>30&nbsp;m</b></span>
-      <span><b>41</b>&nbsp;years</span>
-      <span><b>21</b>&nbsp;properties</span>
+      <span><b>Release 2027.0</b></span>
+      <span><b>CONUS</b>&nbsp;+&nbsp;<b>California</b>&nbsp;30&nbsp;m</span>
+      <span><b>Global</b>&nbsp;500&nbsp;m</span>
+      <span>1985&ndash;2026</span>
       <span><b>CC&nbsp;BY</b></span>
       <span>updated&nbsp;annually</span>
     </div>
@@ -348,20 +339,51 @@
 <!-- intro prose -->
 <section class="intro">
   <div class="wrap">
-    <p>Every property is expressed in physical units already in common use across the management and research communities, and all of them are calculated from the ground floor up by a single pipeline — which is what makes them consistent with one another, and over four decades. Each release reprocesses the whole record rather than appending new years; v2027, covering 1985 through water year 2026, is expected in November 2026.</p>
+    <p>Every property is expressed in physical units already in common use across the management and research communities, and all of them are calculated from the ground floor up by a single pipeline &mdash; which is what makes them consistent with one another, and over four decades. Each release reprocesses the whole record rather than appending new years. <strong>Release 2027.0</strong> covers water years 1985 through 2026 at 30&nbsp;m and calendar years 2003 through 2025 at 500&nbsp;m; earlier releases stay online unchanged.</p>
 
-    <p>Because vegetation, water, carbon, fuels and disturbance are all derived on one grid by one pipeline, questions that span themes — for example, how evapotranspiration responds to canopy loss after a fire — can be asked directly, without having to first find, assemble and reconcile disparate datasets.</p>
+    <p>Because vegetation, water, carbon, fire and disturbance are all derived on one grid by one pipeline, questions that span themes &mdash; for example, how evapotranspiration responds to canopy loss after a fire &mdash; can be asked directly, without having to first find, assemble and reconcile disparate datasets.</p>
 
     <p>Produced by university scientists and shared freely under CC BY.</p>
 
-    <p><strong>How good is it?</strong> Each layer is checked against independent reference data - field plots, flux towers, stream gauges, aerial survey - and the comparisons are published in full, layer by layer, including where the Almanac is weaker than the alternatives. Some layers are better constrained than others, and the differences matter for what you can ask of them.</p>
+    <p><strong>How good is it?</strong> Each layer is checked against independent reference data &mdash; field plots, flux towers, stream gauges, aerial survey and other maps &mdash; and the comparisons are published in full, including where the Almanac is weaker than the alternatives. The benchmarks published so far are for the California v2026.1 release; those for 2027.0 are being prepared.</p>
 
     <div class="cta-row">
       <a class="btn primary" href="explore.html">Look at the data <span class="arrow">→</span></a>
-      <a class="btn ghost" href="benchmarking.html">See how it checks out <span class="arrow">→</span></a>
+      <a class="btn ghost" href="shows.html">See what it shows <span class="arrow">→</span></a>
       <a class="btn ghost" href="use.html">Bring it into your tools <span class="arrow">→</span></a>
-      <a class="btn ghost" href="https://source.coop/wildland-almanac/california">Get the data <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="https://source.coop/wildland-almanac">Get the data <span class="arrow">↗</span></a>
     </div>
+  </div>
+</section>
+
+<!-- the three products -->
+<section class="properties" style="padding-top:30px">
+  <div class="wrap">
+    <h2>Three products, one release</h2>
+    <p class="prop-lede">Release 2027.0 has three members. The two 30&nbsp;m products come from the same national run; California is cut from it and published for every year. Layer names match across products where the quantities match.</p>
+    <table class="prop-table">
+      <thead>
+        <tr><th>Product</th><th>Properties</th><th>Years</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prod"><a href="https://source.coop/wildland-almanac/conus">Contiguous U.S.</a><small>30 m · Landsat</small></td>
+          <td class="count">24 layers</td>
+          <td>Water years 1990, 2000, 2010, 2020, 2025 and 2026. Disturbance is summed over the periods between them (1986&ndash;90 through 2021&ndash;25).</td>
+        </tr>
+        <tr>
+          <td class="prod"><a href="https://source.coop/wildland-almanac/california">California</a><small>30 m · Landsat</small></td>
+          <td class="count">26 layers</td>
+          <td>Every water year, 1985&ndash;2026. Includes two tree die-off risk layers not posted for CONUS.</td>
+        </tr>
+        <tr>
+          <td class="prod"><a href="https://source.coop/wildland-almanac/global">Global</a><small>500 m · MODIS</small></td>
+          <td class="count">17 layers</td>
+          <td>Every calendar year, 2003&ndash;2025: vegetation cover and biomass, disturbance, carbon and water.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="prop-foot">Water years run October&ndash;September. 2026 (30&nbsp;m) and 2024&ndash;25 (global) are provisional. <a href="data.html">Layer details, units and caveats →</a></p>
   </div>
 </section>
 
@@ -370,7 +392,7 @@
   <div class="wrap">
     <div class="scope-frame">
       <h2>What it covers</h2>
-      <p>The Almanac maps the vegetated, non-irrigated land surface of California &mdash; and the contiguous U.S. &mdash; from the backcountry to the wildland&ndash;urban interface: <strong>managed and unmanaged forests, shrublands and grasslands</strong>, including plantations and stands recently thinned, cut, or burned. The data are produced wall&#8209;to&#8209;wall and then masked to exclude areas such as open water, urbanized land, and intensively managed cropland.</p>
+      <p>The 30&nbsp;m products map the vegetated, non-irrigated land surface of the contiguous U.S. &mdash; from the backcountry to the wildland&ndash;urban interface: <strong>managed and unmanaged forests, shrublands and grasslands</strong>, including plantations and stands recently thinned, cut, or burned. The data are produced wall&#8209;to&#8209;wall and then masked to exclude open water, cropland and developed land. The global product covers the world's land outside mostly-cropland, water, snow and the far north.</p>
     </div>
   </div>
 </section>
@@ -378,8 +400,8 @@
 <!-- properties table -->
 <section class="properties">
   <div class="wrap">
-    <h2>Twenty-one properties, six themes</h2>
-    <p class="prop-lede">Each property and year is a separate 30 m Cloud-Optimized GeoTIFF, which are expressed in physical units and parallel metrics that are already in common use.</p>
+    <h2>Six themes at 30&nbsp;m</h2>
+    <p class="prop-lede">Each property and year is a separate Cloud-Optimized GeoTIFF, in physical units and metrics already in common use.</p>
     <table class="prop-table">
       <thead>
         <tr><th>Theme</th><th>Layers</th><th>Coverage</th></tr>
@@ -388,36 +410,36 @@
         <tr>
           <td class="theme">Vegetation cover &amp; structure</td>
           <td class="count">5 layers</td>
-          <td>Fractional cover - tree, shrub, herbaceous, and bare - plus areal-mean canopy height.</td>
+          <td>Fractional cover &mdash; tree, shrub, herbaceous, and bare &mdash; plus areal-mean canopy height.</td>
         </tr>
         <tr>
-          <td class="theme">Hydrology</td>
+          <td class="theme">Carbon</td>
+          <td class="count">6 layers</td>
+          <td>Aboveground live biomass as a map of each year's level, and as a biomass-change record with its annual growth and natural die-off and a guide to which record to use for change; plus gross primary production.<span class="vtag">new: change record</span></td>
+        </tr>
+        <tr>
+          <td class="theme">Water</td>
           <td class="count">6 layers</td>
           <td>Evapotranspiration and runoff, each under both observed and fixed precipitation, plus soil moisture in absolute and fractional form.</td>
         </tr>
         <tr>
-          <td class="theme">Fire hazard &amp; behavior</td>
-          <td class="count">4 layers</td>
-          <td>Landscape fuels (a FARSITE/FlamMap landscape, delivered as single-band layers), plus ELMFIRE-modeled flame length, rate of spread, and relative burn probability.</td>
+          <td class="theme">Fire</td>
+          <td class="count">5 layers</td>
+          <td>The yearly chance of burning in a large wildfire, overall and stand-replacing, and how severe a fire is likely to be if it burns.<span class="vtag">new in 2027.0</span></td>
         </tr>
         <tr>
-          <td class="theme">Carbon sequestration</td>
+          <td class="theme">Tree die-off risk</td>
           <td class="count">2 layers</td>
-          <td>Aboveground live biomass and gross primary production - relevant to nature-based climate solutions.</td>
+          <td>Drought exposure of the tree canopy, as it occurred and under a fixed severe drought. California only in 2027.0.</td>
         </tr>
         <tr>
-          <td class="theme">Forest dieoff risk</td>
+          <td class="theme">Disturbance</td>
           <td class="count">2 layers</td>
-          <td>Tree-canopy drought exposure, both as it actually occurred and under a fixed severe drought (48-month SPI&nbsp;=&nbsp;&minus;2).</td>
-        </tr>
-        <tr>
-          <td class="theme">Disturbance severity</td>
-          <td class="count">2 layers</td>
-          <td>Observed pixel-level annual loss of tree cover and aboveground biomass.</td>
+          <td>Tree cover and biomass lost at detected disturbances &mdash; fire, harvest, insects, drought and storms. Annual in California; summed between snapshots for CONUS.</td>
         </tr>
       </tbody>
     </table>
-    <p class="prop-foot"><a href="data.html">See full layer details, units, and caveats →</a></p>
+    <p class="prop-foot"><a href="data.html">See full layer details, units, and caveats, for all three products →</a></p>
   </div>
 </section>
 
@@ -428,41 +450,41 @@
       <div class="chrome">
         <div class="chrome-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="chrome-url">cog-viewer &nbsp;·&nbsp; Fire_ELMFire_FL &nbsp;·&nbsp; 2025</span>
+          <span class="chrome-url">cog-viewer &nbsp;·&nbsp; CONUS Fire_BurnProb &nbsp;·&nbsp; 2025</span>
         </div>
         <div class="chrome-body">
-          <img src="img/fl_2025_ca.png" width="560" height="840"
-               alt="Modelled flame length across California for water year 2025, 30 m resolution. The Sierra Nevada crest and the Coast Ranges read bright; the Central Valley is masked out.">
+          <img src="img/bp_2025_conus.png" width="900" height="590"
+               alt="The yearly chance of burning in a large wildfire across the contiguous U.S., 2025 landscape, 30 m. The West's mountains and foothills read bright; the Flint Hills and Cross Timbers, Florida and the southern Appalachians stand out in the East.">
         </div>
         <div class="chrome-legend">
-          <span>0&nbsp;m</span><span class="ramp"></span><span>4&nbsp;m+</span>
+          <span>0</span><span class="ramp"></span><span>1.2&nbsp;%/yr</span>
         </div>
       </div>
 
       <div class="show-text">
         <h2>See it before you download it</h2>
-        <p><strong>Flame length, water year 2025.</strong> What would burn if a fire arrived under typical local weather &mdash; brightest along the Sierra crest and through the Coast Ranges, with farmland and urban ground dropping out where the wildland mask excludes them.</p>
-        <p>Every one of the 21 properties opens the same way: pick a layer and a year and it streams
+        <p><strong>The chance of burning in a large wildfire, 2025 landscape.</strong> New in release 2027.0: each pixel's yearly chance of burning in a large wildfire, from its vegetation, structure, burn history, terrain and climate &mdash; brightest in the West's mountains and foothills, with the Flint Hills and Cross Timbers, Florida and the southern Appalachians standing out in the East.</p>
+        <p>Every layer opens the same way: pick a layer and a year and it streams
         straight into your browser from cloud storage, with the colour range and no-data value
         already set. Nothing to install, nothing to download, no account.</p>
 
         <div class="yearpick">
           <label for="heroYr">Water year</label>
-          <input type="range" id="heroYr" min="1985" max="2025" value="2025" step="1">
+          <input type="range" id="heroYr" min="0" max="5" value="4" step="1">
           <span class="yrnum" id="heroYrOut">2025</span>
         </div>
         <div class="cta-row">
           <a class="btn primary" id="heroOpen" target="_blank" rel="noopener" href="#">Open 2025 in the viewer <span class="arrow">&#8599;</span></a>
           <a class="btn ghost" href="explore.html">Every layer, every year <span class="arrow">&rarr;</span></a>
         </div>
-        <p class="show-note">The image above is a fixed 2025 preview. Move the slider and the button
-        opens that year live, at full 30&nbsp;m resolution.</p>
+        <p class="show-note">The image is a fixed preview of 2025. Move the slider through the CONUS years and the button
+        opens that year live, at full 30&nbsp;m resolution. California's files cover every year.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- explore: 6 inner pages -->
+<!-- where to go next -->
 <section class="explore">
   <div class="wrap">
     <h2>Where to go next</h2>
@@ -470,26 +492,38 @@
       <a class="card-link" id="explore" href="explore.html">
         <span class="k">01 · Dive in</span>
         <h3>Every Layer, Every Year</h3>
-        <p>The whole record, openable: 21 properties across 41 water years, 28 individual layers including all eight bands of the fire landscape. One year slider drives the lot, with colour range and no-data already set on every link.</p>
+        <p>The whole record, openable: every layer of CONUS, California and global, every year, one click into the browser viewer with colour range and no-data already set.</p>
         <span class="go">Open any layer →</span>
       </a>
+      <a class="card-link" id="shows" href="shows.html">
+        <span class="k">02 · What it shows</span>
+        <h3>What the Data Show</h3>
+        <p>Maps and charts of what the 2027.0 record shows: for the contiguous U.S., California and the world &mdash; where vegetation, carbon and water changed, and why.</p>
+        <span class="go">See the findings →</span>
+      </a>
       <a class="card-link" id="data" href="data.html">
-        <span class="k">02 · What's in it</span>
+        <span class="k">03 · What's in it</span>
         <h3>The Data</h3>
-        <p>The twenty-one properties, the six theme groups, spatial and temporal coverage, the California and CONUS tiers, license, and how to cite it.</p>
+        <p>The layers of each product, their units, years, grids and masks, the release history, license, and how to cite it.</p>
         <span class="go">Browse the data →</span>
       </a>
       <a class="card-link" id="benchmarking" href="benchmarking.html">
-        <span class="k">03 · How good is it</span>
+        <span class="k">04 · How good is it</span>
         <h3>Benchmarking</h3>
-        <p>What the layers were tested against, on three axes, with strengths and weaknesses at equal detail — including where the Almanac loses to the alternatives, and which comparisons are circular.</p>
+        <p>What the layers were tested against, with strengths and weaknesses at equal detail &mdash; including where the Almanac loses to the alternatives. Currently for California v2026.1.</p>
         <span class="go">See the results →</span>
       </a>
       <a class="card-link" id="use" href="use.html">
-        <span class="k">04 · How to use it</span>
+        <span class="k">05 · How to use it</span>
         <h3>Bring It Into Your Tools</h3>
-        <p>Why the emerging cloud-native geospatial ecosystem can accelerate your work - plus step-by-step guides for streaming the data into ArcGIS&nbsp;Pro, QGIS, and Python. Start here if you want to get to work.</p>
+        <p>Step-by-step guides for streaming the data into ArcGIS&nbsp;Pro, QGIS, Python and R, clipping an area, or downloading in bulk. Start here if you want to get to work.</p>
         <span class="go">See the how-to guides →</span>
+      </a>
+      <a class="card-link" id="about" href="about.html">
+        <span class="k">06 · Who and why</span>
+        <h3>About</h3>
+        <p>How the Almanac is produced, the data and science it is built on, how it got started, and how to reach the team.</p>
+        <span class="go">About the project →</span>
       </a>
     </div>
   </div>
@@ -499,18 +533,19 @@
     <div class="cols">
       <div>
         <h4>The Wildland Almanac</h4>
-        <p>An open geospatial record of how California's wildland landscape changes - California and the contiguous United States both released. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY.</p>
+        <p>An open geospatial record of how wildland landscapes change &mdash; the contiguous U.S. and California at 30&nbsp;m, the world at 500&nbsp;m. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY.</p>
       </div>
       <div>
         <h4>Links</h4>
         <p><a href="https://source.coop/wildland-almanac">Data on Source Cooperative ↗</a></p>
+        <p><a href="shows.html">What the data show</a></p>
         <p><a href="use.html">How-to guides</a></p>
         <p><a href="about.html">About</a></p>
         <p><a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report a data issue ↗</a></p>
       </div>
       <div>
         <h4>Cite as</h4>
-        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac - California (Version v2026.1). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac (Release 2027.0): CONUS 30&nbsp;m, California 30&nbsp;m and Global 500&nbsp;m. Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
         <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Use of these data is subject to the University of California disclaimer. <a href="data.html#license">License &amp; terms →</a></p>
       </div>
     </div>
@@ -520,18 +555,19 @@
 <script>
 (function(){
   var VIEWER = "https://source-cooperative.github.io/cog-viewer/";
-  var DATA   = "https://data.source.coop/wildland-almanac/california/v2026.1/";
+  var DATA   = "https://data.source.coop/wildland-almanac/conus/v2027.0/";
+  var YEARS  = [1990, 2000, 2010, 2020, 2025, 2026];
   var s = document.getElementById("heroYr"),
       o = document.getElementById("heroYrOut"),
       b = document.getElementById("heroOpen");
   if(!s || !o || !b) return;
   function build(){
-    var y = s.value;
+    var y = YEARS[parseInt(s.value, 10)];
     o.textContent = y;
     b.innerHTML = 'Open ' + y + ' in the viewer <span class="arrow">&#8599;</span>';
-    var cog = DATA + "Fire_ELMFire_FL/WildlandAlmanac_CA_Fire_ELMFire_FL_" + y + ".tif";
+    var cog = DATA + "Fire_BurnProb/WildlandAlmanac_CONUS_Fire_BurnProb_" + y + ".tif";
     var q = new URLSearchParams();
-    q.set("url", cog); q.set("mode","single"); q.set("rescale","0,400");
+    q.set("url", cog); q.set("mode","single"); q.set("rescale","0,1200");
     q.set("colormap","inferno"); q.set("nodata","-9999");
     b.href = VIEWER + "?" + q.toString();
   }
@@ -541,17 +577,3 @@
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-

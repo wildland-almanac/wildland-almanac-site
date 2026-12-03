@@ -28,7 +28,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .mockbar { background: var(--mockbg); color: var(--mock); font: 600 12.5px/1.4 var(--mono); letter-spacing: .02em; border-bottom: 1px solid var(--rule); }
 .mockbar .wrap { padding-block: 7px; }
 header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
-header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px; }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px;
+  justify-content: space-between;
+}
 .brand { font: 700 19px/1.2 var(--serif); color: var(--ink); text-decoration: none; }
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; }
 nav.site a { color: var(--ink2); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }

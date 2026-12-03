@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Data Show - The Wildland Almanac</title>
+<style>/* Layout: the wildlandalmanac.org page frame (980 px column, Georgia heads, system sans, mono labels), plus a dark theme. */
+:root {
+  --paper: #fbfaf7; --card: #ffffff; --ink: #1f2421; --ink2: #4a524c; --muted: #767d77; --rule: #e3e1da; --rule2: #d2cfc6;
+  --accent: #2f5d3a; --accentsoft: #e8efe6; --link: #1a4f78; --warn: #7a5200; --warnbg: #fbf2df; --mock: #7a3b9a; --mockbg: #f4ecf8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cover: #2f7a3f; --loss: #c2502a; --teal: #21706d; --olive: #66791f; --blue: #2a78d6;
+  --prov: rgba(150, 120, 60, 0.10); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
+  --dneg: #2a78d6; --dmid: #f0efec; --dpos: #e34948; --band: rgba(47, 93, 58, 0.10);
+  --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); } }
+:root[data-theme="dark"] {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); margin: 0; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mockbar { background: var(--mockbg); color: var(--mock); font: 600 12.5px/1.4 var(--mono); letter-spacing: .02em; border-bottom: 1px solid var(--rule); }
+.mockbar .wrap { padding-block: 7px; }
+header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px;
+  justify-content: space-between;
+}
+.brand { font: 700 19px/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; }
+nav.site a { color: var(--ink2); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+nav.site a.on { color: var(--accent); border-bottom-color: var(--accent); }
+.crumbs { font: 12.5px/1.4 var(--mono); color: var(--muted); padding-top: 18px; }
+.crumbs a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.12; margin: 10px 0 8px; font-weight: 700; }
+h2 { font-size: 25px; line-height: 1.2; margin: 0 0 6px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 66ch; margin: 0 0 14px; }
+.spec { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: .02em; text-transform: uppercase; padding: 8px 0 22px; border-bottom: 1px solid var(--rule); }
+section.block { padding: 30px 0 8px; border-bottom: 1px solid var(--rule); }
+section.block > p, .prose { max-width: 70ch; color: var(--ink2); }
+.eyebrow { font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 18px; margin: 4px 0 8px; }
+.grid4 > div { min-width: 0; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 14px 12px; min-width: 0; }
+.tile .k { font: 600 11.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tile .v { font: 700 30px/1.15 var(--serif); margin: 6px 0 4px; color: var(--ink); }
+.tile .v small { font: 600 14px var(--sans); color: var(--ink2); margin-left: 4px; }
+.tile .d { font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+.tile.flag { border-color: var(--rule2); }
+.tile.flag .k::after { content: " · size uncertain"; color: var(--warn); }
+figure.map { margin: 18px 0 6px; }
+.capt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font: 600 12.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 6px; }
+.capt .when { color: var(--muted); font-weight: 500; }
+.mapimg { display: block; width: 100%; height: auto; margin: 8px 0 4px; }
+.mapimg.dk { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapimg.lt { display: none; } :root:not([data-theme="light"]) .mapimg.dk { display: block; } }
+:root[data-theme="dark"] .mapimg.lt { display: none; } :root[data-theme="dark"] .mapimg.dk { display: block; }
+.scale { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink2); flex-wrap: wrap; }
+.scale .bar { height: 10px; width: min(320px, 60vw); border-radius: 2px; }
+.scale .ends { display: flex; justify-content: space-between; width: min(320px, 60vw); font: 12px var(--mono); color: var(--muted); }
+.srcline { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 26px; margin: 18px 0 8px; }
+.grid2 > div, .grid3 > div { min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin: 14px 0 8px; }
+.ctitle { font: 600 14.5px/1.35 var(--sans); color: var(--ink); margin: 0 0 2px; }
+.csub { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.chart .svgholder { width: 100%; }
+.chart svg { display: block; overflow: visible; font-family: var(--sans); }
+.chart .ax { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .cat { font-size: 12px; fill: var(--ink2); }
+.chart .val { font-size: 11.5px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+.chart .dl { font-size: 12px; fill: var(--ink2); font-weight: 600; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .base { stroke: var(--base); stroke-width: 1; }
+.chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .end { stroke: var(--paper); stroke-width: 2; }
+.chart .hov { stroke: var(--paper); stroke-width: 2; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .prov { fill: var(--prov); }
+.chart .provlab { font: 10.5px var(--mono); fill: var(--warn); }
+.chart .bar, .chart .seg { stroke: var(--paper); stroke-width: 1; }
+.chart .bar.on, .chart .seg.on { filter: brightness(1.12); }
+.chart .refl { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink2); margin: 2px 0 4px; }
+.legend i, .tt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tt { position: fixed; z-index: 20; pointer-events: none; background: var(--ttbg); color: var(--ink); border: 1px solid var(--rule2); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 260px; }
+.tt b { font-weight: 700; } .tt em { color: var(--warn); font-style: normal; font-size: 11px; margin-left: 4px; }
+.tt span { float: right; margin-left: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tt .tot { border-top: 1px solid var(--rule); margin-top: 3px; padding-top: 3px; } .tt .note { color: var(--muted); font-size: 11.5px; }
+details.datatable { margin: 4px 0 2px; font-size: 12.5px; }
+details.datatable summary { cursor: pointer; color: var(--link); width: max-content; }
+.tablewrap { overflow-x: auto; max-height: 260px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 4px; margin-top: 4px; }
+.tablewrap table, table.ev, table.spec { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tablewrap th, .tablewrap td { padding: 3px 8px; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.tablewrap td.n { text-align: right; } .tablewrap th { position: sticky; top: 0; background: var(--card); color: var(--ink2); font-weight: 600; }
+.note-box { background: var(--warnbg); border: 1px solid var(--rule2); border-radius: 6px; padding: 14px 16px; margin: 18px 0; color: var(--ink); }
+.note-box h3 { margin-bottom: 6px; } .note-box ul { margin: 6px 0 0 18px; padding: 0; } .note-box li { margin: 3px 0; color: var(--ink2); }
+.synth { background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; padding: 16px 18px; margin: 20px 0; }
+.pill { display: inline-block; font: 600 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; margin-right: 6px; }
+.pill.hi { background: var(--accent); color: var(--paper); } .pill.lo { background: var(--warnbg); color: var(--warn); border: 1px solid var(--rule2); }
+.evwrap { overflow-x: auto; }
+table.ev th, table.ev td { border: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; text-align: left; font-size: 14px; color: var(--ink2); }
+table.ev th { background: var(--card); color: var(--ink); font-family: var(--serif); font-size: 15px; }
+table.ev td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+table.ev ul { margin: 0; padding-left: 16px; } table.ev li { margin: 2px 0; }
+.pref { font: 600 11.5px var(--mono); color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px 8px; min-width: 0; }
+.panel .plab, .capt .plab { font: 700 13px var(--mono); color: var(--accent); margin-right: 8px; text-transform: none; }
+table.spec td { border-bottom: 1px solid var(--rule); padding: 7px 8px; vertical-align: top; font-size: 14px; color: var(--ink2); }
+table.spec td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+footer.site { padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 24px; margin: 16px 0 6px; }
+.finding { border-top: 2px solid var(--accent); padding-top: 8px; min-width: 0; }
+.finding h3 { font-size: 16.5px; } .finding p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink2); }
+.finding.caveat { border-top-color: var(--warn); }
+.dk-only { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lt-only { display: none !important; } :root:not([data-theme="light"]) .dk-only { display: block !important; } }
+:root[data-theme="dark"] .lt-only { display: none !important; } :root[data-theme="dark"] .dk-only { display: block !important; }
+.maps2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 26px; }
+.maps2 > figure { min-width: 0; margin: 14px 0 4px; }
+.flagtag { font: 600 11px var(--mono); color: var(--warn); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; }
+/* chart extras: reference lines, highlighted range, MODIS tile map */
+.chart .reflab { font: 11px var(--sans); fill: var(--ink2); }
+.chart .band { fill: var(--band); }
+.chart .cat.hl { fill: var(--accent); font-weight: 700; }
+.chart .tileframe { fill: none; stroke: var(--rule); }
+.chart .tile { stroke: var(--paper); stroke-width: .5; cursor: crosshair; }
+.chart .tile.on { stroke: var(--ink); stroke-width: 1.5; }
+/* benchmark page structures shared by the 30 m and 500 m sets */
+.sec-lede { max-width: 72ch; color: var(--ink2); margin: 0 0 14px; }
+figure.bench { margin: 14px 0 18px; }
+figure.bench img { display: block; width: 100%; height: auto; border: 1px solid var(--rule2); border-radius: 6px; background: #ffffff; }
+figure.bench figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+p.panels { font-size: 14.5px; color: var(--ink2); margin: 0 0 8px; max-width: 80ch; }
+p.panels b { font: 700 12.5px var(--mono); color: var(--accent); margin-right: 6px; }
+.tw { overflow-x: auto; margin: 14px 0 20px; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+.tw th { text-align: left; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 0 14px 8px 0; border-bottom: 1px solid var(--rule2); vertical-align: bottom; }
+.tw td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink2); vertical-align: top; }
+.tw tr:last-child td { border-bottom: none; }
+.tw td.axis { color: var(--ink); font-weight: 600; white-space: nowrap; width: 160px; }
+.tw td ul { margin: 0; padding-left: 16px; } .tw td li { margin: 2px 0; }
+table.spectable td { padding: 8px 14px 8px 0; font-size: 14px; }
+table.spectable td:first-child { color: var(--ink); font-weight: 600; width: 28%; }
+.note { margin: 16px 0; padding: 14px 18px; max-width: 82ch; background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; font-size: 14.5px; color: var(--ink2); }
+.note.warn { background: var(--warnbg); } .note b { color: var(--ink); }
+.axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 8px; }
+.axcard { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--card); padding: 14px 16px; min-width: 0; }
+.axcard h3 { font-size: 15.5px; margin: 0 0 6px; } .axcard p { margin: 0; font-size: 14px; color: var(--ink2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
+a.card-link { display: block; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); padding: 14px 16px; color: inherit; text-decoration: none; min-width: 0; }
+a.card-link:hover, a.card-link:focus-visible { border-color: var(--accent); }
+a.card-link .k { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+a.card-link h3 { font-size: 16.5px; margin: 4px 0; } a.card-link p { margin: 0; font-size: 14px; color: var(--ink2); }
+a.card-link .verdict { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+a.card-link.soon { border-style: dashed; }
+.panel.pending { border-style: dashed; background: transparent; }
+.panel.pending .pendnote { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; }
+.product { border-top: 2px solid var(--ink); margin-top: 26px; padding-top: 10px; }
+.product > .eyebrow { margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.prodcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 10px}
+@media(max-width:860px){.prodcards{grid-template-columns:minmax(0,1fr)}}
+.prodcard{display:flex;flex-direction:column;border:1px solid var(--line,#d8d6d0);border-radius:6px;padding:16px 18px 18px;color:inherit;text-decoration:none;background:var(--panel,#fff)}
+.prodcard:hover{border-color:var(--accent,#2f5d3a)}
+.prodcard .k{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.prodcard h2{margin:6px 0 10px;font-size:22px}
+.prodcard .thumb{height:190px;display:flex;align-items:center;justify-content:center;margin:0 0 12px}
+.prodcard .thumb img{max-height:190px;max-width:100%;width:auto}
+.prodcard ul{margin:0 0 12px;padding-left:18px;font-size:14.5px;line-height:1.5}
+.prodcard ul li{margin:0 0 6px}
+.prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">The Wildland Almanac</a>
+  <nav class="site" aria-label="Site">
+    <a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html" class="on">What It Shows</a><a href="benchmarking.html">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / What It Shows</div>
+  <h1>What the data show</h1>
+  <p class="lede">The Wildland Almanac maps how forests, shrublands and grasslands change from year to year: their cover and
+  structure, the carbon they hold and take up, the water they use and release, and the fires and other disturbances that reset
+  them. These pages summarize what the 2027.0 release shows for each of its three products, in maps and charts built from the
+  released files.</p>
+  <div class="spec"><span>Release 2027.0</span><span>CONUS 30 m · 1985–2026</span><span>California 30 m · 1985–2026</span><span>Global 500 m · 2003–2025</span></div>
+
+  <div class="prodcards">
+    <a class="prodcard" href="shows-conus.html">
+      <span class="k">30 m · Landsat · 1986–2025</span>
+      <h2>The contiguous U.S.</h2>
+      <div class="thumb"><img class="mapimg lt" src="img/shows/conus/agb_2025_light.png" alt="Map of aboveground biomass across the contiguous U.S., 2025"><img class="mapimg dk" src="img/shows/conus/agb_2025_dark.png" alt=""></div>
+      <ul>
+        <li>Aboveground biomass rose by about 30 % from 1986 to 2025 while the area of tree canopy held nearly steady.</li>
+        <li>About 0.8 million hectares of tree canopy are lost each year to fire, harvest and storms. The largest share is
+          plantation forestry in the Southeast; in the West about 40 % falls inside fire perimeters.</li>
+        <li>Each region tells its own story: canopy and biomass falling in the West, rising in the East.</li>
+      </ul>
+      <span class="go">Read the CONUS page →</span>
+    </a>
+    <a class="prodcard" href="shows-california.html">
+      <span class="k">30 m · Landsat · every year 1985–2026</span>
+      <h2>California</h2>
+      <div class="thumb"><img class="mapimg lt" src="img/shows/california/agb_2025_light.png" alt="Map of aboveground biomass across California, 2025"><img class="mapimg dk" src="img/shows/california/agb_2025_dark.png" alt=""></div>
+      <ul>
+        <li>The maps follow the state's biogeography and its rainfall, and the layers tell one consistent story.</li>
+        <li>Fire reshaped the vegetation: tree canopy fell by about 15 % from 1986 to 2025, two-thirds of the canopy lost was inside
+          fire perimeters.</li>
+        <li>California's forests turned from a biomass sink to a source after the 2012–15 drought and the 2020–21 fires.</li>
+      </ul>
+      <span class="go">Read the California page →</span>
+    </a>
+    <a class="prodcard" href="shows-global.html">
+      <span class="k">500 m · MODIS · 2003–2025</span>
+      <h2>The world</h2>
+      <div class="thumb"><img class="mapimg lt" src="img/shows/global/agb_2020_light.png" alt="Map of aboveground biomass across the world's land"><img class="mapimg dk" src="img/shows/global/agb_2020_dark.png" alt=""></div>
+      <ul>
+        <li>Patterns follow biogeography and climate, and the global totals of photosynthesis, evapotranspiration, runoff and
+          biomass fall close to independent published estimates.</li>
+        <li>Where tree cover grew and shrank from 2003 to 2023, and the drylands where bare ground gave way to grass and shrub.</li>
+        <li>Where forests were cleared or burned, place by place.</li>
+      </ul>
+      <span class="go">Read the global page →</span>
+    </a>
+  </div>
+
+  <div class="note-box">
+    <h3>Reading these pages</h3>
+    <ul>
+      <li>Every number and map is computed from the released files of release 2027.0, summed over equal-area blocks.</li>
+      <li>Change is shown from records built for change: the 30 m pages take biomass change from the biomass-change record
+        (<code>Carbon_AGBflux</code>), never by differencing two biomass maps.</li>
+      <li>Known issues that bear on a figure are noted beside it. How each layer compares with independent data is on the
+        <a href="benchmarking.html">Benchmarking</a> pages.</li>
+    </ul>
+  </div>
+</main>
+<footer class="site"><div class="wrap">The Wildland Almanac · release 2027.0 · CC BY 4.0 · <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> · <a href="data.html">The Data</a> · <a href="benchmarking.html">Benchmarking</a></div></footer>
+</body>
+</html>
