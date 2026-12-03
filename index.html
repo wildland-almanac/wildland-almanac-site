@@ -140,12 +140,12 @@
   .chrome-bar .dot{width:9px;height:9px;border-radius:50%;background:#c9c4ba;flex:none}
   .chrome-url{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chrome-body{background:#12081f}
+  .chrome-body{background:#1b1d22}
   .chrome-body img{display:block;width:100%;height:auto}
   .chrome-legend{display:flex;align-items:center;gap:9px;padding:8px 11px;background:#efece6;
     border-top:1px solid var(--line-strong);font-family:var(--mono);font-size:10.5px;color:var(--muted)}
   .chrome-legend .ramp{flex:1;height:8px;border-radius:2px;
-    background:linear-gradient(90deg,#0c0622,#3e105c,#7a1c6c,#b22e5a,#de523a,#f6841a,#fac030,#fff6cd)}
+    background:linear-gradient(90deg,#440154,#46317e,#365b8c,#277e8e,#1fa187,#49c16d,#9fd938,#fde724)}
   .show-text h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:0 0 8px;letter-spacing:-.15px}
   .show-text p{margin:0 0 14px;max-width:60ch;color:var(--ink-soft)}
   .show-text p strong{color:var(--ink)}
@@ -276,21 +276,21 @@
   "@context": "https://schema.org/",
   "@type": "DataCatalog",
   "name": "The Wildland Almanac",
-  "description": "An open record of how forests, shrublands and grasslands change: vegetation cover and structure, carbon, water, fire and disturbance, mapped at 30 m from Landsat for the contiguous United States and California (water years 1985-2026) and at 500 m from MODIS for the world (2003-2025). Release 2027.0, distributed as Cloud-Optimized GeoTIFFs.",
+  "description": "An open record of how forests, shrublands and grasslands change: vegetation cover and structure, carbon, water, fire and disturbance, mapped at 30 m from Landsat for California and the contiguous United States (water years 1985-2026) and at 500 m from MODIS for the world (2003-2025). Release 2027.0, distributed as Cloud-Optimized GeoTIFFs.",
   "url": "https://wildlandalmanac.org/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": {"@type": "Organization", "name": "The Wildland Almanac, University of California, Irvine", "url": "https://wildlandalmanac.org/"},
   "dataset": [
-    {"@type": "Dataset", "name": "The Wildland Almanac - CONUS 30 m", "version": "2027.0", "isAccessibleForFree": true,
-     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/conus",
-     "description": "Twenty-four 30 m Landsat-derived properties of the contiguous U.S. wildland surface for water years 1990, 2000, 2010, 2020, 2025 and 2026.",
-     "spatialCoverage": {"@type": "Place", "name": "Contiguous United States"}, "temporalCoverage": "1985-10-01/2026-09-30",
-     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/conus/v2027.0/"}},
     {"@type": "Dataset", "name": "The Wildland Almanac - California 30 m", "version": "2027.0", "isAccessibleForFree": true,
      "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/california",
      "description": "Twenty-six 30 m Landsat-derived properties of California's wildland surface for every water year 1985-2026.",
      "spatialCoverage": {"@type": "Place", "name": "California, USA"}, "temporalCoverage": "1984-10-01/2026-09-30",
      "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/california/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - CONUS 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/conus",
+     "description": "Twenty-four 30 m Landsat-derived properties of the contiguous U.S. wildland surface for water years 1990, 2000, 2010, 2020, 2025 and 2026.",
+     "spatialCoverage": {"@type": "Place", "name": "Contiguous United States"}, "temporalCoverage": "1985-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/conus/v2027.0/"}},
     {"@type": "Dataset", "name": "The Wildland Almanac - Global 500 m", "version": "2027.0", "isAccessibleForFree": true,
      "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/global",
      "description": "Seventeen 500 m MODIS-derived properties of the world's vegetated land for every calendar year 2003-2025.",
@@ -323,11 +323,11 @@
   <div class="wrap">
     <h1 class="title">The Wildland Almanac</h1>
     <p class="tagline">An open, regularly updated record of how forests, shrublands and grasslands change &mdash; their vegetation,
-    carbon, water, fire and disturbance. Mapped at 30&nbsp;m from Landsat across the contiguous U.S. and California since 1985, and
+    carbon, water, fire and disturbance. Mapped at 30&nbsp;m from Landsat across California and the contiguous U.S. since 1985, and
     at 500&nbsp;m from MODIS across the world since 2003.</p>
     <div class="specs">
       <span><b>Release 2027.0</b></span>
-      <span><b>CONUS</b>&nbsp;+&nbsp;<b>California</b>&nbsp;30&nbsp;m</span>
+      <span><b>California</b>&nbsp;+&nbsp;<b>CONUS</b>&nbsp;30&nbsp;m</span>
       <span><b>Global</b>&nbsp;500&nbsp;m</span>
       <span>1985&ndash;2026</span>
       <span><b>CC&nbsp;BY</b></span>
@@ -367,14 +367,14 @@
       </thead>
       <tbody>
         <tr>
-          <td class="prod"><a href="https://source.coop/wildland-almanac/conus">Contiguous U.S.</a><small>30 m · Landsat</small></td>
-          <td class="count">24 layers</td>
-          <td>Water years 1990, 2000, 2010, 2020, 2025 and 2026. Disturbance is summed over the periods between them (1986&ndash;90 through 2021&ndash;25).</td>
-        </tr>
-        <tr>
           <td class="prod"><a href="https://source.coop/wildland-almanac/california">California</a><small>30 m · Landsat</small></td>
           <td class="count">26 layers</td>
           <td>Every water year, 1985&ndash;2026. Includes two tree die-off risk layers not posted for CONUS.</td>
+        </tr>
+        <tr>
+          <td class="prod"><a href="https://source.coop/wildland-almanac/conus">Contiguous U.S.</a><small>30 m · Landsat</small></td>
+          <td class="count">24 layers</td>
+          <td>Water years 1990, 2000, 2010, 2020, 2025 and 2026. Disturbance is summed over the periods between them (1986&ndash;90 through 2021&ndash;25).</td>
         </tr>
         <tr>
           <td class="prod"><a href="https://source.coop/wildland-almanac/global">Global</a><small>500 m · MODIS</small></td>
@@ -392,7 +392,7 @@
   <div class="wrap">
     <div class="scope-frame">
       <h2>What it covers</h2>
-      <p>The 30&nbsp;m products map the vegetated, non-irrigated land surface of the contiguous U.S. &mdash; from the backcountry to the wildland&ndash;urban interface: <strong>managed and unmanaged forests, shrublands and grasslands</strong>, including plantations and stands recently thinned, cut, or burned. The data are produced wall&#8209;to&#8209;wall and then masked to exclude open water, cropland and developed land. The global product covers the world's land outside mostly-cropland, water, snow and the far north.</p>
+      <p>The 30&nbsp;m products map the vegetated, non-irrigated land surface of California and the contiguous U.S. &mdash; from the backcountry to the wildland&ndash;urban interface: <strong>managed and unmanaged forests, shrublands and grasslands</strong>, including plantations and stands recently thinned, cut, or burned. The data are produced wall&#8209;to&#8209;wall and then masked to exclude open water, cropland and developed land. The global product covers the world's land outside mostly-cropland, water, snow and the far north.</p>
     </div>
   </div>
 </section>
@@ -450,20 +450,20 @@
       <div class="chrome">
         <div class="chrome-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="chrome-url">cog-viewer &nbsp;·&nbsp; CONUS Fire_BurnProb &nbsp;·&nbsp; 2025</span>
+          <span class="chrome-url">cog-viewer &nbsp;·&nbsp; CONUS Carbon_AGB &nbsp;·&nbsp; 2025</span>
         </div>
         <div class="chrome-body">
-          <img src="img/bp_2025_conus.png" width="900" height="590"
-               alt="The yearly chance of burning in a large wildfire across the contiguous U.S., 2025 landscape, 30 m. The West's mountains and foothills read bright; the Flint Hills and Cross Timbers, Florida and the southern Appalachians stand out in the East.">
+          <img src="img/agb_2025_conus.png" width="900" height="590"
+               alt="Aboveground live biomass across the contiguous U.S., 2025, 30 m. The Pacific Northwest's coastal and Cascade forests read brightest, then the southern Appalachians and the eastern forests; the dry interior West and the Plains read low.">
         </div>
         <div class="chrome-legend">
-          <span>0</span><span class="ramp"></span><span>1.2&nbsp;%/yr</span>
+          <span>0</span><span class="ramp"></span><span>300+&nbsp;Mg/ha</span>
         </div>
       </div>
 
       <div class="show-text">
         <h2>See it before you download it</h2>
-        <p><strong>The chance of burning in a large wildfire, 2025 landscape.</strong> New in release 2027.0: each pixel's yearly chance of burning in a large wildfire, from its vegetation, structure, burn history, terrain and climate &mdash; brightest in the West's mountains and foothills, with the Flint Hills and Cross Timbers, Florida and the southern Appalachians standing out in the East.</p>
+        <p><strong>Aboveground live biomass, 2025.</strong> Each pixel's live aboveground biomass, in megagrams of dry mass per hectare &mdash; highest in the Pacific Northwest's coastal and Cascade forests, then along the southern Appalachians and across the eastern forests, and lowest across the dry interior West and the Plains.</p>
         <p>Every layer opens the same way: pick a layer and a year and it streams
         straight into your browser from cloud storage, with the colour range and no-data value
         already set. Nothing to install, nothing to download, no account.</p>
@@ -492,13 +492,13 @@
       <a class="card-link" id="explore" href="explore.html">
         <span class="k">01 · Dive in</span>
         <h3>Every Layer, Every Year</h3>
-        <p>The whole record, openable: every layer of CONUS, California and global, every year, one click into the browser viewer with colour range and no-data already set.</p>
+        <p>The whole record, openable: every layer of California, CONUS and global, every year, one click into the browser viewer with colour range and no-data already set.</p>
         <span class="go">Open any layer →</span>
       </a>
       <a class="card-link" id="shows" href="shows.html">
         <span class="k">02 · What it shows</span>
         <h3>What the Data Show</h3>
-        <p>Maps and charts of what the 2027.0 record shows: for the contiguous U.S., California and the world &mdash; where vegetation, carbon and water changed, and why.</p>
+        <p>Maps and charts of what the 2027.0 record shows: for California, the contiguous U.S. and the world &mdash; where vegetation, carbon and water changed, and why.</p>
         <span class="go">See the findings →</span>
       </a>
       <a class="card-link" id="data" href="data.html">
@@ -533,7 +533,7 @@
     <div class="cols">
       <div>
         <h4>The Wildland Almanac</h4>
-        <p>An open geospatial record of how wildland landscapes change &mdash; the contiguous U.S. and California at 30&nbsp;m, the world at 500&nbsp;m. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY.</p>
+        <p>An open geospatial record of how wildland landscapes change &mdash; California and the contiguous U.S. at 30&nbsp;m, the world at 500&nbsp;m. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY.</p>
       </div>
       <div>
         <h4>Links</h4>
@@ -545,7 +545,7 @@
       </div>
       <div>
         <h4>Cite as</h4>
-        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac (Release 2027.0): CONUS 30&nbsp;m, California 30&nbsp;m and Global 500&nbsp;m. Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac (Release 2027.0): California 30&nbsp;m, CONUS 30&nbsp;m and Global 500&nbsp;m. Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
         <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Use of these data is subject to the University of California disclaimer. <a href="data.html#license">License &amp; terms →</a></p>
       </div>
     </div>
@@ -565,10 +565,10 @@
     var y = YEARS[parseInt(s.value, 10)];
     o.textContent = y;
     b.innerHTML = 'Open ' + y + ' in the viewer <span class="arrow">&#8599;</span>';
-    var cog = DATA + "Fire_BurnProb/WildlandAlmanac_CONUS_Fire_BurnProb_" + y + ".tif";
+    var cog = DATA + "Carbon_AGB/WildlandAlmanac_CONUS_Carbon_AGB_" + y + ".tif";
     var q = new URLSearchParams();
-    q.set("url", cog); q.set("mode","single"); q.set("rescale","0,1200");
-    q.set("colormap","inferno"); q.set("nodata","-9999");
+    q.set("url", cog); q.set("mode","single"); q.set("rescale","0,300");
+    q.set("colormap","viridis"); q.set("nodata","-9999");
     b.href = VIEWER + "?" + q.toString();
   }
   s.addEventListener("input", build);

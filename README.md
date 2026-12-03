@@ -1,9 +1,9 @@
 # The Wildland Almanac — website
 
 Static site for The Wildland Almanac, an open record of how forests, shrublands and grasslands change. **Release 2027.0**
-has three products on [Source Cooperative](https://source.coop/wildland-almanac): the contiguous U.S. at 30 m (24
-properties, water years 1990–2026 snapshots), California at 30 m (26 properties, every water year 1985–2026) and the world
-at 500 m (17 properties, calendar years 2003–2025). Release v2026.1 stays online beside it.
+has three products on [Source Cooperative](https://source.coop/wildland-almanac), listed everywhere in this order: California at 30 m
+(26 properties, every water year 1985–2026), the contiguous U.S. at 30 m (24 properties, water years 1990–2026 snapshots) and the
+world at 500 m (17 properties, calendar years 2003–2025). Release v2026.1 stays online beside it.
 
 Live at **[wildlandalmanac.org](https://wildlandalmanac.org/)**.
 
@@ -14,7 +14,7 @@ Plain static HTML. No framework, no dependencies; the pages are either hand-writ
 
 | File | What it is | Made by |
 |---|---|---|
-| `index.html` | Landing page: the three products, the six 30 m themes, a CONUS burn-probability preview with a year slider, six cards | by hand |
+| `index.html` | Landing page: the three products, the six 30 m themes, a CONUS biomass (`Carbon_AGB`) preview with a year slider, six cards | by hand |
 | `data.html` | Every layer of the three products: units, years, caveats, masks, grids, license and citation | by hand |
 | `explore.html` | **Every layer, every year.** A product switch (California, CONUS, global), a year slider, and every layer deep-linked into the Source Cooperative COG viewer | by hand (the layer list is in its script) |
 | `shows.html` | "What It Shows" hub: the three findings pages | `_tools/import_shows.py` from `_tools/pages/shows.tpl.html` |
@@ -33,8 +33,9 @@ references) are fine; how a layer is computed is not. Never name a product the A
 
 ## Assets and tooling
 
-- `img/bp_2025_conus.png` — the homepage preview, rendered from the published CONUS `Fire_BurnProb` 2025 COG (overview, inferno,
-  0–1,200 = 0–1.2 %/yr, no-data −9999).
+- `img/agb_2025_conus.png` — the homepage preview, rendered from the published CONUS `Carbon_AGB` 2025 COG (overview, viridis,
+  0–300 Mg/ha, no-data −9999); the viewer button opens the same layer and range.
+- `img/bp_2025_conus.png` — the 12-03 homepage preview (CONUS `Fire_BurnProb` 2025); no longer used.
 - `img/fl_2025_ca.png` — the previous homepage map (v2026.1 flame length); no longer used.
 - `img/bench/*.png` — the seven benchmarking figures, extracted from `WildlandAlmanac_CA_QualityBenchmarks.docx` (v2026.1).
 - `img/shows/<product>/*.png` — the findings maps, copied by `import_shows.py`.

@@ -123,7 +123,7 @@
 <div class="pagehead">
   <div class="wrap">
     <h1>The data</h1>
-    <p class="lede">Release 2027.0 has three products: the contiguous U.S. and California at 30&nbsp;m from Landsat, and the world at 500&nbsp;m from MODIS. Within each, every property is derived by one pipeline on one grid, so the layers can be used together as a single stack. This page lists every layer, its units and years, and what to know before analysis. Each product's README and documentation PDF sit at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>; those for release 2027.0 are being prepared, and until they are posted this page is the reference.</p>
+    <p class="lede">Release 2027.0 has three products: California and the contiguous U.S. at 30&nbsp;m from Landsat, and the world at 500&nbsp;m from MODIS. Within each, every property is derived by one pipeline on one grid, so the layers can be used together as a single stack. This page lists every layer, its units and years, and what to know before analysis. Each product's README and documentation PDF sit at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>; those for release 2027.0 are being prepared, and until they are posted this page is the reference.</p>
     <div class="specs">
       <span><b>3</b>&nbsp;products</span>
       <span><b>30&nbsp;m</b>&nbsp;+&nbsp;<b>500&nbsp;m</b></span>
@@ -142,13 +142,13 @@
     <div class="tiers three">
       <div class="tier">
         <span class="status live">Current · v2027.0</span>
-        <h3>CONUS &middot; 30&nbsp;m</h3>
-        <p>24 properties for water years 1990, 2000, 2010, 2020, 2025 and 2026; disturbance summed over the periods between them. 142 files, about 1.5&nbsp;TB. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data &#8599;</a></p>
+        <h3>California &middot; 30&nbsp;m</h3>
+        <p>26 properties for every water year 1985&ndash;2026, including the two tree die-off risk layers. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
       </div>
       <div class="tier">
         <span class="status live">Current · v2027.0</span>
-        <h3>California &middot; 30&nbsp;m</h3>
-        <p>26 properties for every water year 1985&ndash;2026, including the two tree die-off risk layers. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
+        <h3>CONUS &middot; 30&nbsp;m</h3>
+        <p>24 properties for water years 1990, 2000, 2010, 2020, 2025 and 2026; disturbance summed over the periods between them. 142 files, about 1.5&nbsp;TB. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data &#8599;</a></p>
       </div>
       <div class="tier">
         <span class="status live">Current · v2027.0</span>
@@ -156,7 +156,7 @@
         <p>17 properties for every calendar year 2003&ndash;2025. 327 files, about 250&nbsp;GB. A first global release: see <a href="#global">its notes</a>. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
       </div>
     </div>
-    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 &mdash; California every year 1985&ndash;2025 (21 properties) and CONUS for 1990&ndash;2024 snapshots (17 properties, an older set of layer names) &mdash; remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>
+    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 &mdash; California for every year 1985&ndash;2025 (21 properties) and CONUS for 1990&ndash;2024 snapshots (17 properties, an older set of layer names) &mdash; remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>
   </div>
 </section>
 
@@ -164,7 +164,7 @@
 <section class="block">
   <div class="wrap">
     <h2>The 30&nbsp;m layers</h2>
-    <p class="sec-lede">The same layers make up CONUS and California, except where marked. Units, period and use are listed for each. Most layers are single-band <code>int16</code> with a no-data value of <code>−9999</code>. Water years run October&ndash;September; file names carry the water year, so <code>…_2025.tif</code> is October 2024 to September 2025.</p>
+    <p class="sec-lede">The same layers make up California and CONUS, except where marked. Units, period and use are listed for each. Most layers are single-band <code>int16</code> with a no-data value of <code>−9999</code>. Water years run October&ndash;September; file names carry the water year, so <code>…_2025.tif</code> is October 2024 to September 2025.</p>
     <div class="index">
       <a href="#veg">Vegetation &amp; structure (5)</a>
       <a href="#carbon">Carbon (6)</a>
@@ -463,8 +463,8 @@
     <h2>License &amp; citation</h2>
     <p class="sec-lede">Released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY)</a>. Free to use, share, and adapt with attribution. Offered as is, with no promise of technical support; please file feedback and reports of errors on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a>.</p>
     <div class="note warn"><b>University of California disclaimer.</b> The University of California ("UC") makes these materials available pursuant to the following disclaimers: the materials are offered "as is"; user assumes any and all risks, of any kind or amount, of using these materials; user shall use the materials only in accordance with law; user releases, waives, discharges and promises not to sue UC, its directors, officers, employees or agents, from liability from any and all claims, including the negligence of UC, resulting in personal injury (including death), accidents or illnesses, property loss, as well as any and all loss of business and/or profit in connection with user's use of the materials; and user shall indemnify and hold UC harmless from any and all claims, actions, suits, procedures, costs, expenses, damages, and liabilities, including attorney's fees, arising out of user's use of the materials and shall reimburse UC for any such incurred expenses, fees or costs. Use of these materials implies user consent to these terms.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
     <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
     <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
   </div>
 </section>
