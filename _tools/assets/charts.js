@@ -320,12 +320,12 @@
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
-      const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]])), ny = nice(0, mx, 4);
-      const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
-      ny.ticks.forEach(t => {
-        el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end');
-        txt(svg, X(t), H - 22, sp.fmt(t, true), 'ax', 'middle');
-      });
+      // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
+      const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
+      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
@@ -339,7 +339,7 @@
         sp.points.forEach(p => { const d = (X(p[0]) - px) ** 2 + (Y(p[1]) - py) ** 2; if (d < bd) { bd = d; best = p; } });
         if (!best || bd > 400) { hot.setAttribute('visibility', 'hidden'); hideTip(); return; }
         hot.setAttribute('cx', X(best[0])); hot.setAttribute('cy', Y(best[1])); hot.setAttribute('visibility', 'visible');
-        showTip((best[2] ? '<b>' + esc(best[2]) + '</b>' : '') + '<div>' + esc(sp.xLabel) + ' <span>' + sp.fmt(best[0]) + '</span></div><div>' + esc(sp.yLabel) + ' <span>' + sp.fmt(best[1]) + '</span></div>', ev);
+        showTip((best[2] ? '<b>' + esc(best[2]) + '</b>' : '') + '<div>' + esc(sp.xLabel) + ' <span>' + fx(best[0]) + '</span></div><div>' + esc(sp.yLabel) + ' <span>' + sp.fmt(best[1]) + '</span></div>', ev);
       };
       hit.addEventListener('pointermove', mv); hit.addEventListener('pointerleave', () => { hot.setAttribute('visibility', 'hidden'); hideTip(); });
     });
@@ -360,9 +360,11 @@
         const h = l.value * k, y0 = lo[l.from], y1 = ro[l.to]; lo[l.from] += h; ro[l.to] += h;
         const cx = (xl + nw + xr) / 2;
         const d = `M${xl + nw},${y0} C${cx},${y0} ${cx},${y1} ${xr},${y1} L${xr},${y1 + h} C${cx},${y1 + h} ${cx},${y0 + h} ${xl + nw},${y0 + h} Z`;
-        const p = el('path', { d, style: 'fill:' + sp.colors[l.from] + ';fill-opacity:.38' }, svg);
-        p.addEventListener('pointermove', ev => { p.style.fillOpacity = '.7'; showTip('<b>' + esc(sp.nodes[l.from]) + ' → ' + esc(sp.nodes[l.to]) + '</b><div>' + sp.fmt(l.value) + '</div>', ev); });
-        p.addEventListener('pointerleave', () => { p.style.fillOpacity = '.38'; hideTip(); });
+        const op = l.from === l.to ? '.13' : '.5';   // the cover that stayed: faint, so the changes read
+        const p = el('path', { d, style: 'fill:' + sp.colors[l.from] + ';fill-opacity:' + op }, svg);
+        const what = l.from === l.to ? ' (stayed)' : '';
+        p.addEventListener('pointermove', ev => { p.style.fillOpacity = '.75'; showTip('<b>' + esc(sp.nodes[l.from]) + ' → ' + esc(sp.nodes[l.to]) + what + '</b><div>' + sp.fmt(l.value) + '</div>', ev); });
+        p.addEventListener('pointerleave', () => { p.style.fillOpacity = op; hideTip(); });
       });
       sp.nodes.forEach((nm, i) => {
         if (out[i] > 0) { el('rect', { x: xl, y: ly[i], width: nw, height: out[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xl - 8, ly[i] + out[i] * k / 2 + 4, nm + ' ' + sp.fmt(out[i], true), 'dl', 'end'); }
