@@ -226,9 +226,12 @@
     mount(host, sp, (holder, W) => {
       const rowH = 28, m = { l: Math.min(190, W * 0.4), r: 18, t: 6, b: 24 }, H = m.t + m.b + rowH * sp.rows.length;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'ranges' }, holder);
-      const vals = sp.rows.flatMap(r => [r.lo, r.hi]), ny = nice(sp.min != null ? sp.min : Math.min(...vals), Math.max(...vals), 4);
+      // sp.ref (optional): a reference value drawn as a vertical line (e.g. 1 for a ratio, 0.5 for an AUC)
+      const vals = sp.rows.flatMap(r => [r.lo, r.hi]).concat(sp.ref != null ? [sp.ref] : []);
+      const ny = nice(sp.min != null ? sp.min : Math.min(...vals), sp.max != null ? sp.max : Math.max(...vals), 4);
       const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
       ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: 'grid' }, svg); txt(svg, X(t), H - 7, sp.fmt(t, true), 'ax', 'middle'); });
+      if (sp.ref != null) el('line', { x1: X(sp.ref), x2: X(sp.ref), y1: m.t, y2: H - m.b, class: 'refl' }, svg);
       const ours = sp.rows.find(r => r.hl);
       if (ours) el('rect', { x: X(ours.lo), y: m.t, width: Math.max(2, X(ours.hi) - X(ours.lo)), height: H - m.t - m.b, class: 'band' }, svg);
       sp.rows.forEach((r, i) => {
