@@ -1,4 +1,4 @@
-/* Small SVG chart kit for the Wildland Almanac global mock-ups. No libraries. Colors come from CSS custom properties
+/* Small SVG chart kit for the Wildland Almanac pages. No libraries. Colors come from CSS custom properties
    (style="stroke:var(--s1)"), so a theme switch needs no re-render. Every chart gets a hover tooltip and a
    "Show the numbers" table. Charts re-render on resize to keep text at its real size. */
 (function () {

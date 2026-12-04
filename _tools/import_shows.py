@@ -83,10 +83,15 @@ def convert(prod, src_dir, site):
                '<a href="shows.html">What It Shows</a></div></footer>', t, count=1, flags=re.S)
     t = t.replace('<a href="#">Benchmarking</a>', '<a href="benchmarking.html">Benchmarking</a>')
     t = t.replace('<a href="#">Documentation</a>', '<a href="data.html">The Data</a>')
-    # the benchmark pages for 2027.0 are not up yet
-    t = t.replace('are on the Benchmarking pages', 'will be on the Benchmarking pages for this release')
-    t = t.replace('are on the <a href="benchmarking.html">Benchmarking</a> pages',
-                  'will be on the <a href="benchmarking.html">Benchmarking</a> pages for this release')
+    # the 2027.0 benchmark pages: California and CONUS are up (12-04); global is in preparation
+    if prod == 'global':
+        t = t.replace('are on the Benchmarking pages', 'will be on the Benchmarking pages for this release')
+        t = t.replace('are on the <a href="benchmarking.html">Benchmarking</a> pages',
+                      'will be on the <a href="benchmarking.html">Benchmarking</a> pages for this release')
+    else:
+        bp = {'ca': 'bench-california.html', 'conus': 'bench-conus.html'}[prod]
+        t = t.replace('are on the Benchmarking pages', f'are on the <a href="{bp}">Benchmarking</a> pages')
+        t = t.replace('are on the <a href="benchmarking.html">Benchmarking</a> pages', f'are on the <a href="{bp}">Benchmarking</a> pages')
     # 3. internal issue numbers: "Known issue being repaired (I1):" -> "Known issue being repaired:"
     t = re.sub(r'\s*\(I\d{1,2}\)', '', t)
     # 4. maps: copy what the page uses, repoint it

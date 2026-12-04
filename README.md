@@ -19,7 +19,8 @@ Plain static HTML. No framework, no dependencies; the pages are either hand-writ
 | `explore.html` | **Every layer, every year.** A product switch (California, CONUS, global), a year slider, and every layer deep-linked into the Source Cooperative COG viewer | by hand (the layer list is in its script) |
 | `shows.html` | "What It Shows" hub: the three findings pages | `_tools/import_shows.py` from `_tools/pages/shows.tpl.html` |
 | `shows-conus.html`, `shows-california.html`, `shows-global.html` | What the 2027.0 data show, with maps (`img/shows/<product>/`) and charts | `_tools/import_shows.py` (see below) |
-| `benchmarking.html`, `bench-*.html` | Benchmarking hub and seven property pages. **Still the California v2026.1 benchmarks**, with a banner saying so | `_tools/build_benchmarking.ps1` |
+| `benchmarking.html`, `bench-california.html`, `bench-conus.html`, `bench-ca-*.html`, `bench-conus-*.html` | **The 2027.0 benchmarks** (12-04): the hub, an overview per product (at-a-glance table, readings, map pairs) and one page per property (holds up / watch for / not for, charts, tests with the kind of evidence, known artifacts); images in `img/bench30/`. Global 500 m is in preparation | `forestsignal\wa_findings\bench30_build.py --site`; the hub's prose is `_tools/pages/benchmarking.tpl.html` |
+| `bench-v2026-1.html`, `bench-agb.html`, `bench-cover.html`, `bench-disturbance.html`, `bench-dieoff.html`, `bench-water.html`, `bench-fire-*.html` | The earlier California v2026.1 benchmarks, kept online with a banner pointing to 2027.0 | `_tools/build_benchmarking.ps1` |
 | `use.html` | Access instructions — stream, download one file, bulk sync — with ArcGIS / QGIS / Python / R examples | by hand |
 | `about.html` | How the data are produced (limited methods), credits, history, contact | by hand |
 
@@ -37,7 +38,8 @@ references) are fine; how a layer is computed is not. Never name a product the A
   0–300 Mg/ha, no-data −9999); the viewer button opens the same layer and range.
 - `img/bp_2025_conus.png` — the 12-03 homepage preview (CONUS `Fire_BurnProb` 2025); no longer used.
 - `img/fl_2025_ca.png` — the previous homepage map (v2026.1 flame length); no longer used.
-- `img/bench/*.png` — the seven benchmarking figures, extracted from `WildlandAlmanac_CA_QualityBenchmarks.docx` (v2026.1).
+- `img/bench/*.png` — the seven v2026.1 benchmarking figures, extracted from `WildlandAlmanac_CA_QualityBenchmarks.docx`.
+- `img/bench30/*.png` — the map pairs and figures of the 2027.0 benchmark pages, copied by `bench30_build.py --site`.
 - `img/shows/<product>/*.png` — the findings maps, copied by `import_shows.py`.
 - `_tools/import_shows.py` — brings the "What It Shows" pages into the site. The findings pages are built outside this repo by
   the findings engines (`forestsignal\wa_findings\wf_build30.py` for CONUS and California, and the global
@@ -49,17 +51,27 @@ references) are fine; how a layer is computed is not. Never name a product the A
     --conus <dir with wa_30m_findings_conus.html + maps30> --ca <dir with wa_30m_findings_ca.html + maps30ca> `
     --global <dir with wa_global_findings.html + maps>
   ```
-- `_tools/build_benchmarking.ps1` — generates `benchmarking.html` and all seven `bench-*.html` (v2026.1). **The benchmarking
-  numbers live in this script, not in the generated HTML.** Edit here and re-run:
+- **The 2027.0 benchmark pages** are generated in the forestsignal repo, where their numbers are read from the benchmark runs:
+  `wa_findings\bench30_content.py` (content), `bench30_build.py` (pages), `bench_maps.py` (map pairs). Build the review mock-up
+  first (it renders the map pairs), then the site pages. Like `import_shows.py`, the site build **refuses to write a page that
+  still carries an internal path, run id, issue number or name**. Global joins with `--global` once its page is reviewed:
+  ```powershell
+  $py = 'C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe'
+  & $py -I C:\GitHub\forestsignal\wa_findings\bench30_build.py <mock-up dir>
+  & $py -I C:\GitHub\forestsignal\wa_findings\bench30_build.py --site
+  ```
+- `_tools/build_benchmarking.ps1` — generates the v2026.1 pages (`bench-v2026-1.html` and the seven `bench-*.html`); since 12-04
+  they are the earlier-release archive. **Their numbers live in this script, not in the generated HTML.** Edit here and re-run:
   ```powershell
   powershell -NoProfile -File _tools\build_benchmarking.ps1
   ```
-- `_tools/build_bench.py` — **staging, not yet live.** The successor benchmarking generator: one hub over both products, the
-  seven 30 m pages (`_tools/bench/props_30m.json`; `--check30` confirms the text matches the live pages) and the global 500 m pages
-  (`_tools/bench/props_500m.py`, `_tools/bench/data/bench_global_data.json`). It writes to `_tools/bench/out` only. The 2027.0
-  benchmarks will come from here.
+- `_tools/build_bench.py` — an earlier staging generator (`_tools/bench/`, writes to `_tools/bench/out` only), superseded for the
+  30 m pages by `bench30_build.py`; its global 500 m content (`props_500m.py`, `bench_global_data.json`) feeds the global page
+  in preparation.
+- `_tools/check_site.py` — **run before every push**: every local link and anchor resolves, no placeholder links, no internal
+  path, run id or name on any page; lists the pages that mention v2026.1 for a read-through.
   ```powershell
-  & 'C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe' _tools\build_bench.py --out _tools\bench\out --check30
+  & 'C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe' -I _tools\check_site.py
   ```
 - `_tools/assets/site.css`, `charts.js` — the shared stylesheet and chart kit of the findings and staging pages.
 - `.github/ISSUE_TEMPLATE/data_issue_report.md` — issue template for data-quality reports.
@@ -71,8 +83,8 @@ references) are fine; how a layer is computed is not. Never name a product the A
 
 The site summarises; the dataset READMEs and documentation PDFs on Source Cooperative are authoritative. **Each release has its
 own PDF**: the current PDFs are v2026.1's and are to be renamed to say so, and new ones are written for 2027.0. When
-that happens, update the links to them on this site: the fuels-landscape note in `use.html` and the footer of the benchmarking
-generator (`_tools/build_benchmarking.ps1`). The dataset READMEs and `data.html` must stay in step: when a layer name, unit or convention changes, edit both.
+that happens, update the links to them on this site: the fuels-landscape note in `use.html`, the footer of the v2026.1
+benchmarking generator (`_tools/build_benchmarking.ps1`) and the hub template (`_tools/pages/benchmarking.tpl.html`). The dataset READMEs and `data.html` must stay in step: when a layer name, unit or convention changes, edit both.
 
 ## Deploying
 

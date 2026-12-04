@@ -1,307 +1,278 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking - The Wildland Almanac</title>
-<style>
-  :root{
-    --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
-    --line:#d8d6d0; --line-strong:#bdbab2;
-    --paper:#fbfaf7; --panel:#ffffff;
-    --accent:#2f5d3a; --accent-soft:#eef2ec;
-    --link:#1a4f78; --code-bg:#f4f2ec;
-    --good:#2f6b45; --good-bg:#e8f0e9;
-    --warn:#8a6212; --warn-bg:#f5efdd;
-    --maxw:980px;
-    --mono: ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
-    --serif: Georgia,"Iowan Old Style","Times New Roman",serif;
-    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
-  a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .brandmark{font-family:var(--serif);font-size:18px;color:var(--ink)}
-  .brandmark a{color:inherit}
-  .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
-  .nav a{color:var(--ink-soft);font-size:14px;margin-left:22px}
-  .nav a:hover{color:var(--accent)} .nav a.here{color:var(--accent);font-weight:600}
-  @media(max-width:640px){.nav a{margin-left:14px;font-size:13px}.topbar .wrap{height:52px}}
-  .crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
-  .pagehead{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--paper));padding:30px 0 26px;margin-top:12px}
-  h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.12;margin:0 0 10px;letter-spacing:-.2px}
-  .lede{font-size:17px;color:var(--ink-soft);margin:0;max-width:74ch}
-  .specs{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line-strong);border-radius:4px;overflow:hidden;
-    background:var(--panel);font-family:var(--mono);font-size:13px;width:max-content;max-width:100%;margin-top:18px}
-  .specs span{padding:7px 14px;border-right:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
-  .specs span:last-child{border-right:none} .specs b{color:var(--ink);font-weight:600}
-  @media(max-width:640px){h1{font-size:27px}.specs{width:100%}.specs span{flex:1 1 auto;text-align:center}}
-  section.block{padding:26px 0 6px}
-  h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-.15px}
-  h3{font-size:16px;font-weight:600;margin:24px 0 6px}
-  p{margin:0 0 14px;max-width:76ch;color:var(--ink-soft)}
-  p strong,li strong{color:var(--ink)}
-  .sec-lede{margin:0 0 16px;max-width:76ch;color:var(--ink-soft)}
-  code{font-family:var(--mono);font-size:.87em;background:var(--code-bg);padding:1px 5px;border-radius:3px;color:var(--ink-soft)}
-  .tw{overflow-x:auto;margin:16px 0 22px}
-  table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
-  th{text-align:left;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;
-    color:var(--muted);font-weight:600;padding:0 14px 8px 0;border-bottom:1px solid var(--line-strong);vertical-align:bottom}
-  td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
-  tr:last-child td{border-bottom:none}
-  td.axis{color:var(--ink);font-weight:600;white-space:nowrap;width:150px}
-  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
-    padding:2px 7px;border-radius:3px;font-weight:600;white-space:nowrap}
-  .pill.hi{background:var(--good-bg);color:var(--good)} .pill.lo{background:var(--warn-bg);color:var(--warn)}
-  .note{margin:16px 0;padding:14px 18px;max-width:80ch;background:var(--accent-soft);border-radius:5px;
-    font-size:14.5px;color:var(--ink-soft);line-height:1.55}
-  .note.warn{background:var(--warn-bg)}
-  .note b{color:var(--ink)}
-  .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
-  @media(max-width:760px){.axes{grid-template-columns:1fr}}
-  .axcard{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:5px;background:var(--panel);padding:16px 18px}
-  .axcard h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
-  .axcard p{margin:0;font-size:14px;line-height:1.5}
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
-  @media(max-width:640px){.cards{grid-template-columns:1fr}}
-  .card-link{display:block;border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:16px 18px;color:inherit}
-  .card-link:hover{border-color:var(--accent);text-decoration:none}
-  .card-link .k{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
-  .card-link h3{font-size:16.5px;margin:5px 0 5px;color:var(--ink)}
-  .card-link p{margin:0;font-size:14px}
-  .card-link .verdict{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
-  .panels{font-size:14.5px;color:var(--ink-soft);margin:0 0 8px}
-  .panels b{color:var(--ink);font-family:var(--mono);font-size:12.5px}
-  figure.bench{margin:0 0 22px;padding:0}
-  figure.bench img{display:block;width:100%;height:auto;border:1px solid var(--line-strong);
-    border-radius:5px;background:var(--panel)}
-  figure.bench figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.5;max-width:80ch}
-  figure.bench figcaption a{color:var(--link)}
-  ul{margin:0 0 14px;padding-left:20px} li{margin-bottom:7px;color:var(--ink-soft);max-width:76ch}
-  footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 34px;margin-top:34px;font-size:13.5px;color:var(--muted)}
-  footer p{max-width:80ch;margin:0 0 6px;font-size:13.5px}
+<!-- Template for benchmarking.html, filled by the benchmark generator (bench30_build.py, site mode): CSS, nav, product cards,
+     readings and kinds of evidence. Edit the prose here and re-run, rather than editing benchmarking.html. -->
+<style>/* Layout: the wildlandalmanac.org page frame (980 px column, Georgia heads, system sans, mono labels), plus a dark theme. */
+:root {
+  --paper: #fbfaf7; --card: #ffffff; --ink: #1f2421; --ink2: #4a524c; --muted: #767d77; --rule: #e3e1da; --rule2: #d2cfc6;
+  --accent: #2f5d3a; --accentsoft: #e8efe6; --link: #1a4f78; --warn: #7a5200; --warnbg: #fbf2df; --mock: #7a3b9a; --mockbg: #f4ecf8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cover: #2f7a3f; --loss: #c2502a; --teal: #21706d; --olive: #66791f; --blue: #2a78d6;
+  --prov: rgba(150, 120, 60, 0.10); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
+  --dneg: #2a78d6; --dmid: #f0efec; --dpos: #e34948; --band: rgba(47, 93, 58, 0.10);
+  --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); } }
+:root[data-theme="dark"] {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); margin: 0; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mockbar { background: var(--mockbg); color: var(--mock); font: 600 12.5px/1.4 var(--mono); letter-spacing: .02em; border-bottom: 1px solid var(--rule); }
+.mockbar .wrap { padding-block: 7px; }
+header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px;
+  justify-content: space-between;
+}
+.brand { font: 700 19px/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; }
+nav.site a { color: var(--ink2); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+nav.site a.on { color: var(--accent); border-bottom-color: var(--accent); }
+.crumbs { font: 12.5px/1.4 var(--mono); color: var(--muted); padding-top: 18px; }
+.crumbs a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.12; margin: 10px 0 8px; font-weight: 700; }
+h2 { font-size: 25px; line-height: 1.2; margin: 0 0 6px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 66ch; margin: 0 0 14px; }
+.spec { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: .02em; text-transform: uppercase; padding: 8px 0 22px; border-bottom: 1px solid var(--rule); }
+section.block { padding: 30px 0 8px; border-bottom: 1px solid var(--rule); }
+section.block > p, .prose { max-width: 70ch; color: var(--ink2); }
+.eyebrow { font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 18px; margin: 4px 0 8px; }
+.grid4 > div { min-width: 0; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 14px 12px; min-width: 0; }
+.tile .k { font: 600 11.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tile .v { font: 700 30px/1.15 var(--serif); margin: 6px 0 4px; color: var(--ink); }
+.tile .v small { font: 600 14px var(--sans); color: var(--ink2); margin-left: 4px; }
+.tile .d { font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+.tile.flag { border-color: var(--rule2); }
+.tile.flag .k::after { content: " · size uncertain"; color: var(--warn); }
+figure.map { margin: 18px 0 6px; }
+.capt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font: 600 12.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 6px; }
+.capt .when { color: var(--muted); font-weight: 500; }
+.mapimg { display: block; width: 100%; height: auto; margin: 8px 0 4px; }
+.mapimg.dk { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapimg.lt { display: none; } :root:not([data-theme="light"]) .mapimg.dk { display: block; } }
+:root[data-theme="dark"] .mapimg.lt { display: none; } :root[data-theme="dark"] .mapimg.dk { display: block; }
+.scale { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink2); flex-wrap: wrap; }
+.scale .bar { height: 10px; width: min(320px, 60vw); border-radius: 2px; }
+.scale .ends { display: flex; justify-content: space-between; width: min(320px, 60vw); font: 12px var(--mono); color: var(--muted); }
+.srcline { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 26px; margin: 18px 0 8px; }
+.grid2 > div, .grid3 > div { min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin: 14px 0 8px; }
+.ctitle { font: 600 14.5px/1.35 var(--sans); color: var(--ink); margin: 0 0 2px; }
+.csub { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.chart .svgholder { width: 100%; }
+.chart svg { display: block; overflow: visible; font-family: var(--sans); }
+.chart .ax { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .cat { font-size: 12px; fill: var(--ink2); }
+.chart .val { font-size: 11.5px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+.chart .dl { font-size: 12px; fill: var(--ink2); font-weight: 600; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .base { stroke: var(--base); stroke-width: 1; }
+.chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .end { stroke: var(--paper); stroke-width: 2; }
+.chart .hov { stroke: var(--paper); stroke-width: 2; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .prov { fill: var(--prov); }
+.chart .provlab { font: 10.5px var(--mono); fill: var(--warn); }
+.chart .bar, .chart .seg { stroke: var(--paper); stroke-width: 1; }
+.chart .bar.on, .chart .seg.on { filter: brightness(1.12); }
+.chart .refl { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink2); margin: 2px 0 4px; }
+.legend i, .tt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tt { position: fixed; z-index: 20; pointer-events: none; background: var(--ttbg); color: var(--ink); border: 1px solid var(--rule2); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 260px; }
+.tt b { font-weight: 700; } .tt em { color: var(--warn); font-style: normal; font-size: 11px; margin-left: 4px; }
+.tt span { float: right; margin-left: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tt .tot { border-top: 1px solid var(--rule); margin-top: 3px; padding-top: 3px; } .tt .note { color: var(--muted); font-size: 11.5px; }
+details.datatable { margin: 4px 0 2px; font-size: 12.5px; }
+details.datatable summary { cursor: pointer; color: var(--link); width: max-content; }
+.tablewrap { overflow-x: auto; max-height: 260px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 4px; margin-top: 4px; }
+.tablewrap table, table.ev, table.spec { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tablewrap th, .tablewrap td { padding: 3px 8px; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.tablewrap td.n { text-align: right; } .tablewrap th { position: sticky; top: 0; background: var(--card); color: var(--ink2); font-weight: 600; }
+.note-box { background: var(--warnbg); border: 1px solid var(--rule2); border-radius: 6px; padding: 14px 16px; margin: 18px 0; color: var(--ink); }
+.note-box h3 { margin-bottom: 6px; } .note-box ul { margin: 6px 0 0 18px; padding: 0; } .note-box li { margin: 3px 0; color: var(--ink2); }
+.synth { background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; padding: 16px 18px; margin: 20px 0; }
+.pill { display: inline-block; font: 600 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; margin-right: 6px; }
+.pill.hi { background: var(--accent); color: var(--paper); } .pill.lo { background: var(--warnbg); color: var(--warn); border: 1px solid var(--rule2); }
+.evwrap { overflow-x: auto; }
+table.ev th, table.ev td { border: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; text-align: left; font-size: 14px; color: var(--ink2); }
+table.ev th { background: var(--card); color: var(--ink); font-family: var(--serif); font-size: 15px; }
+table.ev td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+table.ev ul { margin: 0; padding-left: 16px; } table.ev li { margin: 2px 0; }
+.pref { font: 600 11.5px var(--mono); color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px 8px; min-width: 0; }
+.panel .plab, .capt .plab { font: 700 13px var(--mono); color: var(--accent); margin-right: 8px; text-transform: none; }
+table.spec td { border-bottom: 1px solid var(--rule); padding: 7px 8px; vertical-align: top; font-size: 14px; color: var(--ink2); }
+table.spec td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+footer.site { padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 24px; margin: 16px 0 6px; }
+.finding { border-top: 2px solid var(--accent); padding-top: 8px; min-width: 0; }
+.finding h3 { font-size: 16.5px; } .finding p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink2); }
+.finding.caveat { border-top-color: var(--warn); }
+.dk-only { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lt-only { display: none !important; } :root:not([data-theme="light"]) .dk-only { display: block !important; } }
+:root[data-theme="dark"] .lt-only { display: none !important; } :root[data-theme="dark"] .dk-only { display: block !important; }
+.maps2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 26px; }
+.maps2 > figure { min-width: 0; margin: 14px 0 4px; }
+.flagtag { font: 600 11px var(--mono); color: var(--warn); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; }
+/* chart extras: reference lines, highlighted range, MODIS tile map */
+.chart .reflab { font: 11px var(--sans); fill: var(--ink2); }
+.chart .band { fill: var(--band); }
+.chart .cat.hl { fill: var(--accent); font-weight: 700; }
+.chart .tileframe { fill: none; stroke: var(--rule); }
+.chart .tile { stroke: var(--paper); stroke-width: .5; cursor: crosshair; }
+.chart .tile.on { stroke: var(--ink); stroke-width: 1.5; }
+/* benchmark page structures shared by the 30 m and 500 m sets */
+.sec-lede { max-width: 72ch; color: var(--ink2); margin: 0 0 14px; }
+figure.bench { margin: 14px 0 18px; }
+figure.bench img { display: block; width: 100%; height: auto; border: 1px solid var(--rule2); border-radius: 6px; background: #ffffff; }
+figure.bench figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+p.panels { font-size: 14.5px; color: var(--ink2); margin: 0 0 8px; max-width: 80ch; }
+p.panels b { font: 700 12.5px var(--mono); color: var(--accent); margin-right: 6px; }
+.tw { overflow-x: auto; margin: 14px 0 20px; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+.tw th { text-align: left; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 0 14px 8px 0; border-bottom: 1px solid var(--rule2); vertical-align: bottom; }
+.tw td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink2); vertical-align: top; }
+.tw tr:last-child td { border-bottom: none; }
+.tw td.axis { color: var(--ink); font-weight: 600; white-space: nowrap; width: 160px; }
+.tw td ul { margin: 0; padding-left: 16px; } .tw td li { margin: 2px 0; }
+table.spectable td { padding: 8px 14px 8px 0; font-size: 14px; }
+table.spectable td:first-child { color: var(--ink); font-weight: 600; width: 28%; }
+.note { margin: 16px 0; padding: 14px 18px; max-width: 82ch; background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; font-size: 14.5px; color: var(--ink2); }
+.note.warn { background: var(--warnbg); } .note b { color: var(--ink); }
+.axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 8px; }
+.axcard { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--card); padding: 14px 16px; min-width: 0; }
+.axcard h3 { font-size: 15.5px; margin: 0 0 6px; } .axcard p { margin: 0; font-size: 14px; color: var(--ink2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
+a.card-link { display: block; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); padding: 14px 16px; color: inherit; text-decoration: none; min-width: 0; }
+a.card-link:hover, a.card-link:focus-visible { border-color: var(--accent); }
+a.card-link .k { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+a.card-link h3 { font-size: 16.5px; margin: 4px 0; } a.card-link p { margin: 0; font-size: 14px; color: var(--ink2); }
+a.card-link .verdict { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+a.card-link.soon { border-style: dashed; }
+.panel.pending { border-style: dashed; background: transparent; }
+.panel.pending .pendnote { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; }
+.product { border-top: 2px solid var(--ink); margin-top: 26px; padding-top: 10px; }
+.product > .eyebrow { margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+.tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
+.tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
+.tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
+.readdef{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:12px 0 6px;font-size:13.5px;color:var(--ink2)}.readdef dt,.readdef dd{margin:0}.tag i{font-style:normal;font-weight:400;opacity:.8}
+.kind{font:600 11px/1.4 var(--mono);letter-spacing:.03em;color:var(--muted);white-space:nowrap}.kind.train,.kind.cal,.kind.ctx{color:var(--warn)}
+table.tests{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+table.tests th,table.tests td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+table.tests th{font:600 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.tests td.prev{color:var(--muted)}table.glance td.k{white-space:nowrap;font-weight:600}
+table.hw{border-collapse:collapse;width:100%;margin:14px 0 6px}table.hw th{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:6px 10px;border-bottom:2px solid var(--rule2)}
+table.hw td{vertical-align:top;padding:8px 10px;border-right:1px solid var(--rule);font-size:14.5px;color:var(--ink2);width:33%}table.hw td:last-child{border-right:none}
+table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{color:var(--s3)}table.hw th.w{color:var(--accent)}table.hw th.n{color:var(--loss)}
+@media(max-width:700px){table.hw,table.hw tbody,table.hw tr,table.hw td,table.hw th{display:block;width:auto}table.hw td{border-right:none;border-bottom:1px solid var(--rule)}}
+.layers{font:12.5px/1.5 var(--mono);color:var(--muted);margin:-2px 0 8px}
+.pending{border:1px dashed var(--rule2);border-radius:6px;padding:8px 12px;font-size:13.5px;color:var(--ink2);margin:10px 0}
+.reads{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:22px 28px;margin:14px 0}
+.gcard{border-top:2px solid var(--accent);padding-top:8px;min-width:0}.gcard h3{font-size:17px;margin:0 0 4px}.gcard h3 a{text-decoration:none}
+.gcard img,.fig img{width:100%;height:auto;display:block;margin:6px 0}.gcard .cap,.fig .cap{font-size:13px;color:var(--muted)}
+.gcard a.go{font-size:13.5px;text-decoration:none}.fig{margin:10px 0}.fig.pair img{max-width:760px;margin:6px auto}.fig.pair .cap{text-align:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px 24px;margin:12px 0}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:14px}.pnav a{text-decoration:none}
+
+.prodcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 10px}
+@media(max-width:860px){.prodcards{grid-template-columns:minmax(0,1fr)}}
+.prodcard{display:flex;flex-direction:column;border:1px solid var(--line,#d8d6d0);border-radius:6px;padding:16px 18px 18px;background:var(--panel,#fff)}
+.prodcard .k{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.prodcard h2{margin:6px 0 10px;font-size:22px}.prodcard h2 a{text-decoration:none}
+.prodcard ul.plist{list-style:none;margin:0 0 14px;padding:0;font-size:14.5px;line-height:1.45}
+.prodcard ul.plist li{margin:0 0 7px}.prodcard ul.plist li a{font-weight:600;margin-right:4px}
+.prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px;text-decoration:none}
+.prodcard.soon{border-style:dashed}.prodcard.soon p{font-size:14.5px;margin:0}
+dl.readdef dt .kind{display:inline-block;min-width:9em}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
-    <nav class="nav">
-      <a href="data.html">The Data</a>
-      <a href="explore.html">Every Layer</a>
-      <a href="shows.html">What It Shows</a>
-      <a href="benchmarking.html" class="here">Benchmarking</a>
-      <a href="use.html">Use It</a>
-      <a href="about.html">About</a>
-      <a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>
-    </nav>
-  </div>
-</header>
-<div class="wrap"><div class="note warn" style="margin:14px 0 0;max-width:none"><b>These benchmarks describe the California v2026.1 release.</b>
-Benchmarks for release 2027.0 (California and CONUS at 30&nbsp;m, and global at 500&nbsp;m) are being prepared. Some 2027.0 layers
-differ from those tested here: the fire layers are new, and California is now cut from the national run.
-<a href="data.html">What is in release 2027.0 &rarr;</a></div></div>
-<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Benchmarking</p></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">The Wildland Almanac</a>
+  <nav class="site" aria-label="Site">
+    <a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>
+  </nav>
+</div></header>
 
-<div class="pagehead">
-  <div class="wrap">
-    <h1>Benchmarking</h1>
-    <p class="lede">How well each layer performs, measured on three axes - and stated plainly,
-    including where the Almanac is weaker than the alternatives.</p>
-    <div class="specs">
-      <span><b>7</b>&nbsp;property areas</span>
-      <span><b>3</b>&nbsp;evidence axes</span>
-      <span><b>41</b>&nbsp;years tested</span>
-      <span>v2026.1</span>
-    </div>
-  </div>
-</div>
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / Benchmarking</div>
+  <h1>How well the data hold up</h1>
+  <p class="lede">Each layer of release 2027.0 was compared with observations made independently of it &mdash; forest inventory
+  plots, stream gauges, airborne lidar, mapped fires and aerial surveys &mdash; and, where other maps of the same property exist,
+  scored beside them on the same test. The results are stated as measured, including where another dataset does better.</p>
+  <div class="spec"><span>Release 2027.0</span><span>California 30 m</span><span>CONUS 30 m</span><span>Global 500 m &middot; in preparation</span></div>
 
-<section class="block">
-  <div class="wrap">
+  <div class="prodcards">
+<div class="prodcard"><span class="k">30 m · release 2027.0</span><h2><a href="bench-california.html">California</a></h2><ul class="plist"><li><a href="bench-ca-cover.html">Vegetation cover</a> <span class="tag ok">Among the best available · <i>tree cover</i></span></li><li><a href="bench-ca-agb.html">Biomass level</a> <span class="tag ok">Among the best available · <i>spatial pattern</i></span></li><li><a href="bench-ca-ch.html">Canopy height</a> <span class="tag mid">Not the best available · <i>against airborne lidar, CTrees scores higher</i></span></li><li><a href="bench-ca-flux.html">Biomass change</a> <span class="tag blue">Excellent time-series precision · <i>year-to-year change</i></span></li><li><a href="bench-ca-dist.html">Disturbance</a> <span class="tag ok">Among the best available · <i>severe fire</i></span></li><li><a href="bench-ca-fire.html">Fire</a> <span class="tag ok">Among the best available · <i>fire severity</i></span></li><li><a href="bench-ca-water.html">Water</a> <span class="tag ok">Among the best available · <i>runoff</i></span></li><li><a href="bench-ca-dieoff.html">Die-off vulnerability</a> <span class="tag bad">Exploration only</span></li></ul><a class="go" href="bench-california.html">All California benchmarks →</a></div>
+<div class="prodcard"><span class="k">30 m · release 2027.0</span><h2><a href="bench-conus.html">CONUS</a></h2><ul class="plist"><li><a href="bench-conus-cover.html">Vegetation cover</a> <span class="tag ok">Among the best available · <i>tree, herbaceous and bare cover</i></span></li><li><a href="bench-conus-agb.html">Biomass level</a> <span class="tag ok">Among the best available · <i>spatial pattern</i></span></li><li><a href="bench-conus-ch.html">Canopy height</a> <span class="tag ok">Very good agreement · <i>pattern, with three other height maps, as closely as they agree with each other</i></span></li><li><a href="bench-conus-flux.html">Biomass change</a> <span class="tag blue">Excellent time-series precision · <i>year-to-year change</i></span></li><li><a href="bench-conus-dist.html">Disturbance</a> <span class="tag ok">Among the best available · <i>severe fire in the West</i></span></li><li><a href="bench-conus-fire.html">Fire</a> <span class="tag pend">Comparison in preparation · <i>against other fire maps</i></span></li><li><a href="bench-conus-water.html">Water</a> <span class="tag ok">Among the best available · <i>runoff</i></span></li></ul><a class="go" href="bench-conus.html">All CONUS benchmarks →</a></div>
+<div class="prodcard soon"><span class="k">500 m · release 2027.0</span><h2>Global</h2><p>The benchmarks of the global product are being prepared and will appear here, in the same format.</p></div>
+  </div>
+
+  <section class="block">
+    <div class="eyebrow">Reading these pages</div>
+    <h2>One format for every property</h2>
+    <p>Each property page opens with what holds up, what to watch for and what not to use the layer for. Then come the figures,
+    the tests (each with the reference it was compared with, the kind of evidence and the scale), and the known artifacts with
+    what was done about them. Each property carries one or more readings:</p>
+    <dl class="readdef"><dt><span class="tag ok">Among the best available</span></dt><dd>close agreement with the references, and no available dataset is known to do clearly better on the same test</dd><dt><span class="tag ok">Very good agreement</span></dt><dd>close to the inventory or reference on the test shown</dd><dt><span class="tag blue">Excellent time-series precision</span></dt><dd>steady from year to year where nothing happened, so change through time can be trusted</dd><dt><span class="tag mid">Not the best available</span></dt><dd>another available dataset scores higher on the same test</dd><dt><span class="tag warn">Use with caution</span></dt><dd>no better dataset is known, but the result falls short of what is possible or of what key questions need</dd><dt><span class="tag bad">Exploration only</span></dt><dd>poor agreement; for exploration, not decisions</dd><dt><span class="tag pend">No independent test yet</span></dt><dd>compared only with other modelled maps</dd><dt><span class="tag pend">Comparison in preparation</span></dt><dd>the head-to-head with other datasets is being run</dd></dl>
+    <p>Each test is also labelled by the kind of evidence it gives:</p>
+    <dl class="readdef"><dt><span class="kind ind">Independent</span></dt><dd>The reference was not used to build the layer</dd><dt><span class="kind train">Training reference</span></dt><dd>A check that the model learned its reference, not a test of accuracy</dd><dt><span class="kind cal">Calibrated</span></dt><dd>The layer is tuned to this reference, so agreement is by construction</dd><dt><span class="kind ctx">Context</span></dt><dd>Another map of the same property, itself uncertain</dd><dt><span class="kind int">Internal</span></dt><dd>The data checked against themselves or physics</dd></dl>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">What the record is for</div>
     <h2>The niche this is built for</h2>
-    <p>There are already many single-epoch geospatial datasets, usually covering one or a few recent
-    years and one or a few properties - biomass (GEDI), water (Forests-to-Faucets), disturbance
-    (Hansen), fuels and wildfire (LANDFIRE), vegetation type (RAP). Many offer high spatial accuracy
-    and rest on foundational work that gave the Almanac excellent starting points.</p>
-    <p><strong>Improving on their spatial accuracy is not the aim.</strong> The field already knows a
-    great deal about mapping near-current biomass, water balance, fuel and wildfire, and highly
-    capable groups are working on it. The aim is to extend those records across the full Landsat
-    archive with enough <strong>temporal precision</strong> to say reliably how conditions changed
-    over four decades at 30 m, from single pixels to CONUS, and to difference years to show where and
-    when. Confirming that recent-year patterns agree with established products is a necessary
-    baseline for that - but it is not sufficient on its own, and it is not what this record is for.</p>
-  </div>
-</section>
+    <p>There are already many single-epoch geospatial datasets, usually covering one or a few recent years and one or a few
+    properties: biomass, water, disturbance, fuels and wildfire, vegetation type. Many offer high spatial accuracy and rest on
+    foundational work that gave the Almanac excellent starting points.</p>
+    <p><strong>Improving on their spatial accuracy is not the main aim.</strong> The aim is to extend those records across the
+    full Landsat archive with enough temporal precision to say reliably how conditions changed over four decades at 30&nbsp;m,
+    from single pixels to the whole country. Agreement with established products in recent years is a necessary baseline for
+    that, and these pages test it; it is not sufficient on its own, so they also test change: against remeasured inventory
+    plots, gauged runoff year by year, and mapped fires and disturbances.</p>
+  </section>
 
-<section class="block">
-  <div class="wrap">
-    <h2>Three axes</h2>
-    <div class="axes">
-      <div class="axcard">
-        <h3>External skill</h3>
-        <p>Spatial and temporal accuracy against real observations - river gauges, fire perimeters,
-        field plots. Direct comparison with high-priority real-world conditions.</p>
-      </div>
-      <div class="axcard">
-        <h3>Internal coherence</h3>
-        <p>Stability within a constant cohort of never-disturbed pixels. Ensures multi-year
-        observations see real change rather than dataset artefacts, noise or drift.</p>
-      </div>
-      <div class="axcard">
-        <h3>Cross-dataset consistency</h3>
-        <p>Agreement with established datasets such as LANDFIRE, GEDI and RCMAP. A minimum quality
-        threshold - these products are widely used and accepted.</p>
-      </div>
-    </div>
-    <div class="note">
-      <b>The first two axes are the ones that matter most here.</b>
-      Both speak directly to temporal precision. The never-disturbed-cohort test asks one specific question: across 41 years
-      and four Landsat sensor changeovers, does an undisturbed pixel stay put? A seam at a satellite transition is invisible in any single-epoch
-      comparison, and fatal to measuring change. Together the three axes ask whether the Almanac is
-      spatially accurate enough to sit alongside established datasets, and whether it holds together
-      across four decades.
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>Results at a glance</h2>
-    <p class="sec-lede">Every property carries both a high-confidence and a lower-confidence verdict.
-    Follow a row for the measurements behind it.</p>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Property</th><th>High confidence</th><th>Lower confidence</th></tr></thead>
-        <tbody>
-          <tr><td class="axis"><a href="bench-agb.html">Aboveground biomass</a></td><td>Magnitude of AGB; rate of growth in young stands; abrupt disturbance loss</td><td>Diffuse mortality and closed-canopy growth</td></tr>
-          <tr><td class="axis"><a href="bench-cover.html">Cover and structure</a></td><td>Tree-cover level and pattern; loss scales with severity; precise in time</td><td>No independent change accuracy; non-tree fractions and diffuse change</td></tr>
-          <tr><td class="axis"><a href="bench-disturbance.html">Disturbance</a></td><td>Fire location, timing and severity</td><td>Non-fire-agent magnitude and small-event detection</td></tr>
-          <tr><td class="axis"><a href="bench-dieoff.html">Drought dieoff</a></td><td>Height x multi-year deficit interaction locates dieoff</td><td>Per-pixel severity and absolute totals</td></tr>
-          <tr><td class="axis"><a href="bench-water.html">Water</a></td><td>Runoff in space and time; AET magnitude; long-term precision and stability</td><td>Water response to disturbance; possible saturation at high AET</td></tr>
-          <tr><td class="axis"><a href="bench-fire-flamelength.html">Fire: flame length</a></td><td>Identifies pixels at elevated risk of high-severity fire, and tracks them precisely for four decades</td><td>Weaker within shrub and timber-understory fuel classes</td></tr>
-          <tr><td class="axis"><a href="bench-fire-burnprobability.html">Fire: burn probability</a></td><td>Maps burn probability across the landscape and tracks elevated risk for four decades</td><td>Moran and Pyrologix predict subsequent burning better; WA is not calibrated to absolute probability</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>Where the Almanac is strong, and where it falls short</h2>
-    <p class="sec-lede">What the measurements support, and where they do not. Where another product does better, it is named.</p>
-    <h3>Well supported</h3>
+  <div class="note-box">
+    <h3>Versions and corrections</h3>
     <ul>
-      <li><strong>Four decades of consistent fire skill.</strong> Flame-length cap20 averages 0.605
-      across 39 years, above chance in every one, with little degradation back to the 1980s. There is no product covering
-      the same span to compare it against.</li>
-      <li><strong>Runoff against 122 gauged basins</strong> - R&sup2; 0.87 in space, 0.83 in time,
-      slope 1.01. The strongest external test in the dataset, and independent of Landsat entirely.</li>
-      <li><strong>Seam-free across four Landsat changeovers</strong> in every property tested. This is
-      the axis the record is built for. There is no product spanning the same period to check it against,
-      which is a limitation of the test as much as a result.</li>
+      <li>These pages describe the files of release 2027.0 as posted in December 2026. Corrections to the biomass-change and
+        burn-probability layers are being finalised; those pages will be re-run when the corrected files are posted.</li>
+      <li>Where release v2026.1 reported the same test, its result is shown beside the 2027.0 one.</li>
+      <li>Release v2026.1 (California) was benchmarked in its own document,
+        <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">WildlandAlmanac_CA_QualityBenchmarks.pdf&nbsp;&#8599;</a>,
+        summarised on the <a href="bench-v2026-1.html">v2026.1 benchmarking pages</a>.</li>
+      <li>The record is reprocessed as a whole for each release, and benchmarked again: read these results as one turn of that
+        cycle. They document the dataset now, and show where the next round of development is aimed.</li>
     </ul>
-    <h3>Weaker, and by how much</h3>
-    <ul>
-      <li><strong>Moran's annually-updated FSim burn probability beats WA on all four overlapping
-      years</strong>, with a large gap in the high-fire year 2020 (-0.100). WA is also not calibrated
-      to absolute burn probability, so level comparisons are not possible.</li>
-      <li><strong>Biomass saturates above ~200 Mg/ha</strong>, underestimating growth in mid to older
-      stands by up to 80%. The close agreement with GEDI suggests an allometric rather than optical
-      cause.</li>
-      <li><strong>Diffuse mortality is under-registered</strong> - capture 0.15 against FIA, and
-      harvest 0.28. The disturbance layer targets abrupt loss by design.</li>
-      <li><strong>No independent evidence for tree-cover change accuracy.</strong> Temporal precision
-      is demonstrated; change accuracy against field observation is not, and cannot be from the
-      available data.</li>
-    </ul>
-    <div class="note warn">
-      <b>On circularity.</b> Several comparisons here are not independent, and are labelled as such
-      rather than presented as validation. All gridded cover products are Landsat-derived; USFS TCC
-      trains the Almanac's tree fraction and RAP trains shrub, herb and bare, so only RCMAP is
-      independent for all four. MTBS and Hansen share Landsat lineage with the disturbance layer.
-      Runoff comparisons are driven on both axes by precipitation of common origin - which is why the
-      AET comparisons, which subtract that out, are the stronger evidence. Agreement under circularity
-      is a consistency check, not proof.
-    </div>
   </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>By property</h2>
-    <div class="cards">
-      <a class="card-link" href="bench-agb.html">
-        <span class="k">Carbon_AGB</span>
-        <h3>Aboveground biomass</h3>
-        <p>Tracks FIA to about 200 Mg/ha then saturates; agrees closely with GEDI lidar; misses diffuse mortality.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-      <a class="card-link" href="bench-cover.html">
-        <span class="k">Veg_TreeFrac</span>
-        <h3>Cover and structure</h3>
-        <p>Tree cover matches NLCD closely and tracks burn severity; independent evidence for change accuracy is the weak point.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-      <a class="card-link" href="bench-disturbance.html">
-        <span class="k">Disturbance_TreeFrac / Disturbance_AGB</span>
-        <h3>Disturbance</h3>
-        <p>Finds and dates fire - 92% of high-severity area, 92% within a year - but under-registers diffuse and partial disturbance.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-      <a class="card-link" href="bench-dieoff.html">
-        <span class="k">Vulner_TreeDieoff_*</span>
-        <h3>Drought dieoff</h3>
-        <p>Locates dieoff through a super-additive height x deficit interaction, and leads aerial survey by about a year - but it is a screening layer, not a per-pixel count.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-      <a class="card-link" href="bench-water.html">
-        <span class="k">WaterFlux_*</span>
-        <h3>Water</h3>
-        <p>The strongest external test in the dataset: runoff matches 122 gauged basins in both space and time, and AET holds steady beneath a five-fold runoff swing.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-      <a class="card-link" href="bench-fire-flamelength.html">
-        <span class="k">Fire_ELMFire_FL</span>
-        <h3>Fire: flame length</h3>
-        <p>Identifies where severe fire later occurred with consistent skill across the whole 39-year record, and shows an ecologically plausible fuel build-up in undisturbed forest.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-      <a class="card-link" href="bench-fire-burnprobability.html">
-        <span class="k">Fire_ELMFire_BurnProbabilityRelative</span>
-        <h3>Fire: burn probability</h3>
-        <p>Ranks where fire occurs well above chance across four decades - but an annually-updated FSim product beats it on every overlapping year.</p>
-        <div class="verdict"><span class="pill hi">High</span> <span class="pill lo">Lower</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>A work in progress</h2>
-    <p>The pipeline reprocesses every year and every property at once, producing a complete new
-    version while previous versions are archived. Full reprocessing combined with
-    benchmarking creates a continuous improvement cycle: it allows updates with minimal latency; it
-    ties the properties to one another, which is what makes cross-theme tradeoffs quantifiable; testing one property informs the others; and it removes any
-    hesitancy to make improvements that might otherwise break the time series.</p>
-    <p>These results should be read as one turn of that cycle. They document the state of the dataset
-    now, and they identify where the next round of development is aimed.</p>
-  </div>
-</section>
-<footer>
-  <div class="wrap">
-    <p><b>Source.</b> These pages are generated from <i>WildlandAlmanac_CA_QualityBenchmarks.pdf</i>
-    (v2026.1, 7 September 2026), which is the authoritative document and contains the figures each
-    panel reference points at. <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">Download the full PDF &#8599;</a></p>
-    <p>Released under CC BY 4.0. Findings are stated as measured, including where the Almanac is
-    weaker than an alternative.</p>
-  </div>
-</footer>
+</main>
+<footer class="site"><div class="wrap">The Wildland Almanac &middot; release 2027.0 &middot; CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">The Data</a> &middot; <a href="shows.html">What It Shows</a></div></footer>
 </body>
 </html>

@@ -7,7 +7,8 @@
 
       pwsh -NoProfile -File _tools\build_benchmarking.ps1
 
-  Writes: benchmarking.html + bench-<slug>.html x7 into the repo root.
+  Writes: bench-v2026-1.html (the v2026.1 hub) + bench-<slug>.html x7 into the repo root. Since 12-04 these are the
+  earlier-release pages; benchmarking.html is the 2027.0 hub, written by forestsignal's bench30_build.py --site.
 #>
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -123,10 +124,9 @@ $CSS
     </nav>
   </div>
 </header>
-<div class="wrap"><div class="note warn" style="margin:14px 0 0;max-width:none"><b>These benchmarks describe the California v2026.1 release.</b>
-Benchmarks for release 2027.0 (California and CONUS at 30&nbsp;m, and global at 500&nbsp;m) are being prepared. Some 2027.0 layers
-differ from those tested here: the fire layers are new, and California is now cut from the national run.
-<a href="data.html">What is in release 2027.0 &rarr;</a></div></div>
+<div class="wrap"><div class="note warn" style="margin:14px 0 0;max-width:none"><b>These benchmarks describe the earlier California v2026.1 release,</b>
+which stays online. The benchmarks of the current release, 2027.0, are on the <a href="benchmarking.html">Benchmarking</a> pages.
+Some 2027.0 layers differ from those tested here: the fire layers are new, and California is now cut from the national run.</div></div>
 "@
 }
 
@@ -287,7 +287,7 @@ foreach($x in $P){
 
   $body = @"
 $(Head $x.name 'bench')
-<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / $($x.name)</p></div>
+<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-v2026-1.html">Release v2026.1</a> / $($x.name)</p></div>
 
 <div class="pagehead">
   <div class="wrap">
@@ -360,12 +360,12 @@ $summaryRows = ($P | ForEach-Object {
 "          <tr><td class=""axis""><a href=""bench-$($_.slug).html"">$($_.name)</a></td><td>$($_.hi)</td><td>$($_.lo)</td></tr>" }) -join "`n"
 
 $hub = @"
-$(Head 'Benchmarking' 'bench')
-<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Benchmarking</p></div>
+$(Head 'Benchmarking, release v2026.1' 'bench')
+<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / Release v2026.1</p></div>
 
 <div class="pagehead">
   <div class="wrap">
-    <h1>Benchmarking</h1>
+    <h1>Benchmarking: California v2026.1</h1>
     <p class="lede">How well each layer performs, measured on three axes - and stated plainly,
     including where the Almanac is weaker than the alternatives.</p>
     <div class="specs">
@@ -505,8 +505,8 @@ $cards
 </section>
 $FOOT
 "@
-Set-Content -Path (Join-Path $root 'benchmarking.html') -Value $hub -Encoding utf8
-Write-Host "  wrote benchmarking.html"
+Set-Content -Path (Join-Path $root 'bench-v2026-1.html') -Value $hub -Encoding utf8
+Write-Host "  wrote bench-v2026-1.html (the v2026.1 hub; benchmarking.html is the 2027.0 hub, from bench30_build.py --site)"
 Write-Host "done - $($P.Count) property pages + hub"
 
 

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarking - The Wildland Almanac</title>
+<!-- Template for benchmarking.html, filled by the benchmark generator (bench30_build.py, site mode): CSS, nav, product cards,
+     readings and kinds of evidence. Edit the prose here and re-run, rather than editing benchmarking.html. -->
+<style>/*CSS*/
+.prodcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 10px}
+@media(max-width:860px){.prodcards{grid-template-columns:minmax(0,1fr)}}
+.prodcard{display:flex;flex-direction:column;border:1px solid var(--line,#d8d6d0);border-radius:6px;padding:16px 18px 18px;background:var(--panel,#fff)}
+.prodcard .k{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.prodcard h2{margin:6px 0 10px;font-size:22px}.prodcard h2 a{text-decoration:none}
+.prodcard ul.plist{list-style:none;margin:0 0 14px;padding:0;font-size:14.5px;line-height:1.45}
+.prodcard ul.plist li{margin:0 0 7px}.prodcard ul.plist li a{font-weight:600;margin-right:4px}
+.prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px;text-decoration:none}
+.prodcard.soon{border-style:dashed}.prodcard.soon p{font-size:14.5px;margin:0}
+dl.readdef dt .kind{display:inline-block;min-width:9em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">The Wildland Almanac</a>
+  <nav class="site" aria-label="Site">
+    /*NAV*/
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / Benchmarking</div>
+  <h1>How well the data hold up</h1>
+  <p class="lede">Each layer of release 2027.0 was compared with observations made independently of it &mdash; forest inventory
+  plots, stream gauges, airborne lidar, mapped fires and aerial surveys &mdash; and, where other maps of the same property exist,
+  scored beside them on the same test. The results are stated as measured, including where another dataset does better.</p>
+  <div class="spec"><span>Release 2027.0</span><span>California 30 m</span><span>CONUS 30 m</span><span>Global 500 m &middot; in preparation</span></div>
+
+  <div class="prodcards">
+<!--CARDS-->
+  </div>
+
+  <section class="block">
+    <div class="eyebrow">Reading these pages</div>
+    <h2>One format for every property</h2>
+    <p>Each property page opens with what holds up, what to watch for and what not to use the layer for. Then come the figures,
+    the tests (each with the reference it was compared with, the kind of evidence and the scale), and the known artifacts with
+    what was done about them. Each property carries one or more readings:</p>
+    <dl class="readdef"><!--READDEF--></dl>
+    <p>Each test is also labelled by the kind of evidence it gives:</p>
+    <dl class="readdef"><!--KINDS--></dl>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">What the record is for</div>
+    <h2>The niche this is built for</h2>
+    <p>There are already many single-epoch geospatial datasets, usually covering one or a few recent years and one or a few
+    properties: biomass, water, disturbance, fuels and wildfire, vegetation type. Many offer high spatial accuracy and rest on
+    foundational work that gave the Almanac excellent starting points.</p>
+    <p><strong>Improving on their spatial accuracy is not the main aim.</strong> The aim is to extend those records across the
+    full Landsat archive with enough temporal precision to say reliably how conditions changed over four decades at 30&nbsp;m,
+    from single pixels to the whole country. Agreement with established products in recent years is a necessary baseline for
+    that, and these pages test it; it is not sufficient on its own, so they also test change: against remeasured inventory
+    plots, gauged runoff year by year, and mapped fires and disturbances.</p>
+  </section>
+
+  <div class="note-box">
+    <h3>Versions and corrections</h3>
+    <ul>
+      <li>These pages describe the files of release 2027.0 as posted in December 2026. Corrections to the biomass-change and
+        burn-probability layers are being finalised; those pages will be re-run when the corrected files are posted.</li>
+      <li>Where release v2026.1 reported the same test, its result is shown beside the 2027.0 one.</li>
+      <li>Release v2026.1 (California) was benchmarked in its own document,
+        <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">WildlandAlmanac_CA_QualityBenchmarks.pdf&nbsp;&#8599;</a>,
+        summarised on the <a href="bench-v2026-1.html">v2026.1 benchmarking pages</a>.</li>
+      <li>The record is reprocessed as a whole for each release, and benchmarked again: read these results as one turn of that
+        cycle. They document the dataset now, and show where the next round of development is aimed.</li>
+    </ul>
+  </div>
+</main>
+<footer class="site"><div class="wrap">The Wildland Almanac &middot; release 2027.0 &middot; CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">The Data</a> &middot; <a href="shows.html">What It Shows</a></div></footer>
+</body>
+</html>
