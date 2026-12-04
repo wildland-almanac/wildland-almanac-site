@@ -193,7 +193,9 @@
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
-      const hi = sp.yMax || Math.max(...sp.series.flatMap(s => s.values)), ny = nice(0, hi, 4);
+      // negative values (e.g. a net loss) draw below the zero line
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null);
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
@@ -203,7 +205,7 @@
         if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(v), width: bw - 2, height: Y(0) - Y(v), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
