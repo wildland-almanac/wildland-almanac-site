@@ -228,7 +228,7 @@
       // full-width reference lines, drawn over the bars, labelled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
-        // the label sits at the left, just under the line (Mike 12-06: not beside the last dataset on the right), with a halo
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
@@ -273,7 +273,7 @@
       });
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
-        // the label sits at the left, just under the line (Mike 12-06: not beside the last dataset on the right), with a halo
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });

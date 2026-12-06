@@ -204,7 +204,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-conus.html">CONUS</a> / Canopy height</div>
-<div class="eyebrow">CONUS · Canopy height</div><h1>Canopy height agrees in pattern with three other height maps as closely as they agree with each other; its level is lower, as expected for a mean height</h1><p class="layers">Veg_CanopyHt</p><span class="tag ok">Very good agreement · <i>pattern, with three other height maps, as closely as they agree with each other</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m (California lidar)</i></span><span class="tag pend">Comparison in preparation · <i>against airborne lidar outside California</i></span>
+<div class="eyebrow">CONUS · Canopy height</div><h1>Canopy height agrees with other height maps</h1><p class="layers">Veg_CanopyHt</p><span class="tag ok">Very good agreement · <i>pattern, with three other height maps, as closely as they agree with each other</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m (California lidar)</i></span><span class="tag pend">Comparison in preparation · <i>against airborne lidar outside California</i></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>The pattern agrees with each of the three maps (R² 0.92–0.97 on all blocks), as closely as the two global maps agree with each other (0.94)</li><li>West and East agree alike</li></ul></td><td><ul><li>Levels differ by definition: this dataset reads 0.77 of UMD/GLAD 2019 and 0.50 of ETH 2020 (top height) and 0.69 of LANDFIRE (forest only)</li><li>In forest blocks agreement is looser (R² 0.78–0.91); UMD/GLAD 2019 and ETH 2020 agree with each other there at 0.83</li><li>In California, against airborne lidar, heights flatten above about 25 m (about 33 m where the lidar reads 50 m)</li></ul></td><td><ul><li>Top height or single trees: this is the mean canopy height of each 30 m cell</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>Canopy height was compared on 7.5 km blocks with two global height maps trained on spaceborne lidar, UMD/GLAD 2019 (Potapov et al.) and ETH 2020 (Lang et al.), and with LANDFIRE canopy height (2023). All three are modelled. The two global maps estimate top height (the tallest trees) and LANDFIRE maps height classes in forest only, while this dataset maps the mean canopy height of each 30 m cell, so the levels differ by definition and the pattern is the test. Against airborne lidar, see the California page: there this dataset is second of six height maps, close to 1:1 up to about 25 m.</p>
 <div class="spec"><span>7.5 km blocks</span><span>All blocks and forest blocks</span><span>West and East</span></div>
@@ -407,25 +407,31 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
   }
 
-  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
+     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
       // negative values (e.g. a net loss) draw below the zero line
-      const vv = sp.series.flatMap(s => s.values).filter(v => v != null);
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
       const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
       sp.groups.forEach((g, gi) => {
-        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
-        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
@@ -438,8 +444,68 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
+      // full-width reference lines, drawn over the bars, labelled at the left
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
   }
 
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
@@ -541,22 +607,34 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labelled at its right end)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
@@ -601,7 +679,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
 <script>const D = {"charts":[{"id":"us_ch","kind":"group","fmt":"f2","title":"Agreement in pattern with other height maps","spec":{"groups":["All blocks","Forest blocks, West","Forest blocks, East"],"series":[{"name":"vs UMD/GLAD 2019","values":[0.97,0.93,0.89],"color":"var(--s1)"},{"name":"vs ETH 2020","values":[0.93,0.8,0.83],"color":"var(--s3)"},{"name":"vs LANDFIRE 2023","values":[0.92,0.78,0.85],"color":"var(--s4)"},{"name":"UMD/GLAD 2019 vs ETH 2020","values":[0.94,0.84,0.88],"color":"var(--muted)"}]}},{"id":"us_ch_lev","kind":"hbar","fmt":"f2","title":"Level against each map","spec":{"unit":"ratio","items":[{"label":"This dataset / UMD/GLAD 2019","value":0.766,"color":"var(--s1)","note":"top height"},{"label":"This dataset / ETH 2020","value":0.503,"color":"var(--s3)","note":"top height"},{"label":"This dataset / LANDFIRE 2023","value":0.694,"color":"var(--s4)","note":"forest only, classes"},{"label":"UMD/GLAD 2019 / ETH 2020","value":0.659,"color":"var(--muted)","note":"both top height"}]}}]};

@@ -213,8 +213,8 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <tr><td class="k"><a href="bench-ca-ch.html">Canopy height</a></td><td>Airborne lidar; CTrees, Meta/WRI, UMD/GLAD 2019, ETH 2020, LANDFIRE 2023<br><span class="kind train">Training reference</span></td><td>R² 0.72 at 30 m (CTrees 0.79); 0.91 on 990 m blocks</td><td><span class="tag mid">Not the best available · <i>against airborne lidar, CTrees scores higher</i></span><span class="tag ok">Very good agreement · <i>with airborne lidar up to about 25 m</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-flux.html">Biomass change</a></td><td>Inventory remeasurements<br><span class="kind ind">Independent</span></td><td>annual change, undisturbed forest +1.34 vs FIA +1.39 Mg/ha/yr; parts: growth 0.97×, die-off 0.71×, fire and harvest 1.00× FIA</td><td><span class="tag blue">Excellent time-series precision · <i>year-to-year change</i></span><span class="tag ok">Very good agreement · <i>annual change in undisturbed forest</i></span><span class="tag ok">Very good agreement · <i>gross growth and large losses (fire, harvest)</i></span><span class="tag warn">Use with caution · <i>natural die-off: may fall short of what is possible</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-dist.html">Disturbance</a></td><td>MTBS; Hansen Global Forest Change; US Disturbance Collection; LCMS<br><span class="kind ind">Independent</span></td><td>high-severity fire 95 %, low 37 %; forest loss 94 % (R² 0.76, 1.5 km); logging 81 %</td><td><span class="tag ok">Among the best available · <i>severe fire</i></span><span class="tag ok">Very good agreement · <i>stand-replacing loss, against Hansen Global Forest Change</i></span><span class="tag warn">Use with caution · <i>light disturbance and small flags</i></span><span class="tag warn">Use with caution · <i>slow loss to insects and drought</i></span></td></tr>
-<tr><td class="k"><a href="bench-ca-fire.html">Fire</a></td><td>Fires held out of training; the 2026.1 fire layers; FSim (Moran et al.); Pyrologix<br><span class="kind ind">Independent</span></td><td>severity AUC 0.66 (2026.1 flame length 0.53); where fire burns 0.55 (2026.1: 0.46)</td><td><span class="tag ok">Among the best available · <i>fire severity</i></span><span class="tag mid">Not the best available · <i>where fire burns, against annually updated simulation maps</i></span></td></tr>
-<tr><td class="k"><a href="bench-ca-water.html">Water</a></td><td>River gauges; basin water balances; Forests to Faucets 2.0, G-RUN, SSEBop, GLEAM, MODIS MOD16, TerraClimate<br><span class="kind ind">Independent</span></td><td>runoff R² 0.85; evapotranspiration R² 0.42 vs 0.27–0.29 for SSEBop and GLEAM</td><td><span class="tag ok">Among the best available · <i>runoff</i></span><span class="tag ok">Among the best available · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across basins, as in every map tested</i></span></td></tr>
+<tr><td class="k"><a href="bench-ca-fire.html">Fire</a></td><td>Fires held out of training; the 2026.1 fire layers; FSim (Moran et al.); Pyrologix<br><span class="kind ind">Independent</span></td><td>severity AUC 0.66 (2026.1 flame length 0.53); where fire burns 0.55 (2026.1: 0.46)</td><td><span class="tag ok">Among the best available · <i>fire severity</i></span><span class="tag mid">Not the best available · <i>where fire burns, against FSim (Moran et al.) and Pyrologix</i></span></td></tr>
+<tr><td class="k"><a href="bench-ca-water.html">Water</a></td><td>River gauges; basin water balances; Forests to Faucets 2.0, SSEBop, GLEAM, MODIS MOD16, TerraClimate<br><span class="kind ind">Independent</span></td><td>runoff R² 0.85; evapotranspiration R² 0.42 vs 0.27–0.29 for SSEBop and GLEAM</td><td><span class="tag ok">Among the best available · <i>runoff</i></span><span class="tag ok">Among the best available · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across basins, as in every map tested</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-dieoff.html">Die-off vulnerability</a></td><td>Aerial survey mortality<br><span class="kind ind">Independent</span></td><td>AUC 0.48 (0.50 = no skill)</td><td><span class="tag bad">Exploration only</span></td></tr>
 </table>
 <dl class="readdef"><dt><span class="tag ok">Among the best available</span></dt><dd>close agreement with the references, and no available dataset is known to do clearly better on the same test</dd><dt><span class="tag ok">Very good agreement</span></dt><dd>close to the inventory or reference on the test shown</dd><dt><span class="tag blue">Excellent time-series precision</span></dt><dd>steady from year to year where nothing happened, so change through time can be trusted</dd><dt><span class="tag mid">Not the best available</span></dt><dd>another available dataset scores higher on the same test</dd><dt><span class="tag warn">Use with caution</span></dt><dd>no better dataset is known, but the result falls short of what is possible or of what key questions need</dd><dt><span class="tag bad">Exploration only</span></dt><dd>poor agreement; for exploration, not decisions</dd><dt><span class="tag pend">No independent test yet</span></dt><dd>compared only with other modelled maps</dd><dt><span class="tag pend">Comparison in preparation</span></dt><dd>the head-to-head with other datasets is being run</dd></dl>
@@ -235,11 +235,11 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <div class="gcard"><h3><a href="bench-ca-dist.html">Disturbance</a></h3><span class="tag ok">Among the best available · <i>severe fire</i></span><span class="tag ok">Very good agreement · <i>stand-replacing loss, against Hansen Global Forest Change</i></span><span class="tag warn">Use with caution · <i>light disturbance and small flags</i></span><span class="tag warn">Use with caution · <i>slow loss to insects and drought</i></span>
 <img src="img/bench30/ca_dist_gfc.png" alt="Stand-replacing loss: this dataset (tree cover down 25 points or more) beside Hansen Global Forest Change, 2011–20, 1.5 km cells."><p class="cap">Stand-replacing loss: this dataset (tree cover down 25 points or more) beside Hansen Global Forest Change, 2011–20, 1.5 km cells.</p>
 <a class="go" href="bench-ca-dist.html">The full disturbance benchmark →</a></div>
-<div class="gcard"><h3><a href="bench-ca-fire.html">Fire</a></h3><span class="tag ok">Among the best available · <i>fire severity</i></span><span class="tag mid">Not the best available · <i>where fire burns, against annually updated simulation maps</i></span>
-<img src="img/bench30/ca_fire.png" alt="Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one colour scale. Expected 11 % of the mapped area, burned 20 %."><p class="cap">Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one colour scale. Expected 11 % of the mapped area, burned 20 %.</p>
+<div class="gcard"><h3><a href="bench-ca-fire.html">Fire</a></h3><span class="tag ok">Among the best available · <i>fire severity</i></span><span class="tag mid">Not the best available · <i>where fire burns, against FSim (Moran et al.) and Pyrologix</i></span>
+<img src="img/bench30/ca_fire_i2.png" alt="Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one colour scale. Expected 11.6 % of the mapped area, burned 20.6 %."><p class="cap">Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one colour scale. Expected 11.6 % of the mapped area, burned 20.6 %.</p>
 <a class="go" href="bench-ca-fire.html">The full fire benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-water.html">Water</a></h3><span class="tag ok">Among the best available · <i>runoff</i></span><span class="tag ok">Among the best available · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across basins, as in every map tested</i></span>
-<div><p class="ctitle">Long-term runoff: this dataset against river gauges (California basins)</p><p class="csub">mm/yr, water years 2001–2025, 120 gauged basins</p><div id="ov_ca_water_sc"></div></div>
+<div><p class="ctitle">Runoff against river gauges</p><p class="csub">mm/yr, 123 basins, 1985–2025; solid line: fit; dashed: 1:1</p><div id="ov_ca_water_sc"></div></div>
 <a class="go" href="bench-ca-water.html">The full water benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-dieoff.html">Die-off vulnerability</a></h3><span class="tag bad">Exploration only</span>
 <div><p class="ctitle">Ranking of observed mortality</p><p class="csub">AUC; 0.50 = no better than chance</p><div id="ov_ca_die"></div></div>
@@ -267,7 +267,6 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <tr><td class="k">Pyrologix burn probability and flame length</td><td>Burn probability 2021 and 2022; flame length 2021</td><td>Pyrologix LLC, for USDA Forest Service Region 5</td><td>Vogler et al. 2021 <a href="https://pyrologix.com/reports/Contemporary-Wildfire-Hazard-Across-California.pdf">link&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">GAGES-II gauged basins</td><td>September 2011 release</td><td>USGS</td><td>Falcone 2011 <a href="https://doi.org/10.3133/70046617">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">Forests to Faucets 2.0</td><td>HUC12 mean annual water yield</td><td>USDA Forest Service</td><td>Mack et al. 2022, Gen. Tech. Rep. WO-99 <a href="https://doi.org/10.2737/WO-GTR-99">doi&nbsp;&#8599;</a></td></tr>
-<tr><td class="k">G-RUN</td><td>G-RUN ENSEMBLE 1.0, ensemble median</td><td>ETH Zurich</td><td>Ghiggi et al. 2021, Water Resources Research <a href="https://doi.org/10.1029/2020WR028787">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">SSEBop actual evapotranspiration</td><td>Operational MODIS-based series, CONUS</td><td>USGS EROS</td><td>Senay et al. 2013, JAWRA <a href="https://doi.org/10.1111/jawr.12057">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">GLEAM evaporation</td><td>v4.2a</td><td>GLEAM team, Ghent University</td><td>Miralles et al. 2025, Scientific Data <a href="https://doi.org/10.1038/s41597-025-04610-y">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">MODIS MOD16 evapotranspiration</td><td>MOD16A3GF v061, calendar years</td><td>NASA MODIS land team; LP DAAC</td><td>Running et al. 2021 <a href="https://doi.org/10.5067/MODIS/MOD16A3GF.061">doi&nbsp;&#8599;</a></td></tr>
@@ -466,25 +465,31 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
   }
 
-  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
+     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
       // negative values (e.g. a net loss) draw below the zero line
-      const vv = sp.series.flatMap(s => s.values).filter(v => v != null);
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
       const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
       sp.groups.forEach((g, gi) => {
-        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
-        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
@@ -497,8 +502,68 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
+      // full-width reference lines, drawn over the bars, labelled at the left
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
   }
 
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
@@ -600,22 +665,34 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labelled at its right end)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
@@ -660,10 +737,10 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
-<script>const D = {"charts":[{"id":"ov_ca_flux_ts","kind":"line","fmt":"f0","title":"Biomass carbon gained since 2001, four ways (California)","spec":{"x":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"zero":true,"labels":false,"h":280,"xticks":[2005,2010,2015,2020,2025],"series":[{"name":"USFS/EPA inventory","values":[0.0,5.6,11.1,16.6,22.1,27.4,32.7,38.0,43.2,48.4,53.5,58.5,63.5,68.4,73.3,78.1,82.7,87.2,91.6,95.9,100.1,104.1,108.0,null,null,null],"color":"var(--s3)","dash":true},{"name":"FIA plots \u00d7 forest area","values":[0.0,null,6.5,13.7,21.0,27.6,33.6,38.9,43.7,47.5,50.6,51.9,51.2,47.9,43.4,37.8,29.3,18.2,3.7,-12.8,-31.4,-51.4,-71.6,-94.8,null,null],"color":"var(--s2)"},{"name":"Change record (2027.0)","values":[0.0,6.1,12.3,16.5,25.4,33.7,36.7,38.6,35.3,41.6,51.5,58.8,61.3,64.1,60.8,55.8,54.5,46.5,32.0,37.5,-11.5,-38.2,-36.7,-36.4,-40.0,-37.5],"color":"var(--s1)"},{"name":"Biomass maps, year by year","values":[0.0,-2.8,-4.5,-7.7,-7.4,-7.5,-11.7,-16.8,-24.2,-25.0,-22.0,-22.5,-25.7,-29.7,-33.9,-39.6,-41.2,-48.4,-60.3,-62.2,-101.0,-123.6,-127.2,-132.6,-138.5,-135.3],"color":"var(--muted)"}]}},{"id":"ov_ca_water_sc","kind":"scatter","fmt":"f0","title":"Long-term runoff: this dataset against river gauges (California basins)","spec":{"points":[[40,52,"11015000"],[53,4,"11046300"],[188,48,"11058600"],[155,92,"11098000"],[90,291,"11111500"],[211,268,"11114495"],[153,27,"11120500"],[81,148,"11124500"],[116,15,"11141280"],[693,521,"11143000"],[323,68,"11148900"],[14,7,"11151300"],[271,83,"11162500"],[218,76,"11162570"],[135,6,"11169800"],[174,30,"11172945"],[187,22,"11173200"],[75,8,"11176400"],[77,28,"11180500"],[147,35,"11180960"],[309,302,"11203580"],[151,118,"11204100"],[12,27,"11224500"],[587,767,"11230500"],[650,600,"11237500"],[13,2,"11253310"],[685,747,"11264500"],[697,713,"11266500"],[40,1,"11274500"],[28,1,"11274630"],[538,653,"11274790"],[176,228,"11284400"],[180,64,"11299600"],[985,912,"11315000"],[779,710,"11381500"],[500,692,"11383500"],[488,1095,"11413320"],[408,1015,"11413323"],[1500,1119,"11427700"],[606,427,"11449500"],[514,346,"11451100"],[889,811,"11467200"],[457,372,"11468000"],[553,401,"11468500"],[1672,1486,"11468900"],[638,719,"11473900"],[1188,1364,"11475560"],[948,981,"11475800"],[1224,1411,"11476600"],[1167,937,"11478500"],[790,988,"11480390"],[1003,847,"11481200"],[1031,1497,"11481500"],[1082,1266,"11482500"],[790,751,"11522500"],[894,855,"11523200"],[575,468,"11525530"],[330,377,"11525670"],[528,626,"11528700"],[1979,2037,"11532500"],[40,19,"11015000"],[53,0,"11046300"],[188,0,"11058600"],[155,0,"11098000"],[90,12,"11111500"],[211,0,"11114495"],[153,0,"11120500"],[81,15,"11124500"],[116,0,"11141280"],[693,204,"11143000"],[323,41,"11148900"],[14,15,"11151300"],[271,27,"11162500"],[218,54,"11162570"],[135,30,"11169800"],[174,236,"11172945"],[187,180,"11173200"],[75,170,"11176400"],[77,2,"11180500"],[147,2,"11180960"],[309,58,"11203580"],[151,18,"11204100"],[12,51,"11224500"],[587,400,"11230500"],[650,334,"11237500"],[13,48,"11253310"],[685,434,"11264500"],[697,401,"11266500"],[40,30,"11274500"],[28,79,"11274630"],[538,347,"11274790"],[176,171,"11284400"],[180,60,"11299600"],[985,605,"11315000"],[779,498,"11381500"],[500,514,"11383500"],[488,534,"11413320"],[408,492,"11413323"],[1500,766,"11427700"],[606,342,"11449500"],[514,329,"11451100"],[889,236,"11467200"],[457,316,"11468000"],[553,363,"11468500"],[1672,996,"11468900"],[638,652,"11473900"],[1188,747,"11475560"],[948,716,"11475800"],[1224,915,"11476600"],[1167,785,"11478500"],[790,630,"11480390"],[1003,600,"11481200"],[1031,747,"11481500"],[1082,739,"11482500"],[790,502,"11522500"],[894,508,"11523200"],[575,262,"11525530"],[330,288,"11525670"],[528,549,"11528700"],[1979,1046,"11532500"]],"xLabel":"gauged runoff (mm/yr)","yLabel":"this dataset (mm/yr)","max":2250}},{"id":"ov_ca_die","kind":"range","fmt":"f2","title":"Ranking of observed mortality","spec":{"ref":0.5,"min":0.3,"max":0.8,"unit":"AUC","rows":[{"label":"Die-off index","lo":0.48,"hi":0.48},{"label":"Die-off index, forest only","lo":0.46,"hi":0.46},{"label":"Drought alone","lo":0.6,"hi":0.6}]}}]};
+<script>const D = {"charts":[{"id":"ov_ca_flux_ts","kind":"line","fmt":"f0","title":"Biomass carbon gained since 2001, four ways (California)","spec":{"x":[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"zero":true,"labels":false,"h":280,"xticks":[2005,2010,2015,2020,2025],"series":[{"name":"USFS/EPA inventory","values":[0.0,5.6,11.1,16.6,22.1,27.4,32.7,38.0,43.2,48.4,53.5,58.5,63.5,68.4,73.3,78.1,82.7,87.2,91.6,95.9,100.1,104.1,108.0,null,null,null],"color":"var(--s3)","dash":true},{"name":"FIA plots \u00d7 forest area","values":[0.0,null,6.5,13.7,21.0,27.6,33.6,38.9,43.7,47.5,50.6,51.9,51.2,47.9,43.4,37.8,29.3,18.2,3.7,-12.8,-31.4,-51.4,-71.6,-94.8,null,null],"color":"var(--s2)"},{"name":"Change record (2027.0)","values":[0.0,6.1,12.3,16.5,25.4,33.7,36.7,38.6,35.3,41.6,51.5,58.8,61.3,64.1,60.8,55.8,54.5,46.5,32.0,37.5,-11.5,-38.2,-36.7,-36.4,-40.0,-37.5],"color":"var(--s1)"},{"name":"Biomass maps, year by year","values":[0.0,-2.8,-4.5,-7.7,-7.4,-7.5,-11.7,-16.8,-24.2,-25.0,-22.0,-22.5,-25.7,-29.7,-33.9,-39.6,-41.2,-48.4,-60.3,-62.2,-101.0,-123.6,-127.2,-132.6,-138.5,-135.3],"color":"var(--muted)"}]}},{"id":"ov_ca_water_sc","kind":"scatter","fmt":"f0","title":"Runoff against river gauges","spec":{"points":[[31,1,"basin 1"],[14,1,"basin 3"],[16,65,"basin 5"],[90,112,"basin 6"],[13,10,"basin 7"],[99,17,"basin 8"],[17,19,"basin 9"],[235,172,"basin 10"],[62,38,"basin 11"],[12,19,"basin 12"],[443,467,"basin 15"],[310,456,"basin 16"],[427,500,"basin 157"],[56,162,"basin 17"],[139,159,"basin 18"],[909,870,"basin 19"],[447,258,"basin 20"],[730,603,"basin 21"],[1029,912,"basin 22"],[1124,1342,"basin 23"],[872,795,"basin 24"],[492,451,"basin 25"],[346,405,"basin 26"],[54,71,"basin 29"],[40,31,"basin 30"],[94,82,"basin 31"],[61,9,"basin 32"],[63,2,"basin 33"],[180,49,"basin 34"],[181,119,"basin 42"],[115,338,"basin 44"],[220,279,"basin 45"],[118,59,"basin 48"],[192,38,"basin 49"],[97,180,"basin 50"],[55,70,"basin 51"],[10,4,"basin 53"],[43,4,"basin 54"],[136,34,"basin 55"],[697,540,"basin 57"],[324,91,"basin 59"],[19,13,"basin 60"],[173,178,"basin 61"],[42,0,"basin 62"],[276,162,"basin 63"],[91,52,"basin 66"],[162,161,"basin 67"],[194,131,"basin 68"],[284,106,"basin 69"],[198,74,"basin 70"],[135,6,"basin 71"],[216,49,"basin 72"],[220,37,"basin 73"],[87,16,"basin 74"],[87,41,"basin 75"],[154,55,"basin 76"],[0,17,"basin 80"],[32,22,"basin 81"],[308,311,"basin 82"],[157,72,"basin 83"],[18,44,"basin 88"],[616,445,"basin 89"],[596,808,"basin 90"],[657,642,"basin 91"],[18,7,"basin 92"],[679,776,"basin 94"],[691,694,"basin 95"],[46,3,"basin 97"],[34,4,"basin 98"],[550,671,"basin 99"],[344,363,"basin 101"],[349,450,"basin 102"],[332,312,"basin 103"],[183,248,"basin 104"],[553,716,"basin 105"],[206,84,"basin 106"],[994,917,"basin 107"],[292,491,"basin 110"],[361,916,"basin 111"],[434,465,"basin 112"],[778,735,"basin 114"],[513,719,"basin 115"],[649,649,"basin 116"],[911,876,"basin 118"],[532,1298,"basin 120"],[496,1221,"basin 121"],[1420,1117,"basin 123"],[715,783,"basin 124"],[615,448,"basin 126"],[558,388,"basin 127"],[889,807,"basin 129"],[487,394,"basin 132"],[586,427,"basin 133"],[1672,1476,"basin 134"],[751,613,"basin 135"],[753,847,"basin 136"],[636,760,"basin 137"],[998,917,"basin 138"],[1848,1320,"basin 139"],[1212,1423,"basin 140"],[876,906,"basin 141"],[1228,1438,"basin 142"],[1187,966,"basin 143"],[801,1016,"basin 144"],[1037,889,"basin 145"],[1015,1508,"basin 146"],[1097,1246,"basin 147"],[781,768,"basin 150"],[896,886,"basin 151"],[579,460,"basin 152"],[330,386,"basin 153"],[548,655,"basin 155"],[1959,1968,"basin 156"],[1023,981,"basin 158"],[402,399,"basin 159"],[548,489,"basin 160"],[467,322,"basin 161"],[621,642,"basin 162"],[426,330,"basin 163"],[267,260,"basin 164"],[778,646,"basin 166"],[236,534,"basin 167"],[866,979,"basin 168"]],"yLabel":"this dataset (mm/yr)","max":2000.0,"fit":{"slope":0.9735,"icpt":11.45,"label":"slope 0.97, R\u00b2 0.85"},"xLabel":"gauged runoff (mm/yr)"}},{"id":"ov_ca_die","kind":"range","fmt":"f2","title":"Ranking of observed mortality","spec":{"ref":0.5,"min":0.3,"max":0.8,"unit":"AUC","rows":[{"label":"Die-off index","lo":0.48,"hi":0.48},{"label":"Die-off index, forest only","lo":0.46,"hi":0.46},{"label":"Drought alone","lo":0.6,"hi":0.6}]}}]};
 
 const FMT = {
   f2: (v, t) => v == null ? '' : (t ? String(Math.round(v * 100) / 100) : (+v).toFixed(2)),

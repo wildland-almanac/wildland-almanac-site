@@ -261,6 +261,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <tr><td class="k">MODIS burned area</td><td>MCD64A1 v061; with VIIRS VNP64A1 from 2012 in the burned-cell test</td><td>NASA; LP DAAC</td><td>Giglio et al. 2021 <a href="https://doi.org/10.5067/MODIS/MCD64A1.061">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">MODIS MOD17 GPP</td><td>MOD17A3HGF v061</td><td>NASA MODIS land team; LP DAAC</td><td>Running &amp; Zhao 2021 <a href="https://doi.org/10.5067/MODIS/MOD17A3HGF.061">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">GAGES-II gauged basins</td><td>September 2011 release</td><td>USGS</td><td>Falcone 2011 <a href="https://doi.org/10.3133/70046617">doi&nbsp;&#8599;</a></td></tr>
+<tr><td class="k">Caravan river-gauge basins</td><td>Version 1.6 (May 2025): CAMELS-US, -GB, -AUS, -BR and -CL, LamaH-CE, HYSETS</td><td>Kratzert et al., from seven national gauge collections</td><td>Kratzert et al. 2023, Scientific Data <a href="https://doi.org/10.1038/s41597-023-01975-w">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">G-RUN</td><td>G-RUN ENSEMBLE 1.0, ensemble median</td><td>ETH Zurich</td><td>Ghiggi et al. 2021, Water Resources Research <a href="https://doi.org/10.1029/2020WR028787">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">SSEBop actual evapotranspiration</td><td>Operational MODIS-based series, CONUS</td><td>USGS EROS</td><td>Senay et al. 2013, JAWRA <a href="https://doi.org/10.1111/jawr.12057">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">GLEAM evaporation</td><td>v4.2a</td><td>GLEAM team, Ghent University</td><td>Miralles et al. 2025, Scientific Data <a href="https://doi.org/10.1038/s41597-025-04610-y">doi&nbsp;&#8599;</a></td></tr>
@@ -461,25 +462,31 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
   }
 
-  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
+     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
       // negative values (e.g. a net loss) draw below the zero line
-      const vv = sp.series.flatMap(s => s.values).filter(v => v != null);
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
       const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
       sp.groups.forEach((g, gi) => {
-        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
-        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
@@ -492,8 +499,68 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
+      // full-width reference lines, drawn over the bars, labelled at the left
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
   }
 
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
@@ -595,22 +662,34 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labelled at its right end)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
@@ -655,7 +734,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
 <script>const D = {"charts":[]};

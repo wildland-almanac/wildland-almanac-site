@@ -204,13 +204,13 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-california.html">California</a> / Disturbance</div>
-<div class="eyebrow">California · Disturbance</div><h1>Severe fire, harvest and clearing are found; stand-replacing loss matches Hansen Global Forest Change (R² 0.76 on 1.5 km cells); light disturbance, slow stress and small flags are weak</h1><p class="layers">Disturbance_TreeFrac · Disturbance_AGB (annual and cumulative)</p><span class="tag ok">Among the best available · <i>severe fire</i></span><span class="tag ok">Very good agreement · <i>stand-replacing loss, against Hansen Global Forest Change</i></span><span class="tag warn">Use with caution · <i>light disturbance and small flags</i></span><span class="tag warn">Use with caution · <i>slow loss to insects and drought</i></span>
+<div class="eyebrow">California · Disturbance</div><h1>Severe fire, harvest and clearing are found</h1><p class="layers">Disturbance_TreeFrac · Disturbance_AGB (annual and cumulative)</p><span class="tag ok">Among the best available · <i>severe fire</i></span><span class="tag ok">Very good agreement · <i>stand-replacing loss, against Hansen Global Forest Change</i></span><span class="tag warn">Use with caution · <i>light disturbance and small flags</i></span><span class="tag warn">Use with caution · <i>slow loss to insects and drought</i></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>High-severity fire is found 95 % of the time and dated within a year 93 % of the time</li><li>Stand-replacing loss matches Hansen Global Forest Change in amount and place: equal shares of each 1.5 km cell, R² 0.76; 94 % of its forest loss is found</li><li>Fire and logging are found 95 % and 81 % of the time; large flags (over 50 points of tree cover) are mapped events 95 % of the time</li><li>Biomass lost rises steadily with mapped severity</li></ul></td><td><ul><li>Low-severity fire is flagged only 37 % of the time; little biomass moves</li><li>Small flags are mostly not mapped events: of flags under 5 points of tree cover, 8–11 % match one; about twice the area of the mapped causes is flagged</li><li>Slow loss to insects and drought is mostly not seen: 17 % of LCMS slow stress loss is flagged within a year</li><li>Harvests are often dated a year earlier than the Disturbance Collection dates them (same year 23 %, a year earlier 53 %); under review</li></ul></td><td><ul><li>Counting light disturbance (thinning, understory fire)</li><li>Slow die-off from insects and drought</li><li>Treating a flag of a few points as a disturbance</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>Disturbance was compared with MTBS fire severity, with Hansen Global Forest Change (Hansen et al., v1.13: stand-replacing loss of trees taller than 5 m), with the US Disturbance Collection (Qiu, Zhu et al. 2025: annual maps of logging, fire, stress, construction and other causes) and with the Forest Service's LCMS change maps. The Disturbance Collection detects change with the same family of method as this dataset, from the same Landsat archive, so it is not independent on where and when; its causes and severities were trained on independent records, so the split by cause is the informative part. Dates here are water years (October to September), so a fire in August belongs to the year before maps that label it by the next growing season.</p>
 <div class="spec"><span>30 m</span><span>1 km and 1.5 km cells</span><span>Window 2011–20 (all references cover it)</span><span>Annual dates, ±1 water year</span></div>
 <figure class="fig pair"><img src="img/bench30/ca_dist_gfc.png" alt="Stand-replacing loss: this dataset (tree cover down 25 points or more) beside Hansen Global Forest Change, 2011–20, 1.5 km cells."><p class="cap">Stand-replacing loss: this dataset (tree cover down 25 points or more) beside Hansen Global Forest Change, 2011–20, 1.5 km cells.</p></figure>
 <figure class="fig pair"><img src="img/bench30/ca_dist.png" alt="Severe canopy loss: this dataset beside MTBS high-severity wildfire, 2011–20, 1.5 km cells."><p class="cap">Severe canopy loss: this dataset beside MTBS high-severity wildfire, 2011–20, 1.5 km cells.</p></figure>
-<div class="grid2"><div><p class="ctitle">Burned area flagged as disturbed, by severity</p><p class="csub">% of MTBS burned area, all burned pixels</p><div id="ca_dist_rec"></div></div><div><p class="ctitle">Disturbances found, by cause</p><p class="csub">% of the Disturbance Collection's mapped area flagged in the same window, 2011–20</p><div id="ca_dist_agent"></div></div><div><p class="ctitle">Found, by the Disturbance Collection's severity class</p><p class="csub">share flagged, 1991–2020; class 1 lightest, 4 most severe</p><div id="ca_dist_sev"></div></div><div><p class="ctitle">How often a flag is a mapped disturbance, by the size of the flag</p><p class="csub">share of flagged pixels with a reference event within a water year; x: tree-cover loss flagged</p><div id="ca_dist_prec"></div></div><div><p class="ctitle">Dated within a water year of the reference</p><p class="csub">share of each reference's events with a flag within ±1 water year</p><div id="ca_dist_time"></div></div></div>
+<div class="grid2"><div><p class="ctitle">Burned area flagged as disturbed, by severity</p><p class="csub">% of MTBS burned area, all burned pixels</p><div id="ca_dist_rec"></div></div><div><p class="ctitle">Disturbances found, by cause</p><p class="csub">% of the Disturbance Collection's mapped area flagged in the same window, 2011–20</p><div id="ca_dist_agent"></div></div><div><p class="ctitle">Found, by the Disturbance Collection's severity class</p><p class="csub">share flagged, 1991–2020; class 1 lightest, 4 most severe</p><div id="ca_dist_sev"></div></div><div><p class="ctitle">How often a flag is a mapped disturbance, by the size of the flag</p><p class="csub">share of flagged pixels with a reference event within a water year; x: tree-cover loss flagged</p><div id="ca_dist_prec"></div></div><div><p class="ctitle">Dated within a water year of the reference</p><p class="csub">share of each reference's events with a flag within ±1 water year</p><div id="ca_dist_time"></div></div><div><p class="ctitle">Biomass lost, by MTBS fire severity, 2012–2023</p><p class="csub">Mg/ha, mean over burned pixels; the share of pre-fire biomass lost is in each bar's tooltip</p><div id="ca_dist_mtbs_loss"></div></div></div>
 <div class="eyebrow" style="margin-top:18px">Key figures</div><div class="figs"><figure class="fig"><img src="img/bench30/wa_val_dist_mtbs_native.png" alt="Stand-replacing loss against MTBS moderate and high severity, 1 km cells; inset: timing difference in years."><p class="cap">Stand-replacing loss against MTBS moderate and high severity, 1 km cells; inset: timing difference in years.</p></figure><figure class="fig"><img src="img/bench30/wa_val_dist_hansen_native.png" alt="Stand-replacing loss against Hansen Global Forest Change, 1 km cells; inset: timing."><p class="cap">Stand-replacing loss against Hansen Global Forest Change, 1 km cells; inset: timing.</p></figure><figure class="fig"><img src="img/bench30/wa_val_dist_severity_zero.png" alt="Biomass left after moderate and high-severity fire."><p class="cap">Biomass left after moderate and high-severity fire.</p></figure></div>
 </section>
 <section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th><th>Release 2026.1</th></tr><tr><td>Stand-replacing fire, 1 km</td><td>MTBS high severity</td><td><span class="kind ind">Independent</span></td><td>slope 0.83, R² 0.65; recall 0.72; 93 % within ±1 yr</td><td class="prev">recall 0.92; 92 % within ±1 yr</td></tr><tr><td>Recall by severity</td><td>MTBS</td><td><span class="kind ind">Independent</span></td><td>low 0.37, moderate 0.81, high 0.95</td><td class="prev"></td></tr><tr><td>Stand-replacing loss, 2011–20</td><td>Hansen Global Forest Change v1.13 (forest)</td><td><span class="kind ind">Independent</span></td><td>found 94 %, with tree cover down ≥ 25 points 80 %; of losses ≥ 25 points flagged, 65 % in its loss (77 % within a year)</td><td class="prev"></td></tr><tr><td>Stand-replacing loss, 1.5 km cells</td><td>Hansen Global Forest Change v1.13</td><td><span class="kind ind">Independent</span></td><td>R² 0.76, slope 0.88; 3.6 vs 3.5 % of each cell (forest cells R² 0.79)</td><td class="prev"></td></tr><tr><td>Stand-replacing loss, 1 km</td><td>Hansen Global Forest Change v1.12 (the v2026.1 test)</td><td><span class="kind ind">Independent</span></td><td>slope 0.83, R² 0.73; recall 0.70, 96 % of matches within ±1 yr</td><td class="prev">Jaccard 0.53; 96 % within ±1 yr</td></tr><tr><td>Disturbance by cause, 2011–20</td><td>US Disturbance Collection</td><td><span class="kind ctx">Context</span></td><td>found 89 %: fire 95 %, logging 81 %, stress 64 %</td><td class="prev"></td></tr><tr><td>Found, by severity class 1 → 4</td><td>US Disturbance Collection</td><td><span class="kind ctx">Context</span></td><td>fire 0.68 → 0.96, logging 0.68 → 0.91, stress 0.44 → 0.72</td><td class="prev"></td></tr><tr><td>Flags that are mapped events, ±1 yr</td><td>US Disturbance Collection (causes 1–7)</td><td><span class="kind ctx">Context</span></td><td>tree-cover loss over 50 points 95 %, 25–50 84 %, 5–25 51 %, 0–5 8 %</td><td class="prev"></td></tr><tr><td>Dates, ±1 water year</td><td>LCMS (2011–24)</td><td><span class="kind ind">Independent</span></td><td>wildfire 94 %, tree removal 86 %, slow stress loss 17 %</td><td class="prev"></td></tr><tr><td>Clearing caught</td><td>Hansen Global Forest Change</td><td><span class="kind ind">Independent</span></td><td>99 % of its stand-clearing loss</td><td class="prev"></td></tr><tr><td>Biomass lost by severity</td><td>MTBS</td><td><span class="kind ind">Independent</span></td><td>7 → 103 Mg/ha from unburned-low to high</td><td class="prev">7 → 92 Mg/ha</td></tr></table></section>
@@ -408,25 +408,31 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
   }
 
-  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
+     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
       // negative values (e.g. a net loss) draw below the zero line
-      const vv = sp.series.flatMap(s => s.values).filter(v => v != null);
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
       const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
       sp.groups.forEach((g, gi) => {
-        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
-        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
@@ -439,8 +445,68 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
+      // full-width reference lines, drawn over the bars, labelled at the left
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
   }
 
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
@@ -542,22 +608,34 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labelled at its right end)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
@@ -602,10 +680,10 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
-<script>const D = {"charts":[{"id":"ca_dist_rec","kind":"hbar","fmt":"pct0","title":"Burned area flagged as disturbed, by severity","spec":{"unit":"%","items":[{"label":"Low severity","value":37,"color":"var(--s1)"},{"label":"Moderate","value":81,"color":"var(--s1)"},{"label":"High","value":95,"color":"var(--s1)"}]}},{"id":"ca_dist_agent","kind":"hbar","fmt":"pct0","title":"Disturbances found, by cause","spec":{"unit":"%","items":[{"label":"Fire","value":95,"color":"var(--s1)","note":"1,809 thousand ha"},{"label":"Logging","value":81,"color":"var(--s1)","note":"459 thousand ha"},{"label":"Construction","value":78,"color":"var(--s3)","note":"49 thousand ha"},{"label":"Agricultural","value":67,"color":"var(--s3)","note":"100 thousand ha"},{"label":"Stress (insects, drought)","value":64,"color":"var(--s2)","note":"113 thousand ha"}]}},{"id":"ca_dist_sev","kind":"group","fmt":"f2","title":"Found, by the Disturbance Collection's severity class","spec":{"groups":["Class 1","Class 2","Class 3","Class 4"],"series":[{"name":"Fire","values":[0.68,0.84,0.9,0.96],"color":"var(--s1)"},{"name":"Logging","values":[0.68,0.83,0.87,0.91],"color":"var(--s3)"},{"name":"Stress","values":[0.44,0.59,0.67,0.72],"color":"var(--s2)"}]}},{"id":"ca_dist_prec","kind":"group","fmt":"f2","title":"How often a flag is a mapped disturbance, by the size of the flag","spec":{"groups":["Gain or none","0\u20135 points","5\u201325","25\u201350","Over 50"],"series":[{"name":"Disturbance Collection (causes 1\u20137)","values":[0.11,0.08,0.51,0.84,0.95],"color":"var(--s1)"},{"name":"LCMS loss","values":[0.03,0.02,0.45,0.89,0.98],"color":"var(--s3)"},{"name":"Hansen GFC (forest)","values":[0.11,0.14,0.3,0.64,0.91],"color":"var(--s2)"}]}},{"id":"ca_dist_time","kind":"hbar","fmt":"pct0","title":"Dated within a water year of the reference","spec":{"unit":"%","items":[{"label":"Wildfire (LCMS)","value":94,"color":"var(--s1)"},{"label":"Fire (Disturbance Collection)","value":91,"color":"var(--s1)"},{"label":"Forest loss (Hansen GFC)","value":89,"color":"var(--s1)"},{"label":"Tree removal (LCMS)","value":86,"color":"var(--s3)"},{"label":"Logging (Disturbance Collection)","value":78,"color":"var(--s3)"},{"label":"Stress (Disturbance Collection)","value":51,"color":"var(--s2)"},{"label":"Slow stress loss (LCMS)","value":17,"color":"var(--s2)"}]}}]};
+<script>const D = {"charts":[{"id":"ca_dist_rec","kind":"hbar","fmt":"pct0","title":"Burned area flagged as disturbed, by severity","spec":{"unit":"%","items":[{"label":"Low severity","value":37,"color":"var(--s1)"},{"label":"Moderate","value":81,"color":"var(--s1)"},{"label":"High","value":95,"color":"var(--s1)"}]}},{"id":"ca_dist_agent","kind":"hbar","fmt":"pct0","title":"Disturbances found, by cause","spec":{"unit":"%","items":[{"label":"Fire","value":95,"color":"var(--s1)","note":"1,809 thousand ha"},{"label":"Logging","value":81,"color":"var(--s1)","note":"459 thousand ha"},{"label":"Construction","value":78,"color":"var(--s3)","note":"49 thousand ha"},{"label":"Agricultural","value":67,"color":"var(--s3)","note":"100 thousand ha"},{"label":"Stress (insects, drought)","value":64,"color":"var(--s2)","note":"113 thousand ha"}]}},{"id":"ca_dist_sev","kind":"group","fmt":"f2","title":"Found, by the Disturbance Collection's severity class","spec":{"groups":["Class 1","Class 2","Class 3","Class 4"],"series":[{"name":"Fire","values":[0.68,0.84,0.9,0.96],"color":"var(--s1)"},{"name":"Logging","values":[0.68,0.83,0.87,0.91],"color":"var(--s3)"},{"name":"Stress","values":[0.44,0.59,0.67,0.72],"color":"var(--s2)"}]}},{"id":"ca_dist_prec","kind":"group","fmt":"f2","title":"How often a flag is a mapped disturbance, by the size of the flag","spec":{"groups":["Gain or none","0\u20135 points","5\u201325","25\u201350","Over 50"],"series":[{"name":"Disturbance Collection (causes 1\u20137)","values":[0.11,0.08,0.51,0.84,0.95],"color":"var(--s1)"},{"name":"LCMS loss","values":[0.03,0.02,0.45,0.89,0.98],"color":"var(--s3)"},{"name":"Hansen GFC (forest)","values":[0.11,0.14,0.3,0.64,0.91],"color":"var(--s2)"}]}},{"id":"ca_dist_time","kind":"hbar","fmt":"pct0","title":"Dated within a water year of the reference","spec":{"unit":"%","items":[{"label":"Wildfire (LCMS)","value":94,"color":"var(--s1)"},{"label":"Fire (Disturbance Collection)","value":91,"color":"var(--s1)"},{"label":"Forest loss (Hansen GFC)","value":89,"color":"var(--s1)"},{"label":"Tree removal (LCMS)","value":86,"color":"var(--s3)"},{"label":"Logging (Disturbance Collection)","value":78,"color":"var(--s3)"},{"label":"Stress (Disturbance Collection)","value":51,"color":"var(--s2)"},{"label":"Slow stress loss (LCMS)","value":17,"color":"var(--s2)"}]}},{"id":"ca_dist_mtbs_loss","kind":"group","fmt":"f0","title":"Biomass lost, by MTBS fire severity, 2012\u20132023","spec":{"groups":["Unburned to low","Low","Moderate","High"],"series":[{"name":"Biomass lost","values":[7.4,21.1,45.0,103.4],"color":"var(--loss)","notes":["10 % of pre-fire biomass; 142,646 pixels","23 % of pre-fire biomass; 357,971 pixels","45 % of pre-fire biomass; 262,573 pixels","62 % of pre-fire biomass; 174,855 pixels"]}]}}]};
 
 const FMT = {
   f2: (v, t) => v == null ? '' : (t ? String(Math.round(v * 100) / 100) : (+v).toFixed(2)),

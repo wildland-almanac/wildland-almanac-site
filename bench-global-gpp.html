@@ -204,7 +204,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-global.html">Global</a> / Photosynthesis (GPP)</div>
-<div class="eyebrow">Global · Photosynthesis (GPP)</div><h1>Global photosynthesis sits inside the published range (131–143 Pg C a year) and about 16 % above MODIS GPP; the excess is in seasonally dry savannas</h1><p class="layers">Carbon_GPP</p><span class="tag pend">No independent test yet · <i>compared only with other estimates</i></span><span class="tag warn">Use with caution · <i>savannas and drylands</i></span><span class="tag warn">Use with caution · <i>trend over the record (sensor drift)</i></span>
+<div class="eyebrow">Global · Photosynthesis (GPP)</div><h1>Photosynthesis sits inside the published range</h1><p class="layers">Carbon_GPP</p><span class="tag pend">No independent test yet · <i>compared only with other estimates</i></span><span class="tag warn">Use with caution · <i>savannas and drylands</i></span><span class="tag warn">Use with caution · <i>trend over the record (sensor drift)</i></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>The global total, 131–143 Pg C a year, lies inside the range of published estimates</li><li>Close to MODIS GPP across much of the temperate and boreal zones; 1.14–1.16 × overall on common cells</li><li>Over the U.S. its pattern matches the 30 m Almanac (R² 0.97)</li></ul></td><td><ul><li>2–3 × MODIS GPP in the Sahel and other savanna tiles</li><li>The rise over the record (+8 % from 2003 to 2023) is partly drift in the aging MODIS sensors</li><li>Over the U.S. it reads 1.33 × the 30 m Almanac's GPP</li></ul></td><td><ul><li>Trends in GPP over the record</li><li>Savanna and dryland GPP without a second source</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>No independent global measurement of GPP exists. Global totals were compared with published estimates, and cell by cell with the MODIS GPP product (MOD17) on the cells where both have a value, summarized by MODIS tile and latitude band. Over the contiguous U.S. the layer was compared with the 30 m Almanac, which uses the same carbon model on Landsat inputs.</p>
 <div class="spec"><span>Global totals</span><span>MODIS tiles</span><span>Latitude bands</span><span>7.5 km blocks (U.S.)</span></div>
@@ -406,25 +406,31 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
   }
 
-  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
+     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
       // negative values (e.g. a net loss) draw below the zero line
-      const vv = sp.series.flatMap(s => s.values).filter(v => v != null);
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
       const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
       sp.groups.forEach((g, gi) => {
-        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
-        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
@@ -437,8 +443,68 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
+      // full-width reference lines, drawn over the bars, labelled at the left
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
   }
 
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
@@ -540,22 +606,34 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labelled at its right end)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
@@ -600,7 +678,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
 <script>const D = {"charts":[{"id":"g_gpp_lit","kind":"range","fmt":"f0","title":"Global GPP against published estimates","spec":{"unit":"Pg C/yr","rows":[{"label":"This dataset, 2003\u20132025","lo":131.01,"hi":143.0,"note":"annual totals, range","hl":true},{"label":"MODIS GPP (MOD17), 2010 and 2020","lo":115.8,"hi":118.2,"note":"on cells where both exist"},{"label":"Beer et al. 2010","lo":115,"hi":131,"note":"data-driven, 123 \u00b1 8"},{"label":"Jung et al. 2011","lo":113,"hi":125,"note":"flux-tower upscaling, 119 \u00b1 6"},{"label":"Anav et al. 2015","lo":112,"hi":169,"note":"range across products"},{"label":"Badgley et al. 2019","lo":147,"hi":147,"note":"satellite-based"},{"label":"Welp et al. 2011","lo":150,"hi":175,"note":"oxygen isotopes"}]}},{"id":"g_gpp_tiles","kind":"tiles","fmt":"f2","title":"Ratio to MODIS GPP by MODIS tile, 2020","spec":{"cells":[[25,5,1.962,0.104],[30,11,2.009,0.269],[21,5,1.583,0.258],[23,5,1.427,0.214],[22,5,1.521,0.147],[24,5,1.786,0.239],[12,11,1.668,1.226],[25,4,1.278,0.236],[20,7,2.403,0.224],[19,7,3.184,0.201],[26,4,1.342,0.721],[18,7,2.731,0.25],[24,4,1.449,0.198],[29,11,1.813,0.238],[21,8,1.154,1.791],[26,5,1.415,0.67],[13,10,1.049,2.185],[23,4,1.447,0.375],[17,7,2.741,0.348],[22,4,1.434,0.16],[20,11,1.336,1.013],[12,3,1.068,0.638],[11,3,1.103,0.812],[20,10,1.054,1.787],[12,12,1.225,0.792],[19,4,1.282,1.181],[21,4,1.296,0.393],[21,7,1.4,0.457],[21,9,0.966,1.911],[21,3,1.222,0.832],[12,10,1.244,2.117],[22,3,1.13,0.825],[13,11,1.008,1.908],[20,8,1.226,2.278],[24,3,1.089,0.75],[23,3,1.075,0.964],[29,12,1.1,0.597],[31,10,1.205,0.675],[20,3,1.173,1.038],[27,5,1.285,0.962],[25,3,1.185,0.651],[19,3,1.169,1.034],[31,11,1.119,0.759],[30,10,1.67,0.429],[25,6,1.382,1.18],[11,10,1.016,1.992],[11,8,1.085,2.769],[22,7,1.385,0.058],[19,10,1.071,1.21],[13,3,1.268,0.283],[21,10,0.998,1.579],[18,3,1.09,0.645],[24,6,1.76,0.519],[13,9,1.068,2.136],[22,8,1.643,0.531],[18,4,1.228,1.036],[20,9,0.987,2.662],[12,2,1.199,0.378],[19,8,1.157,2.272],[18,5,1.288,0.149],[23,2,1.082,0.565],[28,11,1.439,0.197],[26,6,1.106,1.704],[21,2,1.165,0.578],[22,2,1.088,0.62],[19,11,1.968,0.213],[11,9,0.936,3.278],[20,4,1.228,0.606],[27,6,1.015,2.166],[19,2,0.958,0.633],[20,2,1.142,0.657],[13,12,1.255,0.761],[12,9,0.975,3.312],[17,5,1.242,0.35],[24,2,1.349,0.399],[10,9,0.887,2.94],[13,2,1.564,0.198],[13,13,0.8,0.099],[11,2,1.132,0.357],[27,4,1.185,0.689],[28,6,1.057,1.225],[14,3,1.293,0.235],[16,7,2.067,0.337],[10,3,1.052,0.41],[20,5,1.392,0.334],[25,7,1.317,0.996],[9,7,1.203,1.385],[12,8,0.971,2.112],[14,2,1.625,0.057],[19,9,0.88,2.053],[27,7,1.243,1.293],[26,3,1.24,0.34],[10,8,1.1,2.181],[28,5,1.046,0.397],[18,2,1.103,0.322],[30,12,1.134,0.497],[20,1,1.516,0.116],[17,4,1.167,0.449],[31,9,1.035,1.056],[17,3,1.336,0.287],[11,11,0.744,0.059],[29,9,1.056,1.084],[21,1,1.473,0.104],[25,2,1.643,0.191],[28,7,1.232,0.939],[19,5,1.063,0.171],[10,2,1.227,0.155],[28,8,1.028,0.627],[28,12,1.136,0.174],[22,10,0.928,0.661],[29,8,1.029,1.173],[14,9,1.096,0.593],[17,8,1.219,1.098],[14,10,1.014,0.723],[28,9,1.048,0.836],[8,7,1.079,0.609],[18,8,1.252,0.796],[29,10,2.085,0.079],[32,9,0.966,1.152],[22,1,1.574,0.052],[19,12,0.892,0.106],[12,13,0.961,0.209],[10,10,0.981,0.465],[22,11,0.967,0.329],[9,3,1.23,0.074],[11,7,1.163,0.336],[14,4,1.15,0.077],[20,12,1.073,0.204],[13,14,1.199,0.066],[29,5,1.048,0.262],[30,9,1.082,0.427],[27,8,1.107,0.446],[27,12,1.017,0.159],[21,11,1.21,0.188],[30,8,1.061,0.427],[29,7,1.077,0.289],[27,3,1.506,0.071],[31,12,0.917,0.226],[10,7,1.333,0.149],[28,4,1.069,0.121],[30,13,1.079,0.112],[29,13,1.057,0.095],[25,8,1.182,0.147],[14,11,0.91,0.151],[16,8,1.015,0.249],[33,9,1.217,0.174],[30,7,1.11,0.119],[28,13,0.733,0.087],[29,6,0.945,0.082],[22,9,1.36,0.075],[32,12,0.764,0.057],[31,13,0.963,0.053],[9,9,0.826,0.055],[9,8,1.229,0.131],[26,7,1.266,0.058],[33,11,0.828,0.054],[34,10,1.029,0.072],[26,8,1.16,0.067],[18,9,0.658,0.052],[8,4,1.182,0.108],[8,5,1.46,0.381],[8,6,1.217,0.862],[9,4,1.211,0.5],[9,5,1.501,0.646],[9,6,1.314,0.37],[10,4,1.353,0.765],[10,5,1.27,1.601],[10,6,1.265,0.359],[11,4,1.262,1.042],[11,5,1.194,1.076],[12,4,1.143,0.979],[12,5,1.146,0.05],[13,4,1.155,0.441]],"lo":0.5,"hi":2}},{"id":"g_gpp_band","kind":"group","fmt":"f1","title":"By latitude band, 2020","spec":{"groups":["70-80N","60-70N","50-60N","40-50N","30-40N","20-30N","10-20N","0-10N","0-10S","10-20S","20-30S","30-40S","40-50S"],"series":[{"name":"MODIS GPP","values":[0.32,5.19,9.9,10.08,8.02,8.58,8.13,19.11,23.82,14.08,6.62,3.59,0.66],"color":"var(--s3)"},{"name":"This dataset","values":[0.5,6.11,11.39,12.64,10.62,10.14,11.82,21.62,23.22,15.39,8.63,4.08,0.62],"color":"var(--s1)"}]}},{"id":"g_gpp_ts","kind":"line","fmt":"f0","title":"Global GPP over the record","spec":{"x":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"h":220,"labels":false,"xticks":[2005,2010,2015,2020,2025],"series":[{"name":"GPP","values":[131.01,132.56,132.07,133.54,133.41,132.33,133.35,134.31,135.76,134.9,134.11,135.67,135.91,136.94,137.52,136.39,137.53,139.85,139.29,139.28,141.45,143.0,142.07],"color":"var(--olive)"}]}}]};
