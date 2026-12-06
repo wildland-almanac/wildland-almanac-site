@@ -290,7 +290,8 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; }
 
   /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool,
-     dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px]}; x may be uneven */
+     dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px],
+     xName (the x axis in the tooltip and the data table, when x is not years)}; x may be uneven */
   function line(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -340,12 +341,12 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
         sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
         const pv = sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '';
-        showTip('<b>' + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
+        showTip('<b>' + (sp.xName ? esc(sp.xName) + ' ' : '') + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
       };
       hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
       hit.addEventListener('pointerleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
     });
-    table(host, ['Year', ...sp.series.map(s => s.name)], sp.x.map((y, i) => [y, ...sp.series.map(s => sp.fmt(s.values[i]))]));
+    table(host, [sp.xName || 'Year', ...sp.series.map(s => s.name)], sp.x.map((y, i) => [y, ...sp.series.map(s => sp.fmt(s.values[i]))]));
   }
 
   /* horizontal bars: {items:[{label, value, note}], fmt, color, zero:bool} sorted by caller */
