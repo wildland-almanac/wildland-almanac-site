@@ -234,6 +234,57 @@
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
   }
 
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled in the right margin),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: (sp.refs || []).some(r => r.label) ? 62 : 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        if (rf.label) txt(svg, W - m.r + 4, Y(rf.value) + 4, rf.label, 'reflab', 'start');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
+  }
+
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
      hl marks this dataset's row */
   function range(host, sp) {
@@ -393,5 +444,5 @@
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
