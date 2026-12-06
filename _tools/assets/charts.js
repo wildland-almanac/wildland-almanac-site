@@ -388,22 +388,34 @@
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labelled at its right end)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
       const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
