@@ -195,7 +195,7 @@
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
-      const H = sp.h || 220, m = { l: 44, r: (sp.refs || []).some(r => r.label) ? 62 : 10, t: 14, b: 34 };
+      const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
       // negative values (e.g. a net loss) draw below the zero line
       const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
@@ -225,10 +225,12 @@
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
-      // full-width reference lines, drawn over the bars, labelled in the right margin so the label never sits on a bar
+      // full-width reference lines, drawn over the bars, labelled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
-        if (rf.label) txt(svg, W - m.r + 4, Y(rf.value) + 4, rf.label, 'reflab', 'start');
+        // the label sits at the left, just under the line (Mike 12-06: not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
@@ -236,13 +238,13 @@
 
   /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
      instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
-     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled in the right margin),
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
      ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
      its block (e.g. the pooled score over the block's years), labelled above its left end. */
   function blocks(host, sp) {
     legend(host, sp.blocks);
     mount(host, sp, (holder, W) => {
-      const H = sp.h || 240, m = { l: 44, r: (sp.refs || []).some(r => r.label) ? 62 : 10, t: 16, b: 28 };
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
       const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
         .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
@@ -271,7 +273,9 @@
       });
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
-        if (rf.label) txt(svg, W - m.r + 4, Y(rf.value) + 4, rf.label, 'reflab', 'start');
+        // the label sits at the left, just under the line (Mike 12-06: not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
       // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
       lvl.forEach(({ x1, x2, lv }) => {
