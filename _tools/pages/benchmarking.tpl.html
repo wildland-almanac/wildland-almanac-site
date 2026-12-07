@@ -16,6 +16,7 @@
 .prodcard ul.plist li{margin:0 0 7px}.prodcard ul.plist li a{font-weight:600;margin-right:4px}
 .prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px;text-decoration:none}
 .prodcard.soon{border-style:dashed}.prodcard.soon p{font-size:14.5px;margin:0}
+.prodcard.span{grid-column:1/-1}.prodcard.span p{font-size:14.5px;margin:0 0 12px;max-width:80ch}
 dl.readdef dt .kind{display:inline-block;min-width:9em}
 </style>
 </head>
@@ -34,6 +35,10 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
   plots, stream gauges, airborne lidar, mapped fires and aerial surveys &mdash; and, where other maps of the same property exist,
   scored beside them on the same test. The results are stated as measured, including where another dataset does better.</p>
   <div class="spec"><span>Release 2027.0</span><span>California 30 m</span><span>CONUS 30 m</span><span>Global 500 m</span></div>
+  <p>The goal is for each layer to be among the best available datasets for recent years, and to keep the year-to-year precision
+  that decades-long records need. So these pages test both: agreement with established products and observations in recent
+  years, and change through time against remeasured inventory plots, gauged runoff year by year, and mapped fires and
+  disturbances.</p>
 
   <div class="prodcards">
 <!--CARDS-->
@@ -46,21 +51,6 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
     the tests (each with the reference it was compared with, the kind of evidence and the scale), and the known artifacts with
     what was done about them. Each property carries one or more readings:</p>
     <dl class="readdef"><!--READDEF--></dl>
-    <p>Each test is also labelled by the kind of evidence it gives:</p>
-    <dl class="readdef"><!--KINDS--></dl>
-  </section>
-
-  <section class="block">
-    <div class="eyebrow">What the record is for</div>
-    <h2>The niche this is built for</h2>
-    <p>There are already many single-epoch geospatial datasets, usually covering one or a few recent years and one or a few
-    properties: biomass, water, disturbance, fuels and wildfire, vegetation type. Many offer high spatial accuracy and rest on
-    foundational work that gave the Almanac excellent starting points.</p>
-    <p><strong>Improving on their spatial accuracy is not the main aim.</strong> The aim is to extend those records across the
-    full Landsat archive with enough temporal precision to say reliably how conditions changed over four decades at 30&nbsp;m,
-    from single pixels to the whole country. Agreement with established products in recent years is a necessary baseline for
-    that, and these pages test it; it is not sufficient on its own, so they also test change: against remeasured inventory
-    plots, gauged runoff year by year, and mapped fires and disturbances.</p>
   </section>
 
   <div class="note-box">

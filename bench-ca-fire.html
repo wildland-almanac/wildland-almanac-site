@@ -616,11 +616,11 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end)} */
+     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
-      const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
+      const H = sp.h || (sp.square ? Math.min(520, Math.max(220, W - 14)) : Math.min(340, Math.max(220, W * 0.75))), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));

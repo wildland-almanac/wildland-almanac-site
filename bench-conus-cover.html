@@ -215,7 +215,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 </section>
 <section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th></tr><tr><td>Tree, 7.5 km</td><td>RAP 2019</td><td><span class="kind ind">Independent</span></td><td>ratio 1.17, R² 0.97</td></tr><tr><td>Tree, 7.5 km</td><td>USFS Tree Canopy Cover 2023</td><td><span class="kind train">Training reference</span></td><td>ratio 1.22, R² 0.98</td></tr><tr><td>Herbaceous, 7.5 km</td><td>RCMAP 2020</td><td><span class="kind ind">Independent</span></td><td>ratio 1.11, R² 0.80</td></tr><tr><td>Bare, 7.5 km</td><td>RCMAP 2020</td><td><span class="kind ind">Independent</span></td><td>ratio 1.15, R² 0.82</td></tr><tr><td>Shrub, 7.5 km</td><td>RCMAP 2020</td><td><span class="kind ind">Independent</span></td><td>ratio 1.01, R² 0.26 (West 0.15)</td></tr></table></section>
 <section class="block"><div class="eyebrow">Known artifacts</div><table class="tests"><tr><th>Artifact</th><th>What was done</th></tr><tr><td>A north–south line in herbaceous cover near 96–97° W</td><td>Documented; a fix needs the cover models re-run (next version)</td></tr><tr><td>Lake shores that moved between years read as tree cover in wet years</td><td>Documented; a multi-year water mask is under review</td></tr><tr><td>A few values outside 0–100 %, clustered in wetland landscapes</td><td>Documented; clip before use</td></tr></table></section>
-<nav class="pnav"><span></span><a href="bench-conus.html">All CONUS benchmarks</a><a href="bench-conus-agb.html">Biomass level →</a></nav>
+<nav class="pnav"><span></span><a href="bench-conus.html">All CONUS benchmarks</a><a href="bench-conus-ch.html">Canopy height →</a></nav>
 </main>
 <footer class="site"><div class="wrap">The Wildland Almanac &ndash; CONUS 30 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/conus">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a></div></footer>
 <script>/* Small SVG chart kit for the Wildland Almanac pages. No libraries. Colors come from CSS custom properties
@@ -616,11 +616,11 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end)} */
+     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
-      const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
+      const H = sp.h || (sp.square ? Math.min(520, Math.max(220, W - 14)) : Math.min(340, Math.max(220, W * 0.75))), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
@@ -689,7 +689,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
-<script>const D = {"charts":[{"id":"us_cov","kind":"hbar","fmt":"f2","title":"Agreement with independent cover maps","spec":{"items":[{"label":"Tree (RAP)","value":0.966,"color":"var(--s1)","note":"level 1.17 \u00d7"},{"label":"Herbaceous (RCMAP)","value":0.799,"color":"var(--s1)","note":"level 1.11 \u00d7"},{"label":"Bare (RCMAP)","value":0.825,"color":"var(--s1)","note":"level 1.15 \u00d7"},{"label":"Shrub (RCMAP)","value":0.26,"color":"var(--s2)","note":"level 1.01 \u00d7; West 0.15"}],"unit":"R\u00b2"}},{"id":"us_cov_mean","kind":"group","fmt":"pct0","title":"Mean cover, this dataset and the reference on the same blocks","spec":{"groups":["Tree (RAP)","Shrub (RCMAP)","Herbaceous (RCMAP)","Bare (RCMAP)"],"series":[{"name":"This dataset","values":[31.0,14.5,34.7,31.1],"color":"var(--s1)"},{"name":"Reference","values":[26.5,14.4,31.2,27.0],"color":"var(--s2)"}]}}]};
+<script>const D = {"charts":[{"id":"us_cov","kind":"hbar","fmt":"f2","title":"Agreement with independent cover maps","spec":{"items":[{"label":"Tree (RAP)","value":0.966,"color":"var(--s1)","note":"level 1.17 \u00d7"},{"label":"Herbaceous (RCMAP)","value":0.799,"color":"var(--s1)","note":"level 1.11 \u00d7"},{"label":"Bare (RCMAP)","value":0.825,"color":"var(--s1)","note":"level 1.15 \u00d7"},{"label":"Shrub (RCMAP)","value":0.26,"color":"var(--s2)","note":"level 1.01 \u00d7; West 0.15"}],"unit":"R\u00b2"}},{"id":"us_cov_mean","kind":"group","fmt":"pct0","title":"Mean cover, this dataset and the reference on the same blocks","spec":{"groups":["Tree (RAP)","Shrub (RCMAP)","Herbaceous (RCMAP)","Bare (RCMAP)"],"series":[{"name":"Wildland Almanac CONUS","values":[31.0,14.5,34.7,31.1],"color":"var(--s1)"},{"name":"Reference","values":[26.5,14.4,31.2,27.0],"color":"var(--s2)"}]}}]};
 
 const FMT = {
   f2: (v, t) => v == null ? '' : (t ? String(Math.round(v * 100) / 100) : (+v).toFixed(2)),
