@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BENCH = os.path.join(HERE, 'bench')
 PDF30 = 'https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf'
-NAV = [('data.html', 'The Data'), ('explore.html', 'Every Layer'), ('findings.html', 'What It Shows'), ('benchmarking.html', 'Benchmarking'),
+NAV = [('data.html', 'Data Guide'), ('explore.html', 'View the Maps'), ('findings.html', 'What It Shows'), ('benchmarking.html', 'Benchmarking'),
        ('use.html', 'Use It'), ('about.html', 'About'), ('https://source.coop/wildland-almanac', 'Source&nbsp;&#8599;')]
 
 

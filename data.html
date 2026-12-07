@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Data - The Wildland Almanac</title>
+<title>Data Guide - The Wildland Almanac</title>
 <style>
   :root{
     --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
@@ -105,8 +105,8 @@
   <div class="wrap">
     <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
     <nav class="nav">
-      <a href="#" class="here">The Data</a>
-      <a href="explore.html">Every Layer</a>
+      <a href="#" class="here">Data Guide</a>
+      <a href="explore.html">View the Maps</a>
       <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
@@ -117,17 +117,17 @@
 </header>
 
 <div class="wrap">
-  <p class="crumb"><a href="index.html">Home</a> / The Data</p>
+  <p class="crumb"><a href="index.html">Home</a> / Data Guide</p>
 </div>
 
 <div class="pagehead">
   <div class="wrap">
-    <h1>The data</h1>
+    <h1>Data guide</h1>
     <p class="lede">Release 2027.0 has three products: California and the contiguous U.S. at 30&nbsp;m from Landsat, and the world at 500&nbsp;m from MODIS. Within each, every property is derived by one pipeline on one grid, so the layers can be used together as a single stack. This page lists every layer, its units and years, and what to know before analysis. Each product's README and documentation PDF sit at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>; those for release 2027.0 are being prepared, and until they are posted this page is the reference.</p>
     <div class="specs">
       <span><b>3</b>&nbsp;products</span>
-      <span><b>30&nbsp;m</b>&nbsp;+&nbsp;<b>500&nbsp;m</b></span>
-      <span>1985–2026</span>
+      <span><b>30&nbsp;m</b>&nbsp;water years 1985–2026</span>
+      <span><b>500&nbsp;m</b>&nbsp;2003–2025</span>
       <span>COG</span>
       <span>CC&nbsp;BY</span>
     </div>
@@ -138,22 +138,22 @@
 <section class="block">
   <div class="wrap">
     <h2>Products</h2>
-    <p class="sec-lede">The two 30&nbsp;m products come from one national run on the same grid: California is cut from it and published for every year, the contiguous U.S. as snapshots. Layer names match across all three products where the quantities match.</p>
+    <p class="sec-lede">Release 2027.0 covers water years October&nbsp;1984 through September&nbsp;2026 at 30&nbsp;m and calendar years January&nbsp;2003 through December&nbsp;2025 at 500&nbsp;m. The two 30&nbsp;m products come from one national run on the same grid, processed for every water year: California is cut from it and shared for every year, the contiguous U.S. for six years. Layer names match across all three products where the quantities match.</p>
     <div class="tiers three">
-      <div class="tier">
+      <div class="tier" id="ca">
         <span class="status live">Current · v2027.0</span>
         <h3>California &middot; 30&nbsp;m</h3>
-        <p>26 properties for every water year 1985&ndash;2026, including the two tree die-off risk layers. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
+        <p>26 properties, including the two tree die-off risk layers. Processed and shared for every water year 1985&ndash;2026. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
       </div>
-      <div class="tier">
+      <div class="tier" id="conus">
         <span class="status live">Current · v2027.0</span>
         <h3>CONUS &middot; 30&nbsp;m</h3>
-        <p>24 properties for water years 1990, 2000, 2010, 2020, 2025 and 2026; disturbance summed over the periods between them. 142 files, about 1.5&nbsp;TB. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data &#8599;</a></p>
+        <p>24 properties. Processed for every water year 1985&ndash;2026; shared for water years 1990, 2000, 2010, 2020, 2025 and 2026, with disturbance summed over the periods between them. 142 files, about 1.5&nbsp;TB. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data &#8599;</a></p>
       </div>
-      <div class="tier">
+      <div class="tier" id="global-tier">
         <span class="status live">Current · v2027.0</span>
         <h3>Global &middot; 500&nbsp;m</h3>
-        <p>17 properties for every calendar year 2003&ndash;2025. 327 files, about 250&nbsp;GB. A first global release: see <a href="#global">its notes</a>. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
+        <p>17 properties. Processed and shared for every calendar year 2003&ndash;2025. 327 files, about 250&nbsp;GB. A first global release: see <a href="#global">its notes</a>. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
       </div>
     </div>
     <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 &mdash; California for every year 1985&ndash;2025 (21 properties) and CONUS for 1990&ndash;2024 snapshots (17 properties, an older set of layer names) &mdash; remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>

@@ -72,7 +72,8 @@
 
   /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool,
      dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px],
-     xName (the x axis in the tooltip and the data table, when x is not years)}; x may be uneven */
+     xName (the x axis in the tooltip and the data table, when x is not years),
+     shade:{spans:[[y0,y1], ...], label} (shaded year spans, e.g. droughts; the label tags those years in the tooltip)}; x may be uneven */
   function line(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -90,6 +91,10 @@
         el('rect', { x: a, y: m.t, width: Math.min(b, W - m.r + 6) - a, height: H - m.t - m.b, class: 'prov' }, svg);
         txt(svg, Math.min(b, W - m.r + 6), m.t - 7, 'provisional', 'provlab', 'end');
       }
+      if (sp.shade) sp.shade.spans.forEach(s => {
+        const a = X(Math.max(s[0] - 0.5, x0)), b = X(Math.min(s[1] + 0.5, x1));
+        el('rect', { x: a, y: m.t, width: Math.max(1, b - a), height: H - m.t - m.b, class: 'shade' }, svg);
+      });
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const step = W < 460 ? 5 : (W < 700 ? 4 : 2);
       if (sp.xticks) (W < 300 && sp.xticksNarrow ? sp.xticksNarrow : sp.xticks).forEach(v => txt(svg, X(v), H - 8, String(v), 'ax', 'middle'));
@@ -121,7 +126,8 @@
         xs.forEach((v, k) => { if (Math.abs(X(v) - px) < Math.abs(X(xs[i]) - px)) i = k; });
         cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
         sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
-        const pv = sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '';
+        const pv = (sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '')
+          + (sp.shade && sp.shade.label && sp.shade.spans.some(s => xs[i] >= s[0] && xs[i] <= s[1]) ? ' <em>' + esc(sp.shade.label) + '</em>' : '');
         showTip('<b>' + (sp.xName ? esc(sp.xName) + ' ' : '') + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
       };
       hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);

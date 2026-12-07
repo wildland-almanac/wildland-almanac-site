@@ -9,7 +9,7 @@
   --paper: #fbfaf7; --card: #ffffff; --ink: #1f2421; --ink2: #4a524c; --muted: #767d77; --rule: #e3e1da; --rule2: #d2cfc6;
   --accent: #2f5d3a; --accentsoft: #e8efe6; --link: #1a4f78; --warn: #7a5200; --warnbg: #fbf2df; --mock: #7a3b9a; --mockbg: #f4ecf8;
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cover: #2f7a3f; --loss: #c2502a; --teal: #21706d; --olive: #66791f; --blue: #2a78d6;
-  --prov: rgba(150, 120, 60, 0.10); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
+  --prov: rgba(150, 120, 60, 0.10); --shade: rgba(150, 120, 60, 0.20); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
   --dneg: #2a78d6; --dmid: #f0efec; --dpos: #e34948; --band: rgba(47, 93, 58, 0.10);
   --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -17,13 +17,13 @@
   --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
   --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
-  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --prov: rgba(229, 184, 102, 0.09); --shade: rgba(229, 184, 102, 0.16); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
   --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); } }
 :root[data-theme="dark"] {
   --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
   --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
-  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --prov: rgba(229, 184, 102, 0.09); --shade: rgba(229, 184, 102, 0.16); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
   --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); }
 
 * { box-sizing: border-box; }
@@ -92,6 +92,8 @@ figure.map { margin: 18px 0 6px; }
 .chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
 .chart .hit { fill: transparent; cursor: crosshair; }
 .chart .prov { fill: var(--prov); }
+.chart .shade { fill: var(--shade); }
+.csub .swatch { display: inline-block; width: 12px; height: 9px; background: var(--shade); vertical-align: 0; margin-right: 4px; }
 .chart .provlab { font: 10.5px var(--mono); fill: var(--warn); }
 .chart .bar, .chart .seg { stroke: var(--paper); stroke-width: 1; }
 .chart .bar.on, .chart .seg.on { filter: brightness(1.12); }
@@ -201,7 +203,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-global.html">Global</a> / Biomass level</div>
 <div class="eyebrow">Global · Biomass level</div><h1>Biomass matches ESA CCI in pattern</h1><p class="layers">Carbon_AGB</p><span class="tag ok">Very good agreement · <i>pattern, against ESA CCI</i></span><span class="tag warn">Use with caution · <i>level north of 50° N</i></span><span class="tag warn">Use with caution · <i>not for change between years</i></span>
@@ -216,7 +218,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <section class="block"><div class="eyebrow">Known artifacts</div><table class="tests"><tr><th>Artifact</th><th>What was done</th></tr><tr><td>Brightening of the aging MODIS sensors in 2024–25</td><td>Documented; the 2024–25 levels read high</td></tr><tr><td>Negative values</td><td>Set to 0 in the release</td></tr></table></section>
 <nav class="pnav"><a href="bench-global-ch.html">← Canopy height</a><a href="bench-global.html">All Global benchmarks</a><a href="bench-global-dist.html">Disturbance →</a></nav>
 </main>
-<footer class="site"><div class="wrap">The Wildland Almanac &ndash; Global 500 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/global">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">The Data</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a></div></footer>
+<footer class="site"><div class="wrap">The Wildland Almanac &ndash; Global 500 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/global">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a></div></footer>
 <script>/* Small SVG chart kit for the Wildland Almanac pages. No libraries. Colors come from CSS custom properties
    (style="stroke:var(--s1)"), so a theme switch needs no re-render. Every chart gets a hover tooltip and a
    "Show the numbers" table. Charts re-render on resize to keep text at its real size. */
@@ -291,7 +293,8 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool,
      dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px],
-     xName (the x axis in the tooltip and the data table, when x is not years)}; x may be uneven */
+     xName (the x axis in the tooltip and the data table, when x is not years),
+     shade:{spans:[[y0,y1], ...], label} (shaded year spans, e.g. droughts; the label tags those years in the tooltip)}; x may be uneven */
   function line(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -309,6 +312,10 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         el('rect', { x: a, y: m.t, width: Math.min(b, W - m.r + 6) - a, height: H - m.t - m.b, class: 'prov' }, svg);
         txt(svg, Math.min(b, W - m.r + 6), m.t - 7, 'provisional', 'provlab', 'end');
       }
+      if (sp.shade) sp.shade.spans.forEach(s => {
+        const a = X(Math.max(s[0] - 0.5, x0)), b = X(Math.min(s[1] + 0.5, x1));
+        el('rect', { x: a, y: m.t, width: Math.max(1, b - a), height: H - m.t - m.b, class: 'shade' }, svg);
+      });
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const step = W < 460 ? 5 : (W < 700 ? 4 : 2);
       if (sp.xticks) (W < 300 && sp.xticksNarrow ? sp.xticksNarrow : sp.xticks).forEach(v => txt(svg, X(v), H - 8, String(v), 'ax', 'middle'));
@@ -340,7 +347,8 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         xs.forEach((v, k) => { if (Math.abs(X(v) - px) < Math.abs(X(xs[i]) - px)) i = k; });
         cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
         sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
-        const pv = sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '';
+        const pv = (sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '')
+          + (sp.shade && sp.shade.label && sp.shade.spans.some(s => xs[i] >= s[0] && xs[i] <= s[1]) ? ' <em>' + esc(sp.shade.label) + '</em>' : '');
         showTip('<b>' + (sp.xName ? esc(sp.xName) + ' ' : '') + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
       };
       hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);

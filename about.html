@@ -115,8 +115,8 @@
   <div class="wrap">
     <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
     <nav class="nav">
-      <a href="data.html">The Data</a>
-      <a href="explore.html">Every Layer</a>
+      <a href="data.html">Data Guide</a>
+      <a href="explore.html">View the Maps</a>
       <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
@@ -140,17 +140,17 @@
 <section class="block">
   <div class="wrap">
     <h2>How the data are produced</h2>
-    <p>The Wildland Almanac is built from the full Landsat archive (and, for the global product, the MODIS record) through a unified pipeline of roughly thirty programs - written mostly in MATLAB and R - that run sequentially under one code base. The pipeline is built to be re-run end-to-end for each annual update, which is what makes it possible to reprocess the entire 1985-onward time series consistently with every release rather than splicing new years onto old. Production runs on UCI&rsquo;s <a href="https://rcic.uci.edu/hpc3/hpc3.html">HPC3 cluster</a> and consumes approximately one million core-hours annually and 800&nbsp;TB of storage.</p>
-    <p>The approach is straightforward. Each pixel's Landsat (or MODIS) record is modelled with the <a href="https://github.com/GERSL">COLD</a> change-detection algorithm, which finds disturbances and gives a consistent view of every pixel in every year. The properties are then estimated with machine learning trained on leading reference data &mdash; airborne-lidar canopy height, forest-inventory plots, rangeland and tree-cover maps, and, for the global product, GEDI lidar and global land-cover maps &mdash; and with a carbon and water-balance model calibrated against flux towers. Which reference data each layer draws on is listed in <a href="data.html">The Data</a>; how well each one performs is in <a href="benchmarking.html">Benchmarking</a>; and the README and documentation for each release are at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
+    <p>The Wildland Almanac is built from the full Landsat archive (and, for the global product, the MODIS record) through a unified pipeline of roughly thirty programs - written mostly in MATLAB and R - that run sequentially under one code base. The pipeline is built to be re-run end-to-end for each annual update, which is what makes it possible to reprocess the entire 1985-onward time series consistently with every release rather than splicing new years onto old. A full update runs on UCI&rsquo;s <a href="https://rcic.uci.edu/hpc3/hpc3.html">HPC3 cluster</a> and consumes approximately 0.5&nbsp;million core-hours with an 800&nbsp;TB storage footprint.</p>
+    <p>The approach is straightforward. Each pixel's Landsat (or MODIS) record is modelled with the <a href="https://github.com/GERSL">COLD</a> change-detection algorithm, which finds disturbances and gives a consistent view of every pixel in every year. The properties are then estimated with machine learning trained on leading reference data &mdash; airborne-lidar canopy height, forest-inventory plots, rangeland and tree-cover maps, and, for the global product, GEDI lidar and global land-cover maps &mdash; and with a carbon and water-balance model calibrated against flux towers. Which reference data each layer draws on is listed in <a href="data.html">Data Guide</a>; how well each one performs is in <a href="benchmarking.html">Benchmarking</a>; and the README and documentation for each release are at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <h2>Built on other people's work</h2>
-    <p class="sec-lede">The Almanac is an assembly as much as an invention. Nearly every layer rests on
-    a model, an algorithm or a field campaign that someone else built and chose to share. These are the
-    ones it leans on hardest.</p>
+    <h2>Leveraging decades of scientific progress</h2>
+    <p class="sec-lede">The Almanac builds on decades of contributions from the scientific community: satellite
+    missions, field campaigns, reference datasets and algorithms that others built and chose to share openly. These
+    are the ones it draws on most.</p>
     <div class="compare">
       <div class="r"><div class="n">Landsat</div><div class="d">USGS and NASA. Forty-one continuous years of free, calibrated, openly licensed imagery is the single thing that makes a record like this possible.</div></div>
       <div class="r"><div class="n"><a href="https://modis.gsfc.nasa.gov/">MODIS</a></div><div class="d">NASA. Twenty-plus years of daily global reflectance, behind every layer of the global product.</div></div>
@@ -170,12 +170,12 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="history">
   <div class="wrap">
     <h2>How did this get started?</h2>
     <p>The Wildland Almanac is a spinoff from the Center for Ecosystem Climate Solutions (CECS), a four-year (2019-2023) research program at the University of California, Irvine. CECS was supported by California's Strategic Growth Council Climate Change Research Program, with funds from California Climate Investments. It involved more than twenty scientists across the UC system and other universities, and produced both peer-reviewed publications and data products to inform California land-management strategies.</p>
     <p>CECS was the prototype phase. It identified the data needs of land managers and the questions they ask, worked out many of the methods, the approach to reconciling multiple ecosystem properties on one consistent footing, and the practical questions of how to produce data at this scale. <strong>Michael Goulden</strong>, <strong>Roger Bales</strong>, <strong>John Battles</strong>, <strong>Jim Randerson</strong>, and <strong>Jon Wang</strong> made foundational contributions to that work and remain close collaborators.</p>
-    <p>CECS ended in 2023. It was a university research program rather than sustained infrastructure: there was no structural mechanism to keep updating and distributing the data. The Wildland Almanac represents a structure and commitment to update and expand these datasets. The goal is a durable, openly available, regularly updated dataset that planners, managers, and researchers can rely on, separate from the academic-grant cycle that produced it.</p>
+    <p>CECS ended in 2023. It was a university research program rather than sustained infrastructure: there was no structural mechanism to keep updating and distributing the data. The Wildland Almanac represents a structure and commitment to update and expand these datasets. The goal is a durable, openly available, frequently updated dataset that planners, managers, and researchers can rely on, separate from the academic-grant cycle that produced it.</p>
   </div>
 </section>
 
@@ -192,7 +192,7 @@
   <div class="wrap">
     <div class="row">
       <div>The Wildland Almanac · open under CC&nbsp;BY · developed from UC&nbsp;Irvine Earth System Science research</div>
-      <div><a href="data.html">The Data</a> · <a href="benchmarking.html">Benchmarking</a> · <a href="use.html">Use It</a> · <a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a> · <a href="index.html">Home</a></div>
+      <div><a href="data.html">Data Guide</a> · <a href="benchmarking.html">Benchmarking</a> · <a href="use.html">Use It</a> · <a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a> · <a href="index.html">Home</a></div>
     </div>
   </div>
 </footer>

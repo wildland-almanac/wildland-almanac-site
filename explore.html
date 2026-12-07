@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Every layer, every year - The Wildland Almanac</title>
+<title>View the Maps - The Wildland Almanac</title>
 <style>
   :root{
     --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
@@ -84,6 +84,17 @@
     background:var(--panel);color:var(--ink);cursor:pointer}
   .prodtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
   .prodtabs button small{display:block;font-family:var(--mono);font-size:11px;opacity:.8;font-weight:400}
+  .preview{display:flex;gap:20px;align-items:center;margin:0 0 16px}
+  .preview .pv{flex:none;background:#1b1d22;border:1px solid var(--line-strong);border-radius:6px;padding:8px;
+    height:236px;display:flex;align-items:center;justify-content:center}
+  .preview .pv img{display:block;max-height:220px;width:auto;max-width:520px}
+  .preview .pvcap{font-size:13.5px;color:var(--ink-soft);max-width:44ch;margin:0}
+  .preview .pvcap b{color:var(--ink)}
+  .preview .ramp{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px}
+  .preview .ramp i{display:block;width:150px;height:8px;border-radius:2px;
+    background:linear-gradient(90deg,#440154,#46317e,#365b8c,#277e8e,#1fa187,#49c16d,#9fd938,#fde724)}
+  @media(max-width:700px){.preview{flex-direction:column;align-items:flex-start}.preview .pv{height:auto}
+    .preview .pv img{max-width:100%;max-height:260px}}
 </style>
 </head>
 <body>
@@ -91,8 +102,8 @@
   <div class="wrap">
     <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
     <nav class="nav">
-      <a href="data.html">The Data</a>
-      <a href="explore.html" class="here">Every Layer</a>
+      <a href="data.html">Data Guide</a>
+      <a href="explore.html" class="here">View the Maps</a>
       <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
@@ -102,11 +113,11 @@
   </div>
 </header>
 
-<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Every Layer</p></div>
+<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / View the Maps</p></div>
 
 <div class="pagehead">
   <div class="wrap">
-    <h1>Every layer, every year</h1>
+    <h1>View the maps: every layer, every year</h1>
     <p class="lede">Every layer of release 2027.0 &mdash; California and the contiguous U.S. at 30&nbsp;m, the world at 500&nbsp;m &mdash;
     openable in your browser in a few seconds. No download, no account, no software. Each link streams the Cloud-Optimized
     GeoTIFF straight into a map viewer with the right no-data value and a sensible colour stretch already applied.</p>
@@ -115,10 +126,18 @@
 
 <section class="block">
   <div class="wrap">
+    <span id="ca"></span><span id="conus"></span><span id="global"></span>
     <div class="prodtabs" role="group" aria-label="Product">
       <button type="button" data-p="ca" aria-pressed="true">California · 30 m<small>every water year 1985–2026</small></button>
       <button type="button" data-p="conus" aria-pressed="false">Contiguous U.S. · 30 m<small>1990, 2000, 2010, 2020, 2025, 2026</small></button>
       <button type="button" data-p="global" aria-pressed="false">Global · 500 m<small>every calendar year 2003–2025</small></button>
+    </div>
+    <div class="preview">
+      <div class="pv"><img id="pvImg" src="img/agb_2025_ca.png" alt="Aboveground live biomass across California, 2025."></div>
+      <div>
+        <p class="pvcap" id="pvCap"></p>
+        <div class="ramp"><span>0</span><i></i><span>300+ Mg/ha</span></div>
+      </div>
     </div>
     <div class="yearbar">
       <label for="yr" id="yrLab">Water year</label>
@@ -138,7 +157,7 @@
       physical quantity. Covers are percent &times;100, so 6,500 means 65% cover. Fire probabilities are &times;100,000
       (500 = 0.5% a year) and severities &times;10,000. The biomass-change record is Mg/ha &times;10, its growth and die-off
       terms Mg/ha/yr &times;100; the biomass map itself is plain Mg/ha. Each card below states its own units. Full conventions
-      are in <a href="data.html">The Data</a>.
+      are in <a href="data.html">Data Guide</a>.
     </div>
     <p><strong>No-data is &minus;9999 for every layer of release 2027.0</strong> (the biomass guide uses 255), and the links set it,
     so ocean and masked ground render blank rather than as data. Earlier releases differed: v2026.1's fire layers stored no-data as 0.
@@ -178,11 +197,17 @@ const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
 // Products: dataset folder, file tag, year label and the years of the posted files.
 const PRODUCTS = {
   ca:     { ds: "california", tag: "CA",     ylab: "Water year",    years: range(1985, 2026), def: 2025,
-            hint: "California has every water year. Growth and die-off start in 1986; disturbance covers 1986&ndash;2025. 2026 is provisional." },
+            hint: "California has every water year. Growth and die-off start in 1986; disturbance covers 1986&ndash;2025. 2026 is provisional.",
+            img: "img/agb_2025_ca.png", alt: "Aboveground live biomass across California, water year 2025, 30 m.",
+            cap: "<b>California, aboveground biomass, water year 2025.</b> Highest in the north coast redwoods and along the western Sierra Nevada; lowest in the deserts and the Central Valley. A fixed preview: the cards below open any layer and year live, at full 30&nbsp;m resolution." },
   conus:  { ds: "conus",      tag: "CONUS",  ylab: "Water year",    years: [1990, 2000, 2010, 2020, 2025, 2026], def: 2025,
-            hint: "CONUS is posted for six water years. Disturbance is summed over the period ending in the chosen year (1986&ndash;90 &hellip; 2021&ndash;25), so it has no 2026 file. 2026 is provisional." },
+            hint: "CONUS is posted for six water years. Disturbance is summed over the period ending in the chosen year (1986&ndash;90 &hellip; 2021&ndash;25), so it has no 2026 file. 2026 is provisional.",
+            img: "img/agb_2025_conus.png", alt: "Aboveground live biomass across the contiguous U.S., water year 2025, 30 m.",
+            cap: "<b>Contiguous U.S., aboveground biomass, water year 2025.</b> Highest in the Pacific Northwest and along the southern Appalachians; lowest across the dry interior West and the Plains. A fixed preview: the cards below open any layer and year live, at full 30&nbsp;m resolution." },
   global: { ds: "global",     tag: "Global", ylab: "Calendar year", years: range(2003, 2025), def: 2023,
-            hint: "Calendar years. Annual disturbance starts in 2004; the summed disturbance layers exist for 2010, 2020 and 2025. 2024&ndash;25 are provisional." }
+            hint: "Calendar years. Annual disturbance starts in 2004; the summed disturbance layers exist for 2010, 2020 and 2025. 2024&ndash;25 are provisional.",
+            img: "img/agb_2023_global.png", alt: "Aboveground live biomass of the world's vegetated land, 2023, 500 m.",
+            cap: "<b>World, aboveground biomass, 2023.</b> Highest in the Amazon, the Congo basin and Southeast Asia. Shown here in plain longitude and latitude; the files are on the MODIS sinusoidal grid. A fixed preview: the cards below open any layer and year live, at 500&nbsp;m." }
 };
 
 // Layers. rescale ranges are display choices over the stored integer values. yrs: the years a layer exists (default: all
@@ -313,6 +338,9 @@ function setProduct(p){
   slider.value = Pr.years.indexOf(Pr.def);
   document.getElementById("yrLab").textContent = Pr.ylab;
   document.getElementById("yrHint").innerHTML = Pr.hint;
+  const im = document.getElementById("pvImg");
+  im.src = Pr.img; im.alt = Pr.alt;
+  document.getElementById("pvCap").innerHTML = Pr.cap;
   out.textContent = year();
   render(P, year());
 }

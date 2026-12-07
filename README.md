@@ -16,7 +16,7 @@ Plain static HTML. No framework, no dependencies; the pages are either hand-writ
 |---|---|---|
 | `index.html` | Landing page: the three products, the six 30 m themes, a CONUS biomass (`Carbon_AGB`) preview with a year slider, six cards | by hand |
 | `data.html` | Every layer of the three products: units, years, caveats, masks, grids, license and citation | by hand |
-| `explore.html` | **Every layer, every year.** A product switch (California, CONUS, global), a year slider, and every layer deep-linked into the Source Cooperative COG viewer | by hand (the layer list is in its script) |
+| `explore.html` | **View the Maps: every layer, every year.** A product switch (California, CONUS, global), a year slider, and every layer deep-linked into the Source Cooperative COG viewer | by hand (the layer list is in its script) |
 | `shows.html` | "What It Shows" hub: the three findings pages | `_tools/import_shows.py` from `_tools/pages/shows.tpl.html` |
 | `shows-conus.html`, `shows-california.html`, `shows-global.html` | What the 2027.0 data show, with maps (`img/shows/<product>/`) and charts | `_tools/import_shows.py` (see below) |
 | `benchmarking.html`, `bench-california.html`, `bench-conus.html`, `bench-global.html`, `bench-ca-*.html`, `bench-conus-*.html`, `bench-global-*.html` | **The 2027.0 benchmarks** (12-04): the hub, an overview per product (at-a-glance table, readings, map pairs) and one page per property (holds up / watch for / not for, charts, tests with the kind of evidence, known artifacts); images in `img/bench30/` | `forestsignal\wa_findings\bench30_build.py --site`; the hub's prose is `_tools/pages/benchmarking.tpl.html` |
@@ -36,6 +36,11 @@ references) are fine; how a layer is computed is not. Never name a product the A
 
 - `img/agb_2025_conus.png` — the homepage preview, rendered from the published CONUS `Carbon_AGB` 2025 COG (overview, viridis,
   0–300 Mg/ha, no-data −9999); the viewer button opens the same layer and range.
+- `img/agb_2025_ca.png`, `img/agb_2023_global.png` — the View the Maps page's previews (with `agb_2025_conus.png`), one per
+  product tab: the published `Carbon_AGB` COGs, viridis 0–300 Mg/ha, the global one warped from the MODIS sinusoidal grid to
+  longitude/latitude for display (2023, the tab's default year; 2024–25 are provisional).
+- `img/cecs_logo.png` — the Center for Ecosystem Climate Solutions wordmark (from the 2022 CECS DataBridge apps), on the
+  homepage's "Where it comes from" block.
 - `img/bp_2025_conus.png` — the 12-03 homepage preview (CONUS `Fire_BurnProb` 2025); no longer used.
 - `img/fl_2025_ca.png` — the previous homepage map (v2026.1 flame length); no longer used.
 - `img/bench/*.png` — the seven v2026.1 benchmarking figures, extracted from `WildlandAlmanac_CA_QualityBenchmarks.docx`.

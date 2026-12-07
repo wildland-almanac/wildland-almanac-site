@@ -35,7 +35,7 @@ DROP_KEYS = {'xref', 'gauges', 'dagb_tgc', 'readout', 'rd'}
 # nothing matching these may reach the public site
 DENY = re.compile(r'Z:\\|Z:/|/dfs\d|_cc_work|forestsignal|sandbox|261116|261021|M8g2|\bMike\b|FOGGY|mgoulden|wa_findings|wa_global',
                   re.I)
-NAV = ('<a href="data.html">The Data</a><a href="explore.html">Every Layer</a><a href="shows.html" class="on">What It Shows</a>'
+NAV = ('<a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html" class="on">What It Shows</a>'
        '<a href="benchmarking.html">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a>'
        '<a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>')
 
@@ -79,10 +79,10 @@ def convert(prod, src_dir, site):
     t = re.sub(r'<footer class="site">.*?</footer>',
                f'<footer class="site"><div class="wrap">The Wildland Almanac &ndash; {foot_name}, release 2027.0, CC BY 4.0 &middot; '
                f'<a href="https://source.coop/wildland-almanac/{ds}">Data on Source Cooperative&nbsp;&#8599;</a> &middot; '
-               '<a href="data.html">The Data</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; '
+               '<a href="data.html">Data Guide</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; '
                '<a href="shows.html">What It Shows</a></div></footer>', t, count=1, flags=re.S)
     t = t.replace('<a href="#">Benchmarking</a>', '<a href="benchmarking.html">Benchmarking</a>')
-    t = t.replace('<a href="#">Documentation</a>', '<a href="data.html">The Data</a>')
+    t = t.replace('<a href="#">Documentation</a>', '<a href="data.html">Data Guide</a>')
     # the 2027.0 benchmark pages, one per product (12-04)
     bp = {'ca': 'bench-california.html', 'conus': 'bench-conus.html', 'global': 'bench-global.html'}[prod]
     t = t.replace('are on the Benchmarking pages', f'are on the <a href="{bp}">Benchmarking</a> pages')

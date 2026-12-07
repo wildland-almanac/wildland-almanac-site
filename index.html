@@ -268,6 +268,16 @@
 <style>
   .prop-table .prod{font-weight:600;color:var(--ink);white-space:nowrap}
   .prop-table .prod small{display:block;font-weight:400;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+  .prop-table .golinks{white-space:nowrap;font-size:13.5px}
+  .prop-table .golinks a{display:block;line-height:1.6}
+  .lineage{display:flex;gap:22px;align-items:center;margin:6px 0 22px;padding:18px 22px;max-width:820px;
+    background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:5px}
+  .lineage img{width:210px;height:auto;flex:none}
+  .lineage p{margin:0 0 8px;color:var(--ink-soft);max-width:none}
+  .lineage p:last-child{margin-bottom:0}
+  .lineage .lk{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin:0 0 4px}
+  @media(max-width:640px){.lineage{flex-direction:column;align-items:flex-start}.lineage img{width:190px}
+    .prop-table .golinks a{display:inline;margin-right:12px}}
   .vtag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px}
   @media(max-width:640px){.prop-table .prod{white-space:normal}}
 </style>
@@ -307,8 +317,8 @@
   <div class="wrap">
     <div class="brandmark"><span class="the">The</span>Wildland Almanac</div>
     <nav class="nav">
-      <a href="data.html">The Data</a>
-      <a href="explore.html">Every Layer</a>
+      <a href="data.html">Data Guide</a>
+      <a href="explore.html">View the Maps</a>
       <a href="shows.html">What It Shows</a>
       <a href="benchmarking.html">Benchmarking</a>
       <a href="use.html">Use It</a>
@@ -322,16 +332,14 @@
 <section class="masthead">
   <div class="wrap">
     <h1 class="title">The Wildland Almanac</h1>
-    <p class="tagline">An open, regularly updated record of how forests, shrublands and grasslands change &mdash; their vegetation,
-    carbon, water, fire and disturbance. Mapped at 30&nbsp;m from Landsat across California and the contiguous U.S. since 1985, and
-    at 500&nbsp;m from MODIS across the world since 2003.</p>
+    <p class="tagline">An open, frequently updated record of how forests, shrublands and grasslands change &mdash; their vegetation,
+    carbon, water, fire and disturbance &mdash; shared freely under CC&nbsp;BY. Mapped at 30&nbsp;m from Landsat across California and
+    the contiguous U.S. since 1985, and at 500&nbsp;m from MODIS across the world since 2003.</p>
     <div class="specs">
       <span><b>Release 2027.0</b></span>
-      <span><b>California</b>&nbsp;+&nbsp;<b>CONUS</b>&nbsp;30&nbsp;m</span>
-      <span><b>Global</b>&nbsp;500&nbsp;m</span>
-      <span>1985&ndash;2026</span>
+      <span><b>California</b>&nbsp;+&nbsp;<b>CONUS</b>&nbsp;30&nbsp;m&nbsp;&middot;&nbsp;water years 1985&ndash;2026</span>
+      <span><b>Global</b>&nbsp;500&nbsp;m&nbsp;&middot;&nbsp;2003&ndash;2025</span>
       <span><b>CC&nbsp;BY</b></span>
-      <span>updated&nbsp;annually</span>
     </div>
   </div>
 </section>
@@ -339,17 +347,31 @@
 <!-- intro prose -->
 <section class="intro">
   <div class="wrap">
-    <p>Every property is expressed in physical units already in common use across the management and research communities, and all of them are calculated from the ground floor up by a single pipeline &mdash; which is what makes them consistent with one another, and over four decades. Each release reprocesses the whole record rather than appending new years. <strong>Release 2027.0</strong> covers water years 1985 through 2026 at 30&nbsp;m and calendar years 2003 through 2025 at 500&nbsp;m; earlier releases stay online unchanged.</p>
+    <p>Every property is expressed in physical units already in common use across the management and research communities, and all of them are calculated from the ground floor up by a single pipeline &mdash; which is what makes them consistent with one another, and over four decades. Each release reprocesses the whole record rather than appending new years. <strong>Release 2027.0</strong> covers water years October&nbsp;1984 through September&nbsp;2026 at 30&nbsp;m and calendar years January&nbsp;2003 through December&nbsp;2025 at 500&nbsp;m; earlier releases stay online unchanged.</p>
+
+    <div class="lineage">
+      <img src="img/cecs_logo.png" width="427" height="109" alt="Center for Ecosystem Climate Solutions">
+      <div>
+        <p class="lk">Where it comes from</p>
+        <p>The Wildland Almanac grew out of the <strong>Center for Ecosystem Climate Solutions (CECS)</strong>, a 2019&ndash;2023
+        research program led by UC&nbsp;Irvine and UC&nbsp;Merced and funded by California&rsquo;s Strategic Growth Council. CECS
+        brought together more than twenty internationally recognized scientists from across the University of California and partner
+        universities, who applied hundreds of scientist-years to the questions California&rsquo;s land managers ask about forests,
+        carbon, water and fire. Its more than forty peer-reviewed papers, in journals including <em>PNAS</em>, <em>Science
+        Advances</em> and <em>AGU Advances</em>, are the starting point for the Almanac.</p>
+        <p>The Almanac turns that research into a durable public record, leveraging decades of scientific progress in satellite
+        remote sensing, ecology, hydrology and fire science. <a href="about.html#history">How it got started &rarr;</a></p>
+      </div>
+    </div>
 
     <p>Because vegetation, water, carbon, fire and disturbance are all derived on one grid by one pipeline, questions that span themes &mdash; for example, how evapotranspiration responds to canopy loss after a fire &mdash; can be asked directly, without having to first find, assemble and reconcile disparate datasets.</p>
 
-    <p>Produced by university scientists and shared freely under CC BY.</p>
-
-    <p><strong>How good is it?</strong> Each layer is checked against independent reference data &mdash; field plots, flux towers, stream gauges, aerial survey and other maps &mdash; and the comparisons are published in full, including where the Almanac is weaker than the alternatives. The benchmarks of release 2027.0 cover all three products.</p>
+    <p><strong>How good is it?</strong> Each layer is checked against independent reference data &mdash; field plots, flux towers, stream gauges, aerial survey and other maps &mdash; and the comparisons are published in full, including where the Almanac is weaker than the alternatives. The <a href="benchmarking.html">benchmarks of release 2027.0</a> cover all three products.</p>
 
     <div class="cta-row">
-      <a class="btn primary" href="explore.html">Look at the data <span class="arrow">→</span></a>
+      <a class="btn primary" href="explore.html">View the maps <span class="arrow">→</span></a>
       <a class="btn ghost" href="shows.html">See what it shows <span class="arrow">→</span></a>
+      <a class="btn ghost" href="benchmarking.html">See how good it is <span class="arrow">→</span></a>
       <a class="btn ghost" href="use.html">Bring it into your tools <span class="arrow">→</span></a>
       <a class="btn ghost" href="https://source.coop/wildland-almanac">Get the data <span class="arrow">↗</span></a>
     </div>
@@ -360,30 +382,36 @@
 <section class="properties" style="padding-top:30px">
   <div class="wrap">
     <h2>Three products, one release</h2>
-    <p class="prop-lede">Release 2027.0 has three members. The two 30&nbsp;m products come from the same national run; California is cut from it and published for every year. Layer names match across products where the quantities match.</p>
+    <p class="prop-lede">Release 2027.0 has three members. The two 30&nbsp;m products come from the same national run, processed for every water year; California is cut from it and shared for every year, the contiguous U.S. for six. Layer names match across products where the quantities match.</p>
     <table class="prop-table">
       <thead>
-        <tr><th>Product</th><th>Properties</th><th>Years</th></tr>
+        <tr><th>Product</th><th>Properties</th><th>Years processed</th><th>Years shared</th><th>Go to</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td class="prod"><a href="https://source.coop/wildland-almanac/california">California</a><small>30 m · Landsat</small></td>
+          <td class="prod">California<small>30 m · Landsat</small></td>
           <td class="count">26 layers</td>
-          <td>Every water year, 1985&ndash;2026. Includes two tree die-off risk layers not posted for CONUS.</td>
+          <td>Water years 1985&ndash;2026</td>
+          <td>Every year. Includes two tree die-off risk layers not shared for CONUS.</td>
+          <td class="golinks"><a href="data.html#ca">Layers</a><a href="explore.html">Maps</a><a href="shows-california.html">Findings</a><a href="https://source.coop/wildland-almanac/california">Download&nbsp;↗</a></td>
         </tr>
         <tr>
-          <td class="prod"><a href="https://source.coop/wildland-almanac/conus">Contiguous U.S.</a><small>30 m · Landsat</small></td>
+          <td class="prod">Contiguous U.S.<small>30 m · Landsat</small></td>
           <td class="count">24 layers</td>
-          <td>Water years 1990, 2000, 2010, 2020, 2025 and 2026. Disturbance is summed over the periods between them (1986&ndash;90 through 2021&ndash;25).</td>
+          <td>Water years 1985&ndash;2026</td>
+          <td>1990, 2000, 2010, 2020, 2025 and 2026. Disturbance is summed over the periods between them (1986&ndash;90 through 2021&ndash;25).</td>
+          <td class="golinks"><a href="data.html#conus">Layers</a><a href="explore.html#conus">Maps</a><a href="shows-conus.html">Findings</a><a href="https://source.coop/wildland-almanac/conus">Download&nbsp;↗</a></td>
         </tr>
         <tr>
-          <td class="prod"><a href="https://source.coop/wildland-almanac/global">Global</a><small>500 m · MODIS</small></td>
+          <td class="prod">Global<small>500 m · MODIS</small></td>
           <td class="count">17 layers</td>
-          <td>Every calendar year, 2003&ndash;2025: vegetation cover and biomass, disturbance, carbon and water.</td>
+          <td>Calendar years 2003&ndash;2025</td>
+          <td>Every year: vegetation cover and biomass, disturbance, carbon and water.</td>
+          <td class="golinks"><a href="data.html#global">Layers</a><a href="explore.html#global">Maps</a><a href="shows-global.html">Findings</a><a href="https://source.coop/wildland-almanac/global">Download&nbsp;↗</a></td>
         </tr>
       </tbody>
     </table>
-    <p class="prop-foot">Water years run October&ndash;September. 2026 (30&nbsp;m) and 2024&ndash;25 (global) are provisional. <a href="data.html">Layer details, units and caveats →</a></p>
+    <p class="prop-foot">Water years run October&ndash;September and are named by the year they end in: water year 1985 runs from October&nbsp;1984 to September&nbsp;1985. Water year 2026 (30&nbsp;m) and 2024&ndash;25 (global) are provisional. <a href="data.html">Layer details, units and caveats →</a></p>
   </div>
 </section>
 
@@ -392,7 +420,7 @@
   <div class="wrap">
     <div class="scope-frame">
       <h2>What it covers</h2>
-      <p>The 30&nbsp;m products map the vegetated, non-irrigated land surface of California and the contiguous U.S. &mdash; from the backcountry to the wildland&ndash;urban interface: <strong>managed and unmanaged forests, shrublands and grasslands</strong>, including plantations and stands recently thinned, cut, or burned. The data are produced wall&#8209;to&#8209;wall and then masked to exclude open water, cropland and developed land. The global product covers the world's land outside mostly-cropland, water, snow and the far north.</p>
+      <p>The 30&nbsp;m products map the vegetated land surface of California and the contiguous U.S. outside farmland and built-up areas &mdash; from the backcountry to the wildland&ndash;urban interface: <strong>managed and unmanaged forests, shrublands and grasslands</strong>, including plantations and stands recently thinned, cut, or burned. The data are produced wall&#8209;to&#8209;wall and then masked to exclude open water, cropland and pasture, and medium- and high-intensity developed land. The global product covers the world's land outside mostly-cropland, water, snow and the far north.</p>
     </div>
   </div>
 </section>
@@ -475,7 +503,7 @@
         </div>
         <div class="cta-row">
           <a class="btn primary" id="heroOpen" target="_blank" rel="noopener" href="#">Open 2025 in the viewer <span class="arrow">&#8599;</span></a>
-          <a class="btn ghost" href="explore.html">Every layer, every year <span class="arrow">&rarr;</span></a>
+          <a class="btn ghost" href="explore.html">View every layer, every year <span class="arrow">&rarr;</span></a>
         </div>
         <p class="show-note">The image is a fixed preview of 2025. Move the slider through the CONUS years and the button
         opens that year live, at full 30&nbsp;m resolution. California's files cover every year.</p>
@@ -490,9 +518,9 @@
     <h2>Where to go next</h2>
     <div class="cards">
       <a class="card-link" id="explore" href="explore.html">
-        <span class="k">01 · Dive in</span>
-        <h3>Every Layer, Every Year</h3>
-        <p>The whole record, openable: every layer of California, CONUS and global, every year, one click into the browser viewer with colour range and no-data already set.</p>
+        <span class="k">01 · See it</span>
+        <h3>View the Maps</h3>
+        <p>Every layer of California, CONUS and global, every year, one click into the browser map viewer with colour range and no-data already set.</p>
         <span class="go">Open any layer →</span>
       </a>
       <a class="card-link" id="shows" href="shows.html">
@@ -503,9 +531,9 @@
       </a>
       <a class="card-link" id="data" href="data.html">
         <span class="k">03 · What's in it</span>
-        <h3>The Data</h3>
-        <p>The layers of each product, their units, years, grids and masks, the release history, license, and how to cite it.</p>
-        <span class="go">Browse the data →</span>
+        <h3>Data Guide</h3>
+        <p>What each layer means: the layers of each product, their units, years, grids and masks, the release history, license, and how to cite it.</p>
+        <span class="go">Read the guide →</span>
       </a>
       <a class="card-link" id="benchmarking" href="benchmarking.html">
         <span class="k">04 · How good is it</span>
