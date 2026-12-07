@@ -220,7 +220,7 @@ const COVERS = (desc) => ({ name:"Vegetation cover &amp; structure", desc, layer
 ]});
 const L30 = (P) => [
  (() => { const t = COVERS("Mapped separately; clip to 0&ndash;10,000 before use."); t.layers.push(
-   {id:"Veg_CanopyHt", nm:"Canopy height", u:"centimetres, areal mean", cm:"viridis", rs:"0,3000", ds:"Areal-mean height over the whole pixel, gaps included."}); return t; })(),
+   {id:"Veg_CanopyHt", nm:"Canopy height", u:"centimeters, areal mean", cm:"viridis", rs:"0,3000", ds:"Areal-mean height over the whole pixel, gaps included."}); return t; })(),
  { name:"Carbon", desc:"Carbon_AGB is the biomass level; the change record (AGBflux) and its growth and die-off terms are for change over time.", layers:[
    {id:"Carbon_AGB",       nm:"Aboveground biomass",       u:"Mg/ha",          cm:"viridis", rs:"0,400",  ds:"Live aboveground biomass, dry mass. The layer for level and pattern; do not difference it for change."},
    {id:"Carbon_AGBflux",   nm:"Biomass-change record",     u:"Mg/ha &times;10", cm:"viridis", rs:"0,4000", ds:"Each pixel's biomass carried through time: the layer for biomass change."},
@@ -258,7 +258,7 @@ const L30 = (P) => [
 ];
 const LGLOBAL = [
  (() => { const t = COVERS("Mapped separately, each clipped to 0&ndash;100%."); t.layers.push(
-   {id:"Veg_CanopyHt", nm:"Canopy top height", u:"centimetres", cm:"viridis", rs:"0,4000", ds:"Top height of the taller vegetation in the cell: not the 30 m areal mean."},
+   {id:"Veg_CanopyHt", nm:"Canopy top height", u:"centimeters", cm:"viridis", rs:"0,4000", ds:"Top height of the taller vegetation in the cell: not the 30 m areal mean."},
    {id:"Carbon_AGB",   nm:"Aboveground biomass", u:"Mg/ha", cm:"viridis", rs:"0,400", ds:"Live aboveground biomass, dry mass. Use for level; change with caution."}); return t; })(),
  { name:"Disturbance", desc:"Abrupt disturbances detected in each cell's MODIS record. Combine occurrence with tree cover to isolate forest disturbance.", layers:[
    {id:"Disturbance_Occurrence", nm:"Disturbance occurrence", u:"0 or 10,000", cm:"Reds", rs:"0,10000", ds:"Where an abrupt disturbance was detected that year."},

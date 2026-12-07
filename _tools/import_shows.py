@@ -74,7 +74,8 @@ def convert(prod, src_dir, site):
     # American spelling (12-07): the global page is written by another engine; the CONUS and CA templates are already American
     for a, b in (('colour', 'color'), ('Colour', 'Color'), ('modelled', 'modeled'), ('favours', 'favors'), ('finalised', 'finalized'),
                  ('summarised', 'summarized'), ('labelled', 'labeled'), ('centre', 'center'), ('neighbourhood', 'neighborhood'), ('neighbours', 'neighbors'), ('neighbour', 'neighbor'),
-                 ('behaviour', 'behavior'), ('normalised', 'normalized'), ('grey', 'gray')):
+                 ('behaviour', 'behavior'), ('normalised', 'normalized'), ('grey', 'gray'), ('programmes', 'programs'),
+                 ('programme', 'program'), ('levelled', 'leveled'), ('centimetres', 'centimeters'), ('kilometres', 'kilometers')):
         t = re.sub(r'\b' + a + r'\b', b, t)
     t = re.sub(r'<a class="brand" href="#">', '<a class="brand" href="index.html">', t, count=1)
     t = re.sub(r'(<nav class="site" aria-label="Site">).*?(</nav>)', lambda m: m.group(1) + '\n    ' + NAV + '\n  ' + m.group(2),

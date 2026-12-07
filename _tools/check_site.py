@@ -19,7 +19,7 @@ DENY_TEXT = re.compile(r'MOCK-UP|[Mm]ock-up')             # in the visible text 
 # Public voice (12-07): no em-dashes, American spelling, no build vocabulary, no review-host meta tag. Checked in the visible text
 # and in the chart text (titles, subtitles, labels) the pages carry in their data.
 VOICE = re.compile(r'—|&mdash;|\b(colour\w*|modell\w+|favour\w*|finalis\w*|summaris\w*|labell\w+|'
-                   r'centre\w*|neighbour\w*|behaviour\w*|catalogue|organis\w+|recognis\w+|normalis\w+|grey)\b|'
+                   r'centre\w*|neighbour\w*|behaviour\w*|catalogue|organis\w+|recognis\w+|normalis\w+|grey|levell\w+|centimetre\w*|kilometre\w*|programmes?)\b|'
                    r'\b(re-run|rerun|posted build|earlier build|this build|scorecard|card\'s)\b', re.I)
 META = re.compile(r'<meta\s+name="claude:', re.I)
 TAG = re.compile(r'<(?:a|img|link|script|source)\b[^>]*>', re.I)
