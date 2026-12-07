@@ -266,7 +266,7 @@
       </div>
     </div>
 
-    <div class="note warn"><b>A known step in the change record.</b> <code>Carbon_AGBgrowth</code>, and with it the change record, steps up at some state lines where forest-inventory regions meet (for example Missouri–Arkansas and Ohio–Kentucky). A repair is planned for a later release; read biomass change across those lines with care.</div>
+    <div class="note warn"><b>A known step in the change record.</b> <code>Carbon_AGBgrowth</code>, and with it the change record, steps up at some state lines where forest-inventory regions meet (for example Missouri–Arkansas and Ohio–Kentucky). A correction has been made and checked, and the corrected files will replace these four layers in place; until then, read biomass change across those lines with care.</div>
   </div>
 </section>
 
@@ -383,7 +383,7 @@
         <span class="units"><b>units</b> unitless index (int16) &nbsp;·&nbsp; <b>period</b> annual; precipitation at a severe drought (48-month SPI = −2)</span>
       </div>
       <div class="body">
-        <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo; The planning layer.</b> The same index with the drought held fixed, so all variation comes from the vegetation: the layer for isolating the effect of stand density and for showing the benefit of management. It is <i>a</i> specified severe drought, not the worst possible one.
+        <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo;</b> The same index with the drought held fixed, so all variation comes from the vegetation: a way to explore how stand density changes exposure. It is <i>a</i> specified severe drought, not the worst possible one.
       </div>
     </div>
 
@@ -403,7 +403,7 @@
         <span class="units"><b>units</b> Δ % ×100 · Δ Mg/ha ×10 (positive = loss) &nbsp;·&nbsp; <b>period</b> California: annual, 1986–2025</span>
       </div>
       <div class="body">
-        California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing can be attributed to a neighboring year, more often the following one. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
+        California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing can land in a neighboring year: a fire late in the summer falls in the water year that ends that September, which other maps may label a year later, and harvests are often dated a year earlier than in the US Disturbance Collection. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
       </div>
     </div>
 
@@ -451,7 +451,7 @@
     <h2>Before you analyze</h2>
     <div class="note"><b>Check the benchmarks.</b> The <a href="benchmarking.html">Benchmarking</a> pages set out, layer by layer, what each was compared against and how well it agreed. For release 2027.0 they cover all three products: California and CONUS at 30&nbsp;m, and the world at 500&nbsp;m. Some layers are better constrained than others, and the differences matter for what you can ask of them.</div>
     <div class="note warn"><b>Use one release end to end.</b> Every release reprocesses the full record under one code base, so values for a given year differ between releases. Do not splice years from different releases in a time-series analysis, and cite the release you used.</div>
-    <div class="note"><b>Masking (30&nbsp;m).</b> Layers are masked to the wildland extent. Set to no-data: open water; land outside the U.S. (and, for California, outside the state); land mapped as cultivated crops or pasture/hay by NLCD in any of five NLCD years; and medium- and high-intensity developed land. Barren land, wetlands and low-intensity developed land are kept. The California mask differs from v2026.1's, which also removed the Central Valley and some desert ecoregions. Water is masked on a single date, so lakes whose level changed (the Great Salt Lake, Goose Lake, Owens Lake) can show spurious change along their shores. Treat masked pixels as missing, not zero.</div>
+    <div class="note"><b>Masking (30&nbsp;m).</b> Layers are masked to the wildland extent. Set to no-data: open water; land outside the U.S. (and, for California, outside the state); land mapped as cultivated crops or pasture/hay by NLCD in any of five NLCD years; and medium- and high-intensity developed land. Barren land, wetlands and low-intensity developed land are kept. The California mask differs from v2026.1's, which also removed the Central Valley and some desert ecoregions. Water is masked on a single date, so lakes whose level changed (the Great Salt Lake, Goose Lake, Owens Lake) can show spurious change along their shores. Treat masked pixels as missing, not zero. Where the mask keeps farmland or towns (land a land-use map calls agriculture or developed), tree cover reads well above other maps: in California in 2019, 23.8% on agricultural land against 2.8% (RAP) and 5.9% (USFS tree canopy cover), and 45.0% on developed land against 4.8% and 10.6%.</div>
     <div class="note"><b>Grid (30&nbsp;m).</b> EPSG:5070 (NAD83 / CONUS Albers), 30&nbsp;m. CONUS is 105,000 rows × 160,000 columns with its upper-left corner at (&minus;2,415,585, 3,314,805); California is 45,000 rows × 30,000 columns at (&minus;2,415,585, 2,564,805), a subset of the same grid. All layers are co-registered and can be treated as one stack. Files are int16 Cloud-Optimized GeoTIFFs with overviews (the biomass guide is byte, no-data 255).</div>
     <div class="note"><b>Recent years.</b> Water year 2026 is provisional: some of its weather inputs were preliminary when the record was processed, and a few coastal areas are no-data. For year-specific work, compare against nearby years.</div>
   </div>
