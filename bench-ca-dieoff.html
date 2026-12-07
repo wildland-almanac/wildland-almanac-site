@@ -207,12 +207,12 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-california.html">California</a> / Die-off vulnerability</div>
 <div class="eyebrow">California · Die-off vulnerability</div><h1>The die-off index misses observed mortality</h1><p class="layers">Vulner_TreeDieoffmax · Vulner_TreeDieoffrealized</p><span class="tag bad">Exploration only</span>
-<table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td>—</td><td><ul><li>No skill at ranking where trees died; the same as in the previous release</li></ul></td><td><ul><li>Locating or predicting tree mortality</li></ul></td></tr></table>
+<table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td class="none">None listed</td><td><ul><li>No skill at ranking where trees died; the same as in the previous release</li></ul></td><td><ul><li>Locating or predicting tree mortality</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>The index was compared with tree mortality mapped by aerial survey after the 2012–2016 drought.</p>
 <div class="spec"><span>30 m</span><span>Aerial survey polygons, 2015–16</span></div>
 <div class="grid2"><div><p class="ctitle">Ranking of observed mortality</p><p class="csub">AUC; 0.50 = no better than chance</p><div id="ca_die"></div></div></div>
 </section>
-<section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th><th>Release 2026.1</th></tr><tr><td>Mortality ranking</td><td>Aerial detection survey 2015–16</td><td><span class="kind ind">Independent</span></td><td>AUC 0.48 (forest 0.46); drought alone 0.60</td><td class="prev">AUC 0.47 (published scorecard, grade C)</td></tr></table></section>
+<section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th><th>Release 2026.1</th></tr><tr><td>Mortality ranking</td><td>Aerial detection survey 2015–16</td><td><span class="kind ind">Independent</span></td><td>AUC 0.48 (forest 0.46); drought alone 0.60</td><td class="prev">AUC 0.47 (as published for release v2026.1)</td></tr></table></section>
 <nav class="pnav"><a href="bench-ca-water.html">← Water</a><a href="bench-california.html">All California benchmarks</a><span></span></nav>
 </main>
 <footer class="site"><div class="wrap">The Wildland Almanac &ndash; California 30 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/california">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a></div></footer>
@@ -413,9 +413,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   }
 
   /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
-     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labeled line, as on line charts),
      ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
-     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
+     compact:bool (a group packs only the series it has, centered: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -449,7 +449,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
-      // full-width reference lines, drawn over the bars, labelled at the left
+      // full-width reference lines, drawn over the bars, labeled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
@@ -462,9 +462,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
      instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
-     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
-     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
-     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labeled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labeled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labeled above its left end. */
   function blocks(host, sp) {
     legend(host, sp.blocks);
     mount(host, sp, (holder, W) => {
@@ -501,7 +501,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
-      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      // the block levels last, over the bars; the label carries a halo in the page color so it reads across bars
       lvl.forEach(({ x1, x2, lv }) => {
         el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
         if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
@@ -614,7 +614,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
+     solid, over the data's x range, labeled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {

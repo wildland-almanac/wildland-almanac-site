@@ -16,6 +16,12 @@ from urllib.parse import unquote
 DENY = re.compile(r'Z:\\|Z:/|/dfs\d|_cc_work|forestsignal|sandbox|261116|261021|M8g2|\bMike\b|FOGGY|mgoulden(?!@uci\.edu)|wa_findings'
                   r'|wa_global|\bharness\b', re.I)       # the public contact address on about.html is meant to be there
 DENY_TEXT = re.compile(r'MOCK-UP|[Mm]ock-up')             # in the visible text only (script comments are not shown)
+# Public voice (12-07): no em-dashes, American spelling, no build vocabulary, no review-host meta tag. Checked in the visible text
+# and in the chart text (titles, subtitles, labels) the pages carry in their data.
+VOICE = re.compile(r'—|&mdash;|\b(colour\w*|modell\w+|favour\w*|finalis\w*|summaris\w*|labell\w+|'
+                   r'centre\w*|neighbour\w*|behaviour\w*|catalogue|organis\w+|recognis\w+|normalis\w+|grey)\b|'
+                   r'\b(re-run|rerun|posted build|earlier build|this build|scorecard|card\'s)\b', re.I)
+META = re.compile(r'<meta\s+name="claude:', re.I)
 TAG = re.compile(r'<(?:a|img|link|script|source)\b[^>]*>', re.I)
 REF = re.compile(r'''(?:href|src)\s*=\s*["']([^"']+)["']''', re.I)
 IDS = re.compile(r'''\sid\s*=\s*["']([^"']+)["']''', re.I)
@@ -52,6 +58,14 @@ def main(root):
                 bad.append((p, ref, 'missing anchor'))
         for m in DENY.finditer(t):
             bad.append((p, t[max(0, m.start() - 60):m.end() + 30].replace('\n', ' '), 'internal string'))
+        if META.search(t):
+            bad.append((p, META.search(t).group(0), 'review-host meta'))
+        vis = re.sub(r'<style\b.*?</style>', ' ', body, flags=re.S | re.I)
+        vis = re.sub(r'<[^>]+>', ' ', vis)
+        chart = ' '.join(re.findall(r'"(?:title|sub|name|label|note|cap|xLabel|yLabel)":"([^"]*)"', t))
+        for src in (vis, chart):
+            for m in VOICE.finditer(src):
+                bad.append((p, src[max(0, m.start() - 50):m.end() + 30].replace('\n', ' '), 'voice'))
     for p, r, why in bad:
         print(f'  {why:16s} {p}: {r}')
     print(f'{len(pages)} pages, {n} links checked, {len(bad)} problems')

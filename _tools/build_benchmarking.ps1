@@ -1,5 +1,5 @@
 ﻿<#
-  build_benchmarking.ps1 — generate the benchmarking pages from the distilled
+  build_benchmarking.ps1: generate the benchmarking pages from the distilled
   content of WildlandAlmanac_CA_QualityBenchmarks.pdf (2026-09-07).
 
   The PDF is the AUTHORITY. This script is the only place the numbers live in
@@ -218,7 +218,7 @@ $P = @(
     ext_s='Observed canopy height <b>leads</b> ADS drought-and-beetle mortality by one year (r 0.78), and the lead survives first-differencing [f]. Independently, canopy water loss rises with the same hazard, both in the corner test and as a dose-response [a, d].'
     ext_w='Pixel R&sup2; is small (~0.02). This is a drought-conditioned screening layer, not a per-pixel mortality counter - report capture and dose-response, not per-pixel severity.'
     int_s='The killer corner is <b>super-additive</b>: dieoff needs both tall canopy and severe deficit, and is monotone in both axes (4.4x in canopy water content) [a]. Deficit is the invariant driver - the canopy axis reverses currency on ADS stems [b].'
-    int_w='Scope is a single drought epicentre in a single state (2012-16 southern Sierra). Generalisation to CONUS and to other droughts is future work.'
+    int_w='Scope is a single drought epicenter in a single state (2012-16 southern Sierra). Generalization to CONUS and to other droughts is future work.'
     crx_s='Clean decision-scale dose-response, 6.6x top-to-bottom decile [d]. The static susceptibility layer beats plain drought exposure prospectively, 1.56x against 0.36x [e]. The dynamic and static layers do genuinely distinct jobs [c].'
     crx_w='Absolute severity and totals are unresolved - the layer sets the odds, not per-pixel counts. ADS is itself a lower bound on scattered mortality.'
     spec='Both references are <b>independent of WA</b>: USFS aerial detection survey mortality (CA BIOS ds2783, survey years 2015-2017 summed) and Brodrick/Asner canopy water content, 2014-2017.' },
@@ -255,8 +255,8 @@ $P = @(
     ext_s='A clear relationship between predicted flame length and subsequent high-severity fire, with cap20 of 0.61 - that is, 61% of severe fire occurs in pixels that were in the top 20% of predicted flame length the previous year [c]. Skill is consistent across the whole 40-year record: cap20 averages <b>0.605</b>, exceeding random by more than 200%, with little or no degradation back to the 1980s.'
     ext_w='Not all fuel classes behave alike. GR, GS and TL match or beat the pooled 0.61 within class, but SH and TU fall to 0.28-0.42. The layers use weighted weather reflecting local climatology and do not consider local ignition probability; they are not predictions of severity for any specific fire, where weather variation is a strong driver.'
     int_s='Undisturbed-cohort flame length rises 3.2% across the record, 1.93 to 1.99 m (+0.0024 m/yr), reflecting gradual and ecologically plausible fuel build-up [e]. Landsat transitions are clean, with no step changes or inflections.'
-    int_w='&mdash;'
-    crx_s='Good agreement with contemporaneous Pyrologix flame length (R&sup2; 0.62) [a]. Both are also scored against subsequent severe fire on the identical test, for the two years Pyrologix covers [c, d] — the figure shows the result.'
+    int_w='None noted.'
+    crx_s='Good agreement with contemporaneous Pyrologix flame length (R&sup2; 0.62) [a]. Both are also scored against subsequent severe fire on the identical test, for the two years Pyrologix covers [c, d]; the figure shows the result.'
     crx_w='The magnitude difference against Pyrologix likely reflects contrasting crown-fire models - WA uses ELMFIRE''s Cruz algorithm, which yields lower flame lengths than the Scott parameterisation Pyrologix uses. So the level is not directly comparable even though the pattern and the skill are.'
     spec='WA flame length is a <b>conditional climatology</b> - what would burn if a fire arrived under typical local weather, not a forecast for any particular fire. References: Pyrologix (2021-2022) and MTBS thematic severity 1984-2024.' },
 
@@ -269,11 +269,11 @@ $P = @(
       'b  Year by year against Moran and Pyrologix on the same test, so the three are scored identically.'
       'c  Forty years: the share of burned area falling in the top 20% of predicted burn probability. Above chance (0.20) in nearly every year.'
       'd  What that score means - the cumulative capture curve, showing how much fire is caught as more of the landscape is included.'
-      'e  Two never-disturbed cohorts from 1995: all such pixels and only those with no fire within 10 km. The isolated set rises as fuel accumulates; the other falls because neighbouring fire removes fuel.')
+      'e  Two never-disturbed cohorts from 1995: all such pixels and only those with no fire within 10 km. The isolated set rises as fuel accumulates; the other falls because neighboring fire removes fuel.')
     ext_s='A clear relationship between predicted burn probability and subsequent fire, with cap20 of 0.52 [d]. BP ranks where fire occurs well above chance in the recent, fully independent years (0.582 across five, all above the 0.20 floor), and holds across the 40-year record with only modest degradation back to the 1980s [c] - likely driven by consistently lower burn occurrence, since fewer fires make prediction noisier.'
-    ext_w='&mdash;'
-    int_s='Undisturbed-cohort BP rises systematically for pixels with no fire within a 10 km buffer, reflecting fuel build-up [e]. Landsat transitions are clean. Pixels <i>with</i> nearby fire show no such rise, then an abrupt decrease coincident with the large statewide increase in burning - BP is tracking neighbourhood fire, as it should.'
-    int_w='&mdash;'
+    ext_w='None noted.'
+    int_s='Undisturbed-cohort BP rises systematically for pixels with no fire within a 10 km buffer, reflecting fuel build-up [e]. Landsat transitions are clean. Pixels <i>with</i> nearby fire show no such rise, then an abrupt decrease coincident with the large statewide increase in burning - BP is tracking neighborhood fire, as it should.'
+    int_w='None noted.'
     crx_s='General agreement with Moran and Pyrologix on relative BP within identical cells [a]; the two maps agree cell by cell (Spearman 0.61 against Moran). Scores against subsequent burn occurrence are broadly consistent with both in most years [b].'
     crx_w='<b>Moran''s annually-updated FSim BP beats WA on all four overlapping years</b>, with an especially large gap in the high-fire year 2020 (-0.100). Panel a is rank-only: WA is not calibrated to absolute BP the way Moran and Pyrologix are, so comparisons of level or slope are not possible.'
     spec='WA burn probability is a <b>conditional climatology, not a forecast</b>. References: Moran et al. 2025 annual burn probability (OSF z6gnt, 2020-2023); Pyrologix; observed burned area from MTBS and FRAP perimeters.' }
@@ -471,7 +471,7 @@ $summaryRows
       available data.</li>
     </ul>
     <div class="note warn">
-      <b>On circularity.</b> Several comparisons here are not independent, and are labelled as such
+      <b>On circularity.</b> Several comparisons here are not independent, and are labeled as such
       rather than presented as validation. All gridded cover products are Landsat-derived; USFS TCC
       trains the Almanac's tree fraction and RAP trains shrub, herb and bare, so only RCMAP is
       independent for all four. MTBS and Hansen share Landsat lineage with the disturbance layer.

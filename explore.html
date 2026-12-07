@@ -118,9 +118,9 @@
 <div class="pagehead">
   <div class="wrap">
     <h1>View the maps: every layer, every year</h1>
-    <p class="lede">Every layer of release 2027.0 &mdash; California and the contiguous U.S. at 30&nbsp;m, the world at 500&nbsp;m &mdash;
-    openable in your browser in a few seconds. No download, no account, no software. Each link streams the Cloud-Optimized
-    GeoTIFF straight into a map viewer with the right no-data value and a sensible colour stretch already applied.</p>
+    <p class="lede">Every layer of release 2027.0, for California and the contiguous U.S. at 30&nbsp;m and the world at 500&nbsp;m, opens
+    in your browser in a few seconds, with nothing to download or install. Each link streams the Cloud-Optimized
+    GeoTIFF straight into a map viewer with the right no-data value and a sensible color stretch already applied.</p>
   </div>
 </div>
 
@@ -161,14 +161,14 @@
     </div>
     <p><strong>No-data is &minus;9999 for every layer of release 2027.0</strong> (the biomass guide uses 255), and the links set it,
     so ocean and masked ground render blank rather than as data. Earlier releases differed: v2026.1's fire layers stored no-data as 0.
-    A small share of cover pixels sit at the int16 limits (&plusmn;32,767) and show at the ends of the colour ramp.</p>
-    <p>The colour stretches are chosen to show structure across each product as a whole, not to be
-    optimal for any one place. Once the viewer is open you can change the stretch, the colour map and
+    A small share of cover pixels sit at the int16 limits (&plusmn;32,767) and show at the ends of the color ramp.</p>
+    <p>The color stretches are chosen to show structure across each product as a whole, not to be
+    optimal for any one place. Once the viewer is open you can change the stretch, the color map and
     the basemap; the whole view lives in the URL, so any view you arrive at is shareable.</p>
-    <p><strong>Earlier releases.</strong> The v2026.1 layers &mdash; including the fuels landscape (<code>Fire_LCP</code>) and the
-    ELMFIRE fire-behavior layers &mdash; stay in each dataset's <code>v2026.1/</code> folder on
+    <p><strong>Earlier releases.</strong> The v2026.1 layers, including the fuels landscape (<code>Fire_LCP</code>) and the
+    ELMFIRE fire-behavior layers, stay in each dataset's <code>v2026.1/</code> folder on
     <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
-    <p><strong>How good is each layer?</strong> That question has its own answer &mdash; see
+    <p><strong>How good is each layer?</strong> See
     <a href="benchmarking.html">Benchmarking</a>, which reports what each layer was tested against
     and where it is weaker than the alternatives.</p>
   </div>
@@ -179,7 +179,7 @@
     <p>Rasters stream from <a href="https://source.coop/wildland-almanac">Source Cooperative</a>
     and render in the open-source
     <a href="https://github.com/source-cooperative/cog-viewer">Source Cooperative COG viewer</a>
-    (Apache-2.0), which runs entirely in your browser - nothing is uploaded anywhere.</p>
+    (Apache-2.0), which runs entirely in your browser; nothing is uploaded anywhere.</p>
     <p>The Wildland Almanac &middot; release 2027.0 &middot; released under CC&nbsp;BY 4.0.</p>
   </div>
 </footer>
@@ -235,7 +235,7 @@ const L30 = (P) => [
    {id:"WaterFlux_Runoff",             nm:"Runoff, observed precip",             u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Runoff plus deep drainage under observed precipitation."},
    {id:"WaterFlux_Runoff_FixedPrecip", nm:"Runoff, fixed precip",                u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Water yield in an average-precipitation year; negative where demand exceeds average rain."},
    {id:"WaterFlux_Soilmoisture",       nm:"Soil moisture",                       u:"mm, rooting zone", cm:"BrBG", rs:"0,1200", ds:"Rooting-zone water at the end of the water year."},
-   {id:"WaterFlux_SoilmoistureFrac",   nm:"Soil moisture fraction",              u:"fraction &times;10,000", cm:"BrBG", rs:"0,10000", ds:"The same, as a fraction of maximum storage: normalises for soil capacity."}
+   {id:"WaterFlux_SoilmoistureFrac",   nm:"Soil moisture fraction",              u:"fraction &times;10,000", cm:"BrBG", rs:"0,10000", ds:"The same, as a fraction of maximum storage: normalizes for soil capacity."}
  ]},
  { name:"Fire", desc:"Keyed to the landscape year: the 2020 file is the outlook for the 2021 fire season. Long-run levels, not a seasonal forecast.", layers:[
    {id:"Fire_BurnProb",               nm:"Large-wildfire probability",          u:"per year &times;100,000", cm:"inferno", rs:"0,1200",  ds:"Yearly chance of burning in a large wildfire (500 = 0.5% a year)."},

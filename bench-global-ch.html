@@ -415,9 +415,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   }
 
   /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
-     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labeled line, as on line charts),
      ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
-     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
+     compact:bool (a group packs only the series it has, centered: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -451,7 +451,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
-      // full-width reference lines, drawn over the bars, labelled at the left
+      // full-width reference lines, drawn over the bars, labeled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
@@ -464,9 +464,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
      instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
-     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
-     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
-     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labeled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labeled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labeled above its left end. */
   function blocks(host, sp) {
     legend(host, sp.blocks);
     mount(host, sp, (holder, W) => {
@@ -503,7 +503,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
-      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      // the block levels last, over the bars; the label carries a halo in the page color so it reads across bars
       lvl.forEach(({ x1, x2, lv }) => {
         el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
         if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
@@ -616,7 +616,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
+     solid, over the data's x range, labeled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {

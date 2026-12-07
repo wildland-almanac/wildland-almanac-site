@@ -70,6 +70,12 @@ def convert(prod, src_dir, site):
     else:
         t = t.replace('</style>', '</style>\n<style>header.top .wrap{justify-content:space-between}</style>', 1)
     t = re.sub(r'<div class="mockbar">.*?</div></div>\s*', '', t, count=1, flags=re.S)
+    t = re.sub(r'<meta name="claude:[^"]*"[^>]*>\s*', '', t)        # the review host's display hint: not for the public site
+    # American spelling (12-07): the global page is written by another engine; the CONUS and CA templates are already American
+    for a, b in (('colour', 'color'), ('Colour', 'Color'), ('modelled', 'modeled'), ('favours', 'favors'), ('finalised', 'finalized'),
+                 ('summarised', 'summarized'), ('labelled', 'labeled'), ('centre', 'center'), ('neighbourhood', 'neighborhood'), ('neighbours', 'neighbors'), ('neighbour', 'neighbor'),
+                 ('behaviour', 'behavior'), ('normalised', 'normalized'), ('grey', 'gray')):
+        t = re.sub(r'\b' + a + r'\b', b, t)
     t = re.sub(r'<a class="brand" href="#">', '<a class="brand" href="index.html">', t, count=1)
     t = re.sub(r'(<nav class="site" aria-label="Site">).*?(</nav>)', lambda m: m.group(1) + '\n    ' + NAV + '\n  ' + m.group(2),
                t, count=1, flags=re.S)

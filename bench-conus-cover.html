@@ -214,7 +214,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <div class="grid2"><div><p class="ctitle">Agreement with independent cover maps</p><p class="csub">R² on 7.5 km blocks</p><div id="us_cov"></div></div><div><p class="ctitle">Mean cover, this dataset and the reference on the same blocks</p><p class="csub">%, 7.5 km blocks</p><div id="us_cov_mean"></div></div></div>
 </section>
 <section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th></tr><tr><td>Tree, 7.5 km</td><td>RAP 2019</td><td><span class="kind ind">Independent</span></td><td>ratio 1.17, R² 0.97</td></tr><tr><td>Tree, 7.5 km</td><td>USFS Tree Canopy Cover 2023</td><td><span class="kind train">Training reference</span></td><td>ratio 1.22, R² 0.98</td></tr><tr><td>Herbaceous, 7.5 km</td><td>RCMAP 2020</td><td><span class="kind ind">Independent</span></td><td>ratio 1.11, R² 0.80</td></tr><tr><td>Bare, 7.5 km</td><td>RCMAP 2020</td><td><span class="kind ind">Independent</span></td><td>ratio 1.15, R² 0.82</td></tr><tr><td>Shrub, 7.5 km</td><td>RCMAP 2020</td><td><span class="kind ind">Independent</span></td><td>ratio 1.01, R² 0.26 (West 0.15)</td></tr></table></section>
-<section class="block"><div class="eyebrow">Known artifacts</div><table class="tests"><tr><th>Artifact</th><th>What was done</th></tr><tr><td>A north–south line in herbaceous cover near 96–97° W</td><td>Documented; a fix needs the cover models re-run (next version)</td></tr><tr><td>Lake shores that moved between years read as tree cover in wet years</td><td>Documented; a multi-year water mask is under review</td></tr><tr><td>A few values outside 0–100 %, clustered in wetland landscapes</td><td>Documented; clip before use</td></tr></table></section>
+<section class="block"><div class="eyebrow">Known artifacts</div><table class="tests"><tr><th>Artifact</th><th>What was done</th></tr><tr><td>A north–south line in herbaceous cover near 96–97° W</td><td>Documented; to be fixed in the next release</td></tr><tr><td>Lake shores that moved between years read as tree cover in wet years</td><td>Documented; a multi-year water mask is under review</td></tr><tr><td>A few values outside 0–100 %, clustered in wetland landscapes</td><td>Documented; clip before use</td></tr></table></section>
 <nav class="pnav"><span></span><a href="bench-conus.html">All CONUS benchmarks</a><a href="bench-conus-ch.html">Canopy height →</a></nav>
 </main>
 <footer class="site"><div class="wrap">The Wildland Almanac &ndash; CONUS 30 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/conus">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a></div></footer>
@@ -415,9 +415,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   }
 
   /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
-     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labeled line, as on line charts),
      ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
-     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
+     compact:bool (a group packs only the series it has, centered: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -451,7 +451,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
-      // full-width reference lines, drawn over the bars, labelled at the left
+      // full-width reference lines, drawn over the bars, labeled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
@@ -464,9 +464,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
      instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
-     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
-     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
-     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labeled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labeled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labeled above its left end. */
   function blocks(host, sp) {
     legend(host, sp.blocks);
     mount(host, sp, (holder, W) => {
@@ -503,7 +503,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
-      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      // the block levels last, over the bars; the label carries a halo in the page color so it reads across bars
       lvl.forEach(({ x1, x2, lv }) => {
         el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
         if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
@@ -616,7 +616,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
+     solid, over the data's x range, labeled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {

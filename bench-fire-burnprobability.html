@@ -131,7 +131,7 @@ Some 2027.0 layers differ from those tested here: the fire layers are new, and C
       <p class="panels"><b>b</b> &nbsp;Year by year against Moran and Pyrologix on the same test, so the three are scored identically.</p>
       <p class="panels"><b>c</b> &nbsp;Forty years: the share of burned area falling in the top 20% of predicted burn probability. Above chance (0.20) in nearly every year.</p>
       <p class="panels"><b>d</b> &nbsp;What that score means - the cumulative capture curve, showing how much fire is caught as more of the landscape is included.</p>
-      <p class="panels"><b>e</b> &nbsp;Two never-disturbed cohorts from 1995: all such pixels and only those with no fire within 10 km. The isolated set rises as fuel accumulates; the other falls because neighbouring fire removes fuel.</p>
+      <p class="panels"><b>e</b> &nbsp;Two never-disturbed cohorts from 1995: all such pixels and only those with no fire within 10 km. The isolated set rises as fuel accumulates; the other falls because neighboring fire removes fuel.</p>
   </div>
 </section>
 
@@ -144,8 +144,8 @@ Some 2027.0 layers differ from those tested here: the fire layers are new, and C
       <table>
         <thead><tr><th>Axis</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
         <tbody>
-          <tr><td class="axis">External skill</td><td>A clear relationship between predicted burn probability and subsequent fire, with cap20 of 0.52 [d]. BP ranks where fire occurs well above chance in the recent, fully independent years (0.582 across five, all above the 0.20 floor), and holds across the 40-year record with only modest degradation back to the 1980s [c] - likely driven by consistently lower burn occurrence, since fewer fires make prediction noisier.</td><td>&mdash;</td></tr>
-          <tr><td class="axis">Internal coherence</td><td>Undisturbed-cohort BP rises systematically for pixels with no fire within a 10 km buffer, reflecting fuel build-up [e]. Landsat transitions are clean. Pixels <i>with</i> nearby fire show no such rise, then an abrupt decrease coincident with the large statewide increase in burning - BP is tracking neighbourhood fire, as it should.</td><td>&mdash;</td></tr>
+          <tr><td class="axis">External skill</td><td>A clear relationship between predicted burn probability and subsequent fire, with cap20 of 0.52 [d]. BP ranks where fire occurs well above chance in the recent, fully independent years (0.582 across five, all above the 0.20 floor), and holds across the 40-year record with only modest degradation back to the 1980s [c] - likely driven by consistently lower burn occurrence, since fewer fires make prediction noisier.</td><td>None noted.</td></tr>
+          <tr><td class="axis">Internal coherence</td><td>Undisturbed-cohort BP rises systematically for pixels with no fire within a 10 km buffer, reflecting fuel build-up [e]. Landsat transitions are clean. Pixels <i>with</i> nearby fire show no such rise, then an abrupt decrease coincident with the large statewide increase in burning - BP is tracking neighborhood fire, as it should.</td><td>None noted.</td></tr>
           <tr><td class="axis">Cross-dataset consistency</td><td>General agreement with Moran and Pyrologix on relative BP within identical cells [a]; the two maps agree cell by cell (Spearman 0.61 against Moran). Scores against subsequent burn occurrence are broadly consistent with both in most years [b].</td><td><b>Moran's annually-updated FSim BP beats WA on all four overlapping years</b>, with an especially large gap in the high-fire year 2020 (-0.100). Panel a is rank-only: WA is not calibrated to absolute BP the way Moran and Pyrologix are, so comparisons of level or slope are not possible.</td></tr>
         </tbody>
       </table>

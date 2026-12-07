@@ -188,7 +188,7 @@
 <div class="pagehead">
   <div class="wrap">
     <h1>Bring it into your tools</h1>
-    <p class="lede">Three ways to get the Almanac into your work - stream it directly from the cloud, grab a single file, or pull data in bulk. Most people will want the first, and it's likely easier than you expect.</p>
+    <p class="lede">Three ways to get the Almanac into your work: stream it directly from the cloud, grab a single file, or pull data in bulk. Most people will want the first, and it's likely easier than you expect.</p>
   </div>
 </div>
 
@@ -196,7 +196,7 @@
 <section class="cloudnative">
   <div class="wrap">
     <h2>The cloud-native workflow</h2>
-    <p class="eye"><strong>You may not need to download anything.</strong> You still have the option to download the full files onto a drive and work with them the way you're accustomed to - but there are quicker options now. You can stream the files directly into your existing software, work with the data, and save your outputs just as you're used to. The files live in the cloud, and modern GIS tools can read them <em>in place</em> - pulling only the specific areas and pixels you need over the network, without ever copying the whole file.</p>
+    <p class="eye"><strong>You may not need to download anything.</strong> You still have the option to download the full files onto a drive and work with them the way you're accustomed to, but there are quicker options now. You can stream the files directly into your existing software, work with the data, and save your outputs just as you're used to. The files live in the cloud, and modern GIS tools can read them <em>in place</em>, pulling only the specific areas and pixels you need over the network, without ever copying the whole file.</p>
 
     <p>For a release that runs to about 2.4&nbsp;TB across its three products, that's the difference between downloading and managing hundreds of gigabytes on disk, or pointing your software at a URL and getting started immediately. This is what "cloud-native geospatial" means in practice, and it changes what's worth attempting. Instead of deciding up front which layers and years to download, you can explore the whole record interactively, pull just what a given analysis needs, and keep your work pointed at the single authoritative copy on Source Cooperative. The same approach scales from a quick look at one watershed to a continental computation.</p>
 <!-- figure-as-navigation -->
@@ -204,7 +204,7 @@
   <div class="wrap">
     <div class="figure-frame">
       <div class="figure-head">
-        <span class="fignum">Figure - A cloud-native workflow</span>
+        <span class="fignum">Figure: a cloud-native workflow</span>
         <span class="fighint">one source · streamed into your tools · improved by feedback</span>
       </div>
 
@@ -229,10 +229,10 @@
              ============================================================ -->
         <!-- merged outer container -->
         <rect class="card" x="290" y="40" width="340" height="96" rx="7" fill="#ffffff" stroke="#bdbab2" stroke-width="1.6"></rect>
-        <text x="460" y="30" text-anchor="middle" font-size="12.5" fill="#6a6a6a" font-style="italic">The Wildland Almanac - the hub</text>
+        <text x="460" y="30" text-anchor="middle" font-size="12.5" fill="#6a6a6a" font-style="italic">The Wildland Almanac: the hub</text>
 
         <!-- left half: the homepage -->
-        <a class="hot" href="about.html" aria-label="WildlandAlmanac.org - overview, methods, and project context">
+        <a class="hot" href="about.html" aria-label="WildlandAlmanac.org: overview, methods, and project context">
           <rect class="card" x="290" y="40" width="170" height="96" rx="7" fill="#ffffff" stroke="transparent" stroke-width="1.4"></rect>
           <text x="375" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b1b1b">The homepage</text>
           <text x="375" y="87" text-anchor="middle" font-size="10.5" fill="#6a6a6a" font-family="ui-monospace, Menlo, monospace">WildlandAlmanac.org</text>
@@ -305,12 +305,12 @@
         </text>
       </svg>
 
-      <p class="figcaption"><b>One source, streamed into the tools you already use.</b> The Almanac lives in one place on Source Cooperative as Cloud-Optimized GeoTIFFs, documented at each dataset root, so tools can stream it. Analysts pull only the layers, years, and area they need - directly into ArcGIS&nbsp;Pro, QGIS, Python, AGOL, or wherever they work - and what they learn in use, including reports of data issues, feeds back into each annual release. Both the work and the data improve over time.</p>
+      <p class="figcaption"><b>One source, streamed into the tools you already use.</b> The Almanac lives in one place on Source Cooperative as Cloud-Optimized GeoTIFFs, documented at each dataset root, so tools can stream it. Analysts pull only the layers, years, and area they need directly into ArcGIS&nbsp;Pro, QGIS, Python, AGOL, or wherever they work, and what they learn in use, including reports of data issues, feeds back into each annual release. Both the work and the data improve over time.</p>
     </div>
   </div>
 </section>
 
-    <p>The rest of this page shows how to hook up the pipes - streaming into ArcGIS&nbsp;Pro and the open-source stack, grabbing a single file, or pulling data in bulk. If you've never streamed cloud rasters before, start with <a href="#stream">Stream it</a>; it's less work than downloading, not more.</p>
+    <p>The rest of this page shows how to hook up the pipes: streaming into ArcGIS&nbsp;Pro and the open-source stack, grabbing a single file, or pulling data in bulk. If you've never streamed cloud rasters before, start with <a href="#stream">Stream it</a>; it's less work than downloading, not more.</p>
   </div>
 </section>
 
@@ -330,7 +330,7 @@
     <a class="pick" href="#bulk">
       <span class="lvl">At scale</span>
       <h3>Bulk download →</h3>
-      <p>Pull a whole layer or the entire dataset with the AWS CLI - no account needed.</p>
+      <p>Pull a whole layer or the entire dataset with the AWS CLI, with no account needed.</p>
     </a>
   </div>
 </div>
@@ -339,7 +339,7 @@
 <section class="block">
   <div class="wrap">
     <h2>How the data are organized <span class="tag">read this first</span></h2>
-    <p class="sec-lede">The Almanac is published as three datasets at <code>source.coop/wildland-almanac</code> &mdash; <code>california</code>, <code>conus</code> and <code>global</code> &mdash; each holding versioned releases (<code>v2026.1</code> for the 30&nbsp;m datasets, and now <code>v2027.0</code> for all three). A version is a directory level, not part of the filename. The README and documentation live at each dataset root. You can browse the folders directly on the Source website and preview any layer in your browser &mdash; for example, scroll to the bottom of the <a href="https://source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif">2025 California aboveground-biomass file page</a> to see it rendered.</p>
+    <p class="sec-lede">The Almanac is published as three datasets at <code>source.coop/wildland-almanac</code> (<code>california</code>, <code>conus</code> and <code>global</code>), each holding versioned releases (<code>v2026.1</code> for the 30&nbsp;m datasets, and now <code>v2027.0</code> for all three). A version is a directory level, not part of the filename. The README and documentation live at each dataset root. You can browse the folders directly on the Source website and preview any layer in your browser. For example, scroll to the bottom of the <a href="https://source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif">2025 California aboveground-biomass file page</a> to see it rendered.</p>
     <pre><span class="comment"># Source organization → dataset → release → property → file</span>
 source.coop/wildland-almanac/
 ├── california/                         <span class="comment"># California, 30 m</span>
@@ -363,14 +363,14 @@ source.coop/wildland-almanac/
         │   └── WildlandAlmanac_Global_Carbon_AGB_{2003…2025}.tif
         └── … (17 properties)</pre>
     <p class="tight">Filenames follow <code>WildlandAlmanac_{CA|CONUS|Global}_{Property}_{Year}.tif</code>: water years at 30&nbsp;m, calendar years for global. Substitute the property name and year for any other file; the <a href="explore.html">View the Maps</a> page builds every link for you. Newer releases add parallel version directories and the older ones stay put, so published links keep working and you can always return to the exact data you used.</p>
-    <div class="note warn"><b>Read the documentation before quantitative work.</b> Several layers use scaling conventions &mdash; covers are percent ×100, the biomass-change record is Mg/ha ×10, fire probabilities are ×100,000 &mdash; and the global grid is the MODIS sinusoidal projection rather than EPSG:5070. <a href="data.html">Data Guide</a> lists every layer's units, and the README at each dataset root is the reference for its release.</div>
+    <div class="note warn"><b>Read the documentation before quantitative work.</b> Several layers use scaling conventions (covers are percent ×100, the biomass-change record is Mg/ha ×10, fire probabilities are ×100,000), and the global grid is the MODIS sinusoidal projection rather than EPSG:5070. <a href="data.html">Data Guide</a> lists every layer's units, and the README at each dataset root is the reference for its release.</div>
   </div></section>
 
 <!-- STREAM -->
 <section class="block" id="stream">
   <div class="wrap">
-    <h2>1 · Stream it <span class="tag">most common - no download</span></h2>
-    <p class="sec-lede">Because the files are COGs, GIS tools can read them straight from cloud storage over HTTP, transferring only the bytes needed for your current view and zoom. The URI form differs between ArcGIS Pro and the open-source / GDAL stack - both point at the same underlying file.</p>
+    <h2>1 · Stream it <span class="tag">most common · no download</span></h2>
+    <p class="sec-lede">Because the files are COGs, GIS tools can read them straight from cloud storage over HTTP, transferring only the bytes needed for your current view and zoom. The URI form differs between ArcGIS Pro and the open-source / GDAL stack; both point at the same underlying file.</p>
 
     <div class="uri-table">
       <div class="row">
@@ -382,7 +382,7 @@ source.coop/wildland-almanac/
         <div class="val">/vsicurl/https://data.source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif</div>
       </div>
     </div>
-    <p class="tight muted">On any Source file-detail page, the <b>Cloud URI</b> is the S3 form (for ArcGIS) and the <b>Source URL</b> is the HTTPS form - prepend <code>/vsicurl/</code> to the latter for GDAL-based tools.</p>
+    <p class="tight muted">On any Source file-detail page, the <b>Cloud URI</b> is the S3 form (for ArcGIS) and the <b>Source URL</b> is the HTTPS form. Prepend <code>/vsicurl/</code> to the latter for GDAL-based tools.</p>
 
     <h3 class="step">ArcGIS Pro</h3>
     <p class="tight">Add Data → From Path → paste the <code>s3://</code> URI above. The raster streams in; no download, no credentials.</p>
@@ -401,7 +401,7 @@ url = ("/vsicurl/https://data.source.coop/wildland-almanac/"
        "WildlandAlmanac_CA_Carbon_AGB_2025.tif")
 
 with rasterio.open(url) as src:
-    <span class="comment"># windowed read - only the bytes you need are fetched</span>
+    <span class="comment"># windowed read: only the bytes you need are fetched</span>
     window = src.window(*src.bounds)  <span class="comment"># or a sub-bbox</span>
     agb = src.read(1, window=window)
     print(src.crs, src.res, agb.shape)</pre>
@@ -417,7 +417,7 @@ agb <- rast(url)
 agb            <span class="comment"># prints extent, CRS (EPSG:5070), resolution</span>
 plot(agb)</pre>
 
-    <div class="note"><b>Projection and no-data.</b> The 30&nbsp;m layers are EPSG:5070 (NAD83 / CONUS Albers), co-registered to sub-pixel precision &mdash; treat each product as a single stack; California sits on the same grid as CONUS. The global layers are on the MODIS sinusoidal grid (the WKT is in each file). In release 2027.0 no-data is <code>&minus;9999</code> for every layer except the biomass guide (<code>255</code>). (In v2026.1, the fire layers stored no-data as <code>0</code>.)</div>
+    <div class="note"><b>Projection and no-data.</b> The 30&nbsp;m layers are EPSG:5070 (NAD83 / CONUS Albers), co-registered to sub-pixel precision, so each product can be treated as a single stack; California sits on the same grid as CONUS. The global layers are on the MODIS sinusoidal grid (the WKT is in each file). In release 2027.0 no-data is <code>&minus;9999</code> for every layer except the biomass guide (<code>255</code>). (In v2026.1, the fire layers stored no-data as <code>0</code>.)</div>
   </div>
 </section>
 
@@ -432,10 +432,10 @@ curl -O https://data.source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/
 <span class="comment"># Windows PowerShell</span>
 Invoke-WebRequest -Uri "https://data.source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif" -OutFile "Carbon_AGB_2025.tif"</pre>
 
-    <h3 style="margin-top:24px">Clip to an area - without downloading the whole file</h3>
-    <p class="sec-lede">You usually don't need the entire layer. Because the files are COGs, GDAL can read one straight from the cloud and write out just your area of interest, fetching only the bytes for that window over the network. This is the same partial-read mechanism the streaming section uses - here it writes a small clipped GeoTIFF to disk instead of reading into memory.</p>
+    <h3 style="margin-top:24px">Clip to an area without downloading the whole file</h3>
+    <p class="sec-lede">You usually don't need the entire layer. Because the files are COGs, GDAL can read one straight from the cloud and write out just your area of interest, fetching only the bytes for that window over the network. This is the same partial-read mechanism the streaming section uses; here it writes a small clipped GeoTIFF to disk instead of reading into memory.</p>
     <pre><span class="comment"># Clip a lat/long box (W S E N) and write a small local GeoTIFF.</span>
-<span class="comment"># GDAL reads only the tiles overlapping the box over HTTP - the source file is never fully downloaded.</span>
+<span class="comment"># GDAL reads only the tiles overlapping the box over HTTP; the source file is never fully downloaded.</span>
 gdalwarp \
   -te -120.5 37.0 -119.0 38.2 -te_srs EPSG:4326 \
   /vsicurl/https://data.source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif \
@@ -447,7 +447,7 @@ gdal_translate \
   -projwin -2000000 2000000 -1900000 1900000 \
   /vsicurl/https://data.source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif \
   Carbon_AGB_2025_clip.tif</pre>
-    <div class="note"><b>Why this matters at scale.</b> A clip fetches only the tiles overlapping your box, so pulling one county out of a multi-gigabyte CONUS layer transfers only a few megabytes. The same works for the global files: <code>-te_srs EPSG:4326</code> lets you give the box in latitude and longitude whatever the file's projection - no full download, no account. The output stays in the source projection (EPSG:5070); add <code>-t_srs EPSG:4326</code> to <code>gdalwarp</code> if you need the clip reprojected to lat/long.</div>
+    <div class="note"><b>Why this matters at scale.</b> A clip fetches only the tiles overlapping your box, so pulling one county out of a multi-gigabyte CONUS layer transfers only a few megabytes. The same works for the global files: <code>-te_srs EPSG:4326</code> lets you give the box in latitude and longitude whatever the file's projection, with no full download and no account. The output stays in the source projection (EPSG:5070); add <code>-t_srs EPSG:4326</code> to <code>gdalwarp</code> if you need the clip reprojected to lat/long.</div>
   </div>
 </section>
 
@@ -455,7 +455,7 @@ gdal_translate \
 <section class="block" id="bulk">
   <div class="wrap">
     <h2>3 · Bulk download <span class="tag">at scale · AWS CLI</span></h2>
-    <p class="sec-lede">For multiple files or whole layer directories, the AWS CLI is fastest. No AWS account or credentials are required - pass <code>--no-sign-request</code>. The CLI is available for Windows, Mac, and Linux at <a href="https://aws.amazon.com/cli/">aws.amazon.com/cli</a>.</p>
+    <p class="sec-lede">For multiple files or whole layer directories, the AWS CLI is fastest. No AWS account or credentials are required: pass <code>--no-sign-request</code>. The CLI is available for Windows, Mac, and Linux at <a href="https://aws.amazon.com/cli/">aws.amazon.com/cli</a>.</p>
     <pre><span class="comment"># one file</span>
 aws s3 cp \
   s3://us-west-2.opendata.source.coop/wildland-almanac/california/v2027.0/Carbon_AGB/WildlandAlmanac_CA_Carbon_AGB_2025.tif . \
@@ -478,7 +478,7 @@ aws s3 sync \
 <section class="block" id="lcp">
   <div class="wrap">
     <h2>Working with Fire_LCP <span class="tag">v2026.1 · assemble a landscape</span></h2>
-    <p class="sec-lede"><b>From the California v2026.1 release.</b> Release 2027.0 replaces the fuels landscape and the fire-behavior layers with new fire layers; v2026.1 stays online, so this recipe still works. The <code>Fire_LCP</code> landscape is delivered as eight single-band COGs - five that vary per year (fuel model, canopy cover, canopy height, canopy base height, canopy bulk density) and three static topographic bands (elevation, slope, aspect). Single-band delivery lets you pull any one band on its own - for example canopy height - or clip and stack all eight to build a landscape for your area of interest.</p>
+    <p class="sec-lede"><b>From the California v2026.1 release.</b> Release 2027.0 replaces the fuels landscape and the fire-behavior layers with new fire layers; v2026.1 stays online, so this recipe still works. The <code>Fire_LCP</code> landscape is delivered as eight single-band COGs: five that vary per year (fuel model, canopy cover, canopy height, canopy base height, canopy bulk density) and three static topographic bands (elevation, slope, aspect). Single-band delivery lets you pull any one band on its own (canopy height, for example) or clip and stack all eight to build a landscape for your area of interest.</p>
     <pre><span class="comment"># 1. virtually stack the 8 bands for one year, in LCP order, straight from the cloud</span>
 gdalbuildvrt -separate Fire_LCP_2020.vrt \
   /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_Elevation.tif \
@@ -492,7 +492,7 @@ gdalbuildvrt -separate Fire_LCP_2020.vrt \
 
 <span class="comment"># 2. cut your area of interest (EPSG:5070 meters: xmin ymax xmax ymin) to a local 8-band GeoTIFF</span>
 gdal_translate -projwin -2000000 2000000 -1900000 1900000 Fire_LCP_2020.vrt Fire_LCP_2020_aoi.tif</pre>
-    <div class="note"><b>Building the FlamMap landscape.</b> The result is an 8-band GeoTIFF in LCP band order. Fire-behavior models such as <a href="https://research.fs.usda.gov/firelab/projects/flammap">FlamMap</a> build their landscape (<code>.lcp</code>) from rasters like these; GDAL can also write an <code>.lcp</code> directly with <code>gdal_translate -of LCP</code>. The per-band units (canopy height and base height in decimeters, bulk density &times;100, cover in percent, FBFM40 categorical) are listed in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation.pdf">documentation PDF</a> - set them when you build the landscape.</div>
+    <div class="note"><b>Building the FlamMap landscape.</b> The result is an 8-band GeoTIFF in LCP band order. Fire-behavior models such as <a href="https://research.fs.usda.gov/firelab/projects/flammap">FlamMap</a> build their landscape (<code>.lcp</code>) from rasters like these; GDAL can also write an <code>.lcp</code> directly with <code>gdal_translate -of LCP</code>. The per-band units (canopy height and base height in decimeters, bulk density &times;100, cover in percent, FBFM40 categorical) are listed in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation.pdf">documentation PDF</a>; set them when you build the landscape.</div>
   </div>
 </section>
 

@@ -86,7 +86,7 @@ references) are fine; how a layer is computed is not. Never name a product the A
 
 ## Sources of truth
 
-The site summarises; the dataset READMEs and documentation PDFs on Source Cooperative are authoritative. **Each release has its
+The site summarizes; the dataset READMEs and documentation PDFs on Source Cooperative are authoritative. **Each release has its
 own PDF**: the current PDFs are v2026.1's and are to be renamed to say so, and new ones are written for 2027.0. When
 that happens, update the links to them on this site: the fuels-landscape note in `use.html`, the footer of the v2026.1
 benchmarking generator (`_tools/build_benchmarking.ps1`) and the hub template (`_tools/pages/benchmarking.tpl.html`). The dataset READMEs and `data.html` must stay in step: when a layer name, unit or convention changes, edit both.

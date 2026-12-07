@@ -208,11 +208,11 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-conus.html">CONUS</a> / Canopy height</div>
 <div class="eyebrow">CONUS · Canopy height</div><h1>Canopy height agrees with other height maps</h1><p class="layers">Veg_CanopyHt</p><span class="tag ok">Among the best available · <i>pattern, with three other height maps, as closely as they agree with each other</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m (California lidar)</i></span><span class="tag pend">Comparison in preparation · <i>against airborne lidar outside California</i></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>The pattern agrees with each of the three maps (R² 0.92–0.97 on all blocks), as closely as the two global maps agree with each other (0.94)</li><li>West and East agree alike</li></ul></td><td><ul><li>Levels differ by definition: this dataset reads 0.77 of UMD/GLAD 2019 and 0.50 of ETH 2020 (top height) and 0.69 of LANDFIRE (forest only)</li><li>In forest blocks agreement is looser (R² 0.78–0.91); UMD/GLAD 2019 and ETH 2020 agree with each other there at 0.83</li><li>In California, against airborne lidar, heights flatten above about 25 m (about 33 m where the lidar reads 50 m)</li></ul></td><td><ul><li>Top height or single trees: this is the mean canopy height of each 30 m cell</li></ul></td></tr></table>
-<section class="block"><div class="eyebrow">What was compared</div><p>Canopy height was compared on 7.5 km blocks with two global height maps trained on spaceborne lidar, UMD/GLAD 2019 (Potapov et al.) and ETH 2020 (Lang et al.), and with LANDFIRE canopy height (2023). All three are modelled. The two global maps estimate top height (the tallest trees) and LANDFIRE maps height classes in forest only, while this dataset maps the mean canopy height of each 30 m cell, so the levels differ by definition and the pattern is the test. Against airborne lidar, see the California page: there this dataset is second of six height maps, close to 1:1 up to about 25 m.</p>
+<section class="block"><div class="eyebrow">What was compared</div><p>Canopy height was compared on 7.5 km blocks with two global height maps trained on spaceborne lidar, UMD/GLAD 2019 (Potapov et al.) and ETH 2020 (Lang et al.), and with LANDFIRE canopy height (2023). All three are modeled. The two global maps estimate top height (the tallest trees) and LANDFIRE maps height classes in forest only, while this dataset maps the mean canopy height of each 30 m cell, so the levels differ by definition and the pattern is the test. Against airborne lidar, see the California page: there this dataset is second of six height maps, close to 1:1 up to about 25 m.</p>
 <div class="spec"><span>7.5 km blocks</span><span>All blocks and forest blocks</span><span>West and East</span></div>
 <div class="pending">A test against airborne lidar outside California (NEON plots) is next.</div>
 <figure class="fig pair"><img src="img/bench30/conus_ch.png" alt="Canopy height, this dataset beside LANDFIRE (2023), 7.5 km blocks."><p class="cap">Canopy height, this dataset beside LANDFIRE (2023), 7.5 km blocks.</p></figure>
-<div class="grid2"><div><p class="ctitle">Agreement in pattern with other height maps</p><p class="csub">R², 7.5 km blocks; grey: the two global maps with each other</p><div id="us_ch"></div></div><div><p class="ctitle">Level against each map</p><p class="csub">ratio of mean height, 7.5 km blocks</p><div id="us_ch_lev"></div></div></div>
+<div class="grid2"><div><p class="ctitle">Agreement in pattern with other height maps</p><p class="csub">R², 7.5 km blocks; gray: the two global maps with each other</p><div id="us_ch"></div></div><div><p class="ctitle">Level against each map</p><p class="csub">ratio of mean height, 7.5 km blocks</p><div id="us_ch_lev"></div></div></div>
 </section>
 <section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th></tr><tr><td>Height pattern, 7.5 km, all blocks</td><td>UMD/GLAD 2019 (Potapov et al.), a global map trained on spaceborne lidar (top height)</td><td><span class="kind ctx">Context</span></td><td>R² 0.97 (West 0.97, East 0.97); level 0.77 ×</td></tr><tr><td>Height pattern, 7.5 km, forest blocks</td><td>UMD/GLAD 2019 (Potapov et al.), a global map trained on spaceborne lidar (top height)</td><td><span class="kind ctx">Context</span></td><td>R² 0.91 (West 0.93, East 0.89)</td></tr><tr><td>Height pattern, 7.5 km, all blocks</td><td>ETH 2020 (Lang et al.), a global map trained on spaceborne lidar (top height)</td><td><span class="kind ctx">Context</span></td><td>R² 0.93 (West 0.91, East 0.95); level 0.50 ×</td></tr><tr><td>Height pattern, 7.5 km, forest blocks</td><td>ETH 2020 (Lang et al.), a global map trained on spaceborne lidar (top height)</td><td><span class="kind ctx">Context</span></td><td>R² 0.78 (West 0.80, East 0.83)</td></tr><tr><td>Height pattern, 7.5 km, all blocks</td><td>LANDFIRE canopy height 2023 (forest only)</td><td><span class="kind ctx">Context</span></td><td>R² 0.92 (West 0.89, East 0.96); level 0.69 ×</td></tr><tr><td>Height pattern, 7.5 km, forest blocks</td><td>LANDFIRE canopy height 2023 (forest only)</td><td><span class="kind ctx">Context</span></td><td>R² 0.79 (West 0.78, East 0.85)</td></tr><tr><td>The two global maps with each other, 7.5 km</td><td>UMD/GLAD 2019 and ETH 2020</td><td><span class="kind ctx">Context</span></td><td>R² 0.94 all blocks, 0.83 forest blocks; level 0.66 ×</td></tr></table></section>
 <section class="block"><div class="eyebrow">Known artifacts</div><table class="tests"><tr><th>Artifact</th><th>What was done</th></tr><tr><td>Saturation in the tallest stands (California lidar)</td><td>Documented; read heights above about 30 m as "30 m or more"</td></tr></table></section>
@@ -416,9 +416,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   }
 
   /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
-     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labeled line, as on line charts),
      ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
-     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
+     compact:bool (a group packs only the series it has, centered: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -452,7 +452,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
-      // full-width reference lines, drawn over the bars, labelled at the left
+      // full-width reference lines, drawn over the bars, labeled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
@@ -465,9 +465,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
      instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
-     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
-     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
-     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labeled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labeled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labeled above its left end. */
   function blocks(host, sp) {
     legend(host, sp.blocks);
     mount(host, sp, (holder, W) => {
@@ -504,7 +504,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
-      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      // the block levels last, over the bars; the label carries a halo in the page color so it reads across bars
       lvl.forEach(({ x1, x2, lv }) => {
         el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
         if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
@@ -617,7 +617,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
+     solid, over the data's x range, labeled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {

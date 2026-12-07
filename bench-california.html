@@ -213,7 +213,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <tr><td class="k"><a href="bench-ca-cover.html">Vegetation cover</a></td><td>RCMAP, RAP, USFS tree canopy cover; inventory plots<br><span class="kind ind">Independent</span></td><td>R² 0.84 (maps); 0.33 (plots)</td><td><span class="tag ok">Among the best available · <i>tree cover</i></span><span class="tag warn">Use with caution · <i>shrub and bare cover: the reference maps disagree with each other</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-ch.html">Canopy height</a></td><td>Airborne lidar; CTrees, Meta/WRI, UMD/GLAD 2019, ETH 2020, LANDFIRE 2023<br><span class="kind train">Training reference</span></td><td>R² 0.72 at 30 m (CTrees 0.79); 0.91 on 990 m blocks</td><td><span class="tag mid">Not the best available · <i>against airborne lidar, CTrees scores higher</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-agb.html">Biomass stock</a></td><td>GEDI spaceborne lidar; inventory plots<br><span class="kind ind">Independent</span></td><td>R² 0.82 (lidar, 1 km); 0.47 (plots)</td><td><span class="tag ok">Among the best available · <i>spatial pattern</i></span><span class="tag warn">Use with caution · <i>level in the densest stands</i></span><span class="tag warn">Use with caution · <i>not for change: see Biomass change</i></span></td></tr>
-<tr><td class="k"><a href="bench-ca-flux.html">Biomass change</a></td><td>Inventory remeasurements<br><span class="kind ind">Independent</span></td><td>annual change, undisturbed forest: gain-loss +1.34, stock difference +0.50, FIA +1.39 Mg/ha/yr; gain-loss parts: growth 0.97×, die-off 0.71×, fire and harvest 1.00× FIA</td><td><span class="tag ok">Among the best available · <i>gain-loss record: year-to-year change, with excellent time-series precision</i></span><span class="tag ok">Among the best available · <i>gain-loss record: undisturbed forest, gross growth and large losses (fire, harvest)</i></span><span class="tag bad">Exploration only · <i>stock difference: the biomass maps differenced</i></span><span class="tag warn">Use with caution · <i>natural die-off: may fall short of what is possible</i></span></td></tr>
+<tr><td class="k"><a href="bench-ca-flux.html">Biomass change</a></td><td>Inventory remeasurements<br><span class="kind ind">Independent</span></td><td>annual change, undisturbed forest: gain-loss +1.34, stock difference +0.50, FIA +1.39 Mg/ha/yr; gain-loss parts: growth 0.97×, die-off 0.71×, fire and harvest 1.00× FIA</td><td><span class="tag ok">Among the best available · <i>gain-loss record: year-to-year change, precise from year to year</i></span><span class="tag ok">Among the best available · <i>gain-loss record: undisturbed forest, gross growth and large losses (fire, harvest)</i></span><span class="tag bad">Exploration only · <i>stock difference: the biomass maps differenced</i></span><span class="tag warn">Use with caution · <i>natural die-off: may fall short of what is possible</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-dist.html">Disturbance</a></td><td>MTBS; Hansen Global Forest Change; US Disturbance Collection; LCMS<br><span class="kind ind">Independent</span></td><td>high-severity fire 95 %, low 37 %; forest loss 94 % (R² 0.76, 1.5 km); logging 81 %</td><td><span class="tag ok">Among the best available · <i>severe fire</i></span><span class="tag ok">Among the best available · <i>stand-replacing loss, against Hansen Global Forest Change</i></span><span class="tag warn">Use with caution · <i>light disturbance and small flags</i></span><span class="tag warn">Use with caution · <i>slow loss to insects and drought</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-fire.html">Fire</a></td><td>Fires held out of training; the 2026.1 fire layers; FSim (Moran et al.); Pyrologix<br><span class="kind ind">Independent</span></td><td>severity AUC 0.66 (2026.1 flame length 0.53); where fire burns 0.55 (2026.1: 0.46)</td><td><span class="tag ok">Among the best available · <i>fire severity</i></span><span class="tag mid">Not the best available · <i>where fire burns, against FSim (Moran et al.) and Pyrologix</i></span></td></tr>
 <tr><td class="k"><a href="bench-ca-water.html">Water</a></td><td>River gauges; basin water balances; Forests to Faucets 2.0, SSEBop, GLEAM, MODIS MOD16, TerraClimate<br><span class="kind ind">Independent</span></td><td>runoff R² 0.85; evapotranspiration R² 0.42 vs 0.27–0.29 for SSEBop and GLEAM</td><td><span class="tag ok">Among the best available · <i>runoff</i></span><span class="tag ok">Among the best available · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across basins, as in every map tested</i></span></td></tr>
@@ -226,19 +226,19 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <img src="img/bench30/ca_tree.png" alt="Tree cover, this dataset beside RAP (2019), 1 km."><p class="cap">Tree cover, this dataset beside RAP (2019), 1 km.</p>
 <a class="go" href="bench-ca-cover.html">The full vegetation cover benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-ch.html">Canopy height</a></h3><span class="tag mid">Not the best available · <i>against airborne lidar, CTrees scores higher</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m</i></span>
-<img src="img/bench30/ca_ch.png" alt="Canopy height, the Wildland Almanac CA (2019) beside the statewide airborne lidar canopy height model; grey: no lidar; white: land the Almanac does not map (cropland, developed land, water); 990 m blocks."><p class="cap">Canopy height, the Wildland Almanac CA (2019) beside the statewide airborne lidar canopy height model; grey: no lidar; white: land the Almanac does not map (cropland, developed land, water); 990 m blocks.</p>
+<img src="img/bench30/ca_ch.png" alt="Canopy height, the Wildland Almanac CA (2019) beside the statewide airborne lidar canopy height model; gray: no lidar; white: land the Almanac does not map (cropland, developed land, water); 990 m blocks."><p class="cap">Canopy height, the Wildland Almanac CA (2019) beside the statewide airborne lidar canopy height model; gray: no lidar; white: land the Almanac does not map (cropland, developed land, water); 990 m blocks.</p>
 <a class="go" href="bench-ca-ch.html">The full canopy height benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-agb.html">Biomass stock</a></h3><span class="tag ok">Among the best available · <i>spatial pattern</i></span><span class="tag warn">Use with caution · <i>level in the densest stands</i></span><span class="tag warn">Use with caution · <i>not for change: see Biomass change</i></span>
 <img src="img/bench30/ca_agb.png" alt="Aboveground biomass, this dataset beside GEDI L4B lidar (version 2, 2019–21), 1 km."><p class="cap">Aboveground biomass, this dataset beside GEDI L4B lidar (version 2, 2019–21), 1 km.</p>
 <a class="go" href="bench-ca-agb.html">The full biomass stock benchmark →</a></div>
-<div class="gcard"><h3><a href="bench-ca-flux.html">Biomass change</a></h3><span class="tag ok">Among the best available · <i>gain-loss record: year-to-year change, with excellent time-series precision</i></span><span class="tag ok">Among the best available · <i>gain-loss record: undisturbed forest, gross growth and large losses (fire, harvest)</i></span><span class="tag bad">Exploration only · <i>stock difference: the biomass maps differenced</i></span><span class="tag warn">Use with caution · <i>natural die-off: may fall short of what is possible</i></span>
+<div class="gcard"><h3><a href="bench-ca-flux.html">Biomass change</a></h3><span class="tag ok">Among the best available · <i>gain-loss record: year-to-year change, precise from year to year</i></span><span class="tag ok">Among the best available · <i>gain-loss record: undisturbed forest, gross growth and large losses (fire, harvest)</i></span><span class="tag bad">Exploration only · <i>stock difference: the biomass maps differenced</i></span><span class="tag warn">Use with caution · <i>natural die-off: may fall short of what is possible</i></span>
 <div><p class="ctitle">Biomass carbon gained since 2001: the two methods beside the inventory (California)</p><p class="csub">Tg C, aboveground; inventory lines over forest land, this dataset over all land</p><div id="ov_ca_flux_ts"></div></div>
 <a class="go" href="bench-ca-flux.html">The full biomass change benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-dist.html">Disturbance</a></h3><span class="tag ok">Among the best available · <i>severe fire</i></span><span class="tag ok">Among the best available · <i>stand-replacing loss, against Hansen Global Forest Change</i></span><span class="tag warn">Use with caution · <i>light disturbance and small flags</i></span><span class="tag warn">Use with caution · <i>slow loss to insects and drought</i></span>
 <img src="img/bench30/ca_dist_gfc.png" alt="Stand-replacing loss: this dataset (tree cover down 25 points or more) beside Hansen Global Forest Change, 2011–20, 1.5 km cells."><p class="cap">Stand-replacing loss: this dataset (tree cover down 25 points or more) beside Hansen Global Forest Change, 2011–20, 1.5 km cells.</p>
 <a class="go" href="bench-ca-dist.html">The full disturbance benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-fire.html">Fire</a></h3><span class="tag ok">Among the best available · <i>fire severity</i></span><span class="tag mid">Not the best available · <i>where fire burns, against FSim (Moran et al.) and Pyrologix</i></span>
-<img src="img/bench30/ca_fire_i2.png" alt="Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one colour scale. Expected 11.6 % of the mapped area, burned 20.6 %."><p class="cap">Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one colour scale. Expected 11.6 % of the mapped area, burned 20.6 %.</p>
+<img src="img/bench30/ca_fire_i2.png" alt="Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one color scale. Expected 11.6 % of the mapped area, burned 20.6 %."><p class="cap">Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells, one color scale. Expected 11.6 % of the mapped area, burned 20.6 %.</p>
 <a class="go" href="bench-ca-fire.html">The full fire benchmark →</a></div>
 <div class="gcard"><h3><a href="bench-ca-water.html">Water</a></h3><span class="tag ok">Among the best available · <i>runoff</i></span><span class="tag ok">Among the best available · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across basins, as in every map tested</i></span>
 <div><p class="ctitle">Runoff against river gauges</p><p class="csub">mm/yr, 123 basins, 1985–2025; solid line: fit; dashed: 1:1</p><div id="ov_ca_water_sc"></div></div>
@@ -249,13 +249,13 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 </div></section>
 <div class="note-box"><h3>Reading these results</h3><ul><li><b>Independent tests</b> use data the layers never saw; comparisons with a training reference only show the model learned it.</li><li><b>Scale matters.</b> Agreement on 7.5 km blocks or 1 km cells is always higher than at single plots or pixels; each test names its scale.</li><li><b>Change comes from the change layers,</b> never from differencing two biomass maps.</li><li><b>Versioned.</b> These are the benchmarks of release 2027.0; where 2026.1 reported the same test, its result is shown beside it.</li></ul></div>
 <section class="block" id="datasets"><div class="eyebrow">Datasets compared</div><h2>Every dataset these layers were compared with</h2><table class="tests refs"><tr><th>Dataset</th><th>Version used</th><th>From</th><th>Reference</th></tr>
-<tr><td class="k">Forest Inventory and Analysis</td><td>Plots and remeasurements</td><td>USDA Forest Service</td><td></td></tr>
-<tr><td class="k">U.S. greenhouse-gas inventory, forest carbon</td><td>Forest carbon totals</td><td>USDA Forest Service and U.S. EPA</td><td></td></tr>
+<tr><td class="k">Forest Inventory and Analysis</td><td>FIADB 9.5: plots and remeasurements</td><td>USDA Forest Service</td><td>FIA DataMart (FIADB) <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">link&nbsp;&#8599;</a></td></tr>
+<tr><td class="k">U.S. greenhouse-gas inventory, forest carbon</td><td>Forest carbon totals, RDS-2024-0065</td><td>USDA Forest Service and U.S. EPA</td><td>USDA Forest Service Research Data Archive RDS-2024-0065 <a href="https://doi.org/10.2737/RDS-2024-0065">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">RCMAP rangeland cover</td><td>V8, 1985–2025</td><td>USGS EROS / MRLC</td><td>Rigge et al. 2026, USGS data release <a href="https://doi.org/10.5066/P138CYEL">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">Rangeland Analysis Platform cover</td><td>v3</td><td>Rangeland Analysis Platform</td><td>Allred et al. 2021, Methods in Ecology and Evolution <a href="https://doi.org/10.1111/2041-210X.13564">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">USFS Tree Canopy Cover</td><td>Science version v2023-5</td><td>USDA Forest Service</td><td>USDA Forest Service 2025 <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">link&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">GEDI L4B gridded biomass</td><td>Version 2 (April 2019 to August 2021)</td><td>NASA GEDI mission; ORNL DAAC</td><td>Dubayah et al. 2022 <a href="https://doi.org/10.3334/ORNLDAAC/2017">doi&nbsp;&#8599;</a></td></tr>
-<tr><td class="k">California statewide airborne lidar canopy height model</td><td>30 m mean height</td><td>Airborne lidar surveys, compiled statewide</td><td></td></tr>
+<tr><td class="k">California statewide airborne lidar canopy height model</td><td>30 m mean height (surface minus terrain)</td><td>Airborne lidar surveys, compiled statewide</td><td>Compiled from statewide airborne lidar collections</td></tr>
 <tr><td class="k">CTrees canopy height</td><td>Sub-meter canopy tree height of California 2020, v1</td><td>CTrees</td><td>Wagner et al. 2024, Remote Sensing of Environment <a href="https://doi.org/10.1016/j.rse.2024.114099">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">Meta/WRI canopy height</td><td>High-resolution canopy height v1, California set</td><td>Meta and World Resources Institute</td><td>Tolan et al. 2024, Remote Sensing of Environment <a href="https://doi.org/10.1016/j.rse.2023.113888">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">UMD/GLAD global forest canopy height</td><td>2019</td><td>GLAD, University of Maryland</td><td>Potapov et al. 2021, Remote Sensing of Environment <a href="https://doi.org/10.1016/j.rse.2020.112165">doi&nbsp;&#8599;</a></td></tr>
@@ -273,7 +273,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <tr><td class="k">GLEAM evaporation</td><td>v4.2a</td><td>GLEAM team, Ghent University</td><td>Miralles et al. 2025, Scientific Data <a href="https://doi.org/10.1038/s41597-025-04610-y">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">MODIS MOD16 evapotranspiration</td><td>MOD16A3GF v061, calendar years</td><td>NASA MODIS land team; LP DAAC</td><td>Running et al. 2021 <a href="https://doi.org/10.5067/MODIS/MOD16A3GF.061">doi&nbsp;&#8599;</a></td></tr>
 <tr><td class="k">TerraClimate actual evapotranspiration</td><td>Monthly, 1985–2025</td><td>Climatology Lab (Abatzoglou et al.)</td><td>Abatzoglou et al. 2018, Scientific Data <a href="https://doi.org/10.1038/sdata.2017.191">doi&nbsp;&#8599;</a></td></tr>
-<tr><td class="k">Aerial detection surveys</td><td>2015–16</td><td>USDA Forest Service</td><td></td></tr>
+<tr><td class="k">Aerial detection surveys</td><td>2015–16, Pacific Southwest Region</td><td>USDA Forest Service</td><td>USDA Forest Service Forest Health Protection</td></tr>
 </table></section>
 </main>
 <footer class="site"><div class="wrap">The Wildland Almanac &ndash; California 30 m, release 2027.0, CC BY 4.0 &middot; <a href="https://source.coop/wildland-almanac/california">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a></div></footer>
@@ -474,9 +474,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
   }
 
   /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
-     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labelled line, as on line charts),
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labeled line, as on line charts),
      ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
-     compact:bool (a group packs only the series it has, centred: for a series that covers some groups only)} */
+     compact:bool (a group packs only the series it has, centered: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -510,7 +510,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
-      // full-width reference lines, drawn over the bars, labelled at the left
+      // full-width reference lines, drawn over the bars, labeled at the left
       (sp.refs || []).forEach(rf => {
         el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
@@ -523,9 +523,9 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
      instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
-     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labelled at the left under the line),
-     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labelled with its range. level = a solid line across
-     its block (e.g. the pooled score over the block's years), labelled above its left end. */
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labeled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labeled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labeled above its left end. */
   function blocks(host, sp) {
     legend(host, sp.blocks);
     mount(host, sp, (holder, W) => {
@@ -562,7 +562,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
         if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
           .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
       });
-      // the block levels last, over the bars; the label carries a halo in the page colour so it reads across bars
+      // the block levels last, over the bars; the label carries a halo in the page color so it reads across bars
       lvl.forEach(({ x1, x2, lv }) => {
         el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
         if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
@@ -675,7 +675,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 
   /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
      groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
-     solid, over the data's x range, labelled at its right end), square:bool (a square plot area, for scatters set side by side)} */
+     solid, over the data's x range, labeled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
     if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {

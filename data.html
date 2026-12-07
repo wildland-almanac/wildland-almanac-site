@@ -156,7 +156,7 @@
         <p>17 properties. Processed and shared for every calendar year 2003&ndash;2025. 327 files, about 250&nbsp;GB. A first global release: see <a href="#global">its notes</a>. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
       </div>
     </div>
-    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 &mdash; California for every year 1985&ndash;2025 (21 properties) and CONUS for 1990&ndash;2024 snapshots (17 properties, an older set of layer names) &mdash; remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>
+    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 (California for every year 1985&ndash;2025, 21 properties; CONUS for 1990&ndash;2024 snapshots, 17 properties under an older set of layer names) remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>
   </div>
 </section>
 
@@ -188,8 +188,8 @@
         <span class="units"><b>units</b> % ×100 (0–10,000) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
       </div>
       <div class="body">
-        Fractional cover of tree, shrub, herbaceous, and bare ground, viewed from above: a Veg_TreeFrac of 9,000 means trees cover 90% of the pixel. Lower strata hidden beneath the canopy are not counted. The four covers are mapped separately and need not sum to exactly 10,000; a small share of pixels (≤ 0.5%) fall outside 0–10,000, some at the int16 limits of ±32,767 &mdash; clip to 0–10,000 before use.
-        <div class="meta"><b>Made with:</b> machine learning on each pixel's Landsat record, modelled with <a href="https://github.com/GERSL">COLD / CCDC</a>; trained on <a href="https://rangelands.app/">RAP</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS Tree Canopy Cover</a>.</div>
+        Fractional cover of tree, shrub, herbaceous, and bare ground, viewed from above: a Veg_TreeFrac of 9,000 means trees cover 90% of the pixel. Lower strata hidden beneath the canopy are not counted. The four covers are mapped separately and need not sum to exactly 10,000; a small share of pixels (≤ 0.5%) fall outside 0–10,000, some at the int16 limits of ±32,767; clip to 0–10,000 before use.
+        <div class="meta"><b>Made with:</b> machine learning on each pixel's Landsat record, modeled with <a href="https://github.com/GERSL">COLD / CCDC</a>; trained on <a href="https://rangelands.app/">RAP</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS Tree Canopy Cover</a>.</div>
       </div>
     </div>
 
@@ -275,7 +275,7 @@
   <div class="wrap">
     <h2>Water <span class="count">6 layers</span></h2>
 
-    <div class="note"><b><code>ObservedPrecip</code> and <code>FixedPrecip</code>, and how to choose.</b> The water and die-off properties come in two forms. The <b><code>ObservedPrecip</code></b> layers use the precipitation that actually fell, and answer what conditions <i>were</i> in a particular year &mdash; these are the ones to compare against independent observations such as stream gauges. The <b><code>FixedPrecip</code></b> layers hold precipitation at a reference so that variation in space and time comes from the <i>vegetation alone</i> &mdash; these are the ones for tracking change caused by management, fire or regrowth. The reference differs by layer: <code>WaterFlux_AET_FixedPrecip</code> holds precipitation non-limiting, <code>WaterFlux_Runoff_FixedPrecip</code> holds it at the long-term mean (48-month SPI = 0), and <code>Vulner_TreeDieoff_FixedPrecip</code> holds it at a severe drought (48-month SPI = −2).</div>
+    <div class="note"><b><code>ObservedPrecip</code> and <code>FixedPrecip</code>, and how to choose.</b> The water and die-off properties come in two forms. The <b><code>ObservedPrecip</code></b> layers use the precipitation that actually fell, and answer what conditions <i>were</i> in a particular year. These are the ones to compare against independent observations such as stream gauges. The <b><code>FixedPrecip</code></b> layers hold precipitation at a reference so that variation in space and time comes from the <i>vegetation alone</i>. These are the ones for tracking change caused by management, fire or regrowth. The reference differs by layer: <code>WaterFlux_AET_FixedPrecip</code> holds precipitation non-limiting, <code>WaterFlux_Runoff_FixedPrecip</code> holds it at the long-term mean (48-month SPI = 0), and <code>Vulner_TreeDieoff_FixedPrecip</code> holds it at a severe drought (48-month SPI = −2).</div>
 
     <div class="layer">
       <div class="head">
@@ -342,7 +342,7 @@
         <span class="units"><b>units</b> annual probability ×100,000 (500 = 0.5% per year)</span>
       </div>
       <div class="body">
-        The yearly probability that the pixel burns in a large wildfire, and in a stand-replacing one. Pixels without burnable vegetation are 0. Landscapes that are mostly not burnable (farmland, towns) were not modelled and are no-data: about 4% of California's mapped area and 1.5% of CONUS's. The stand-replacing layer is no-data where tree cover is under 5%.
+        The yearly probability that the pixel burns in a large wildfire, and in a stand-replacing one. Pixels without burnable vegetation are 0. Landscapes that are mostly not burnable (farmland, towns) were not modeled and are no-data: about 4% of California's mapped area and 1.5% of CONUS's. The stand-replacing layer is no-data where tree cover is under 5%.
       </div>
     </div>
 
@@ -357,7 +357,7 @@
       </div>
     </div>
 
-    <div class="note warn"><b>Things to know about the fire layers.</b> (1) They are long-run levels, not a seasonal forecast: they carry no weather beyond climate normals, and change between years is landscape change. (2) Each past year's map comes from a model trained without that year's fires, so the California annual stack changes model between blocks of years &mdash; for burn probability between landscape years 2004–05, 2009–10, 2014–15, 2019–20 and 2023–24 (and 1994–95, 1999–2000 in the early years); for severity between 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24. Read change across a boundary as partly a change of model. (3) Burn probability targets large fires mapped by MTBS (generally 1,000 acres and up in the West, 500 in the East). (4) The late-1980s maps see a shortened fire history and run somewhat high. (5) Unlike the v2026.1 fire layers, no-data here is <code>−9999</code>, not 0.</div>
+    <div class="note warn"><b>Things to know about the fire layers.</b> (1) They are long-run levels, not a seasonal forecast: they carry no weather beyond climate normals, and change between years is landscape change. (2) Each past year's map comes from a model trained without that year's fires, so the California annual stack changes model between blocks of years: for burn probability between landscape years 2004–05, 2009–10, 2014–15, 2019–20 and 2023–24 (and 1994–95, 1999–2000 in the early years); for severity between 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24. Read change across a boundary as partly a change of model. (3) Burn probability targets large fires mapped by MTBS (generally 1,000 acres and up in the West, 500 in the East). (4) The late-1980s maps see a shortened fire history and run somewhat high. (5) Unlike the v2026.1 fire layers, no-data here is <code>−9999</code>, not 0.</div>
   </div>
 </section>
 
@@ -383,7 +383,7 @@
         <span class="units"><b>units</b> unitless index (int16) &nbsp;·&nbsp; <b>period</b> annual; precipitation at a severe drought (48-month SPI = −2)</span>
       </div>
       <div class="body">
-        <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo; &mdash; the planning layer.</b> The same index with the drought held fixed, so all variation comes from the vegetation: the layer for isolating the effect of stand density and for showing the benefit of management. It is <i>a</i> specified severe drought, not the worst possible one.
+        <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo; The planning layer.</b> The same index with the drought held fixed, so all variation comes from the vegetation: the layer for isolating the effect of stand density and for showing the benefit of management. It is <i>a</i> specified severe drought, not the worst possible one.
       </div>
     </div>
 
@@ -395,7 +395,7 @@
 <section class="theme" id="disturb">
   <div class="wrap">
     <h2>Disturbance <span class="count">2 layers</span></h2>
-    <p class="sec-lede" style="margin-bottom:8px">Tree cover and biomass lost at disturbances &mdash; fire, harvest, insects, drought and storms &mdash; detected in each pixel's Landsat record (<a href="https://github.com/GERSL">COLD</a>). Positive values are losses; pixels with no disturbance are <code>0</code>.</p>
+    <p class="sec-lede" style="margin-bottom:8px">Tree cover and biomass lost at disturbances (fire, harvest, insects, drought and storms) detected in each pixel's Landsat record (<a href="https://github.com/GERSL">COLD</a>). Positive values are losses; pixels with no disturbance are <code>0</code>.</p>
 
     <div class="layer">
       <div class="head">
@@ -403,7 +403,7 @@
         <span class="units"><b>units</b> Δ % ×100 · Δ Mg/ha ×10 (positive = loss) &nbsp;·&nbsp; <b>period</b> California: annual, 1986–2025</span>
       </div>
       <div class="body">
-        California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing can be attributed to a neighbouring year, more often the following one. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
+        California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing can be attributed to a neighboring year, more often the following one. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
       </div>
     </div>
 
@@ -423,7 +423,7 @@
 <section class="theme" id="global">
   <div class="wrap">
     <h2>Global 500&nbsp;m <span class="count">17 layers</span></h2>
-    <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Each cell's reflectance history (NASA MODIS) is modelled with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are mapped with machine learning trained on GEDI lidar and Copernicus land-cover data, and the carbon and water layers come from the Almanac's carbon and water-balance model, calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the quantities match.</p>
+    <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Each cell's reflectance history (NASA MODIS) is modeled with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are mapped with machine learning trained on GEDI lidar and Copernicus land-cover data, and the carbon and water layers come from the Almanac's carbon and water-balance model, calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the quantities match.</p>
     <table class="gl">
       <thead><tr><th>Layer</th><th>Unit (stored as)</th><th>What it is</th></tr></thead>
       <tbody>
