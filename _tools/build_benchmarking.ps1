@@ -1,6 +1,6 @@
 ﻿<#
   build_benchmarking.ps1: generate the benchmarking pages from the distilled
-  content of WildlandAlmanac_CA_QualityBenchmarks.pdf (2026-09-07).
+  content of WildlandAlmanac_CA_QualityBenchmarks_v2026.1.pdf (2026-09-07).
 
   The PDF is the AUTHORITY. This script is the only place the numbers live in
   web form; edit here and re-run rather than hand-editing the generated HTML.
@@ -149,9 +149,9 @@ Some 2027.0 layers differ from those tested here: the fire layers are new, and C
 $FOOT = @'
 <footer>
   <div class="wrap">
-    <p><b>Source.</b> These pages are generated from <i>WildlandAlmanac_CA_QualityBenchmarks.pdf</i>
+    <p><b>Source.</b> These pages are generated from <i>WildlandAlmanac_CA_QualityBenchmarks_v2026.1.pdf</i>
     (v2026.1, 7 September 2026), which is the authoritative document and contains the figures each
-    panel reference points at. <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">Download the full PDF &#8599;</a></p>
+    panel reference points at. <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks_v2026.1.pdf">Download the full PDF &#8599;</a></p>
     <p>Findings are stated as measured, including where the Almanac is weaker than an alternative.</p>
     <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
   </div>
@@ -323,7 +323,7 @@ $(Head $x.name 'bench')
     <figure class="bench">
       <img src="img/bench/$($x.slug).png" alt="$($x.name) benchmarking figure: multi-panel comparison of Wildland Almanac against reference data.">
       <figcaption>Benchmarking panels for $($x.name.ToLower()), from
-      <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks.pdf">WildlandAlmanac_CA_QualityBenchmarks.pdf</a>
+      <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_QualityBenchmarks_v2026.1.pdf">WildlandAlmanac_CA_QualityBenchmarks_v2026.1.pdf</a>
       (v2026.1). Panel letters below correspond to the panels above.</figcaption>
     </figure>
 $panelHtml

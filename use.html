@@ -521,7 +521,7 @@ gdalbuildvrt -separate Fire_LCP_2020.vrt \
 
 <span class="comment"># 2. cut your area of interest (EPSG:5070 meters: xmin ymax xmax ymin) to a local 8-band GeoTIFF</span>
 gdal_translate -projwin -2000000 2000000 -1900000 1900000 Fire_LCP_2020.vrt Fire_LCP_2020_aoi.tif</pre>
-    <div class="note"><b>Building the FlamMap landscape.</b> The result is an 8-band GeoTIFF in LCP band order. Fire-behavior models such as <a href="https://research.fs.usda.gov/firelab/projects/flammap">FlamMap</a> build their landscape (<code>.lcp</code>) from rasters like these; GDAL can also write an <code>.lcp</code> directly with <code>gdal_translate -of LCP</code>. The per-band units (canopy height and base height in decimeters, bulk density &times;100, cover in percent, FBFM40 categorical) are listed in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation.pdf">documentation PDF</a>; set them when you build the landscape.</div>
+    <div class="note"><b>Building the FlamMap landscape.</b> The result is an 8-band GeoTIFF in LCP band order. Fire-behavior models such as <a href="https://research.fs.usda.gov/firelab/projects/flammap">FlamMap</a> build their landscape (<code>.lcp</code>) from rasters like these; GDAL can also write an <code>.lcp</code> directly with <code>gdal_translate -of LCP</code>. The per-band units (canopy height and base height in decimeters, bulk density &times;100, cover in percent, FBFM40 categorical) are listed in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation_v2026.1.pdf">documentation PDF</a>; set them when you build the landscape.</div>
   </div>
 </section>
 
