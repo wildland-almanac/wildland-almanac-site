@@ -242,31 +242,6 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
   plots, stream gauges, airborne lidar, mapped fires and aerial surveys) and, where other maps of the same property exist,
   scored beside them on the same test. The results are stated as measured, including where another dataset does better.</p>
   <div class="spec"><span>Release 2027.0</span><span>California 30 m</span><span>CONUS 30 m</span><span>Global 500 m</span></div>
-  <section class="block" id="methods">
-    <div class="eyebrow">Benchmarking methods</div>
-    <h2>How each property is tested</h2>
-    <p>A record of how landscapes change is useful only if its users know how far to trust it, property by property and place by
-    place. So each layer is tested against observations made independently of it and, where other maps of the same property exist,
-    scored beside them on the same test. Where others have already built a benchmark for a property, we use it and credit its authors.
-    Where none exists yet, we propose one and describe it, so that others can run the same test on their own maps. Some properties
-    rest almost entirely on established benchmarks, some on a mix, and a few on new ones.</p>
-    <table class="tests glance methods">
-      <tr><th>Property</th><th>Established benchmarks we use</th><th>New benchmarks we use</th></tr>
-      <tr><td class="k">Vegetation cover</td><td>Field plots of the BLM Assessment, Inventory, and Monitoring program (line-point intercept); the RCMAP independent validation points (Rigge et al., USGS); comparison with RAP (Allred et al. 2021), RCMAP and USDA Forest Service Tree Canopy Cover; Forest Inventory and Analysis canopy cover</td><td>Tree-cover loss against mapped fire severity; cover change at remeasured inventory plots</td></tr>
-      <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height, compared by height class; comparison on the same pixels with CTrees, NTSG NAIP-CHM (Morford et al. 2026), Meta/WRI (Tolan et al. 2024), UMD/GLAD (Potapov et al. 2021), ETH (Lang et al. 2023) and LANDFIRE</td><td>Agreement in pattern among height maps that define height differently (top height and mean height)</td></tr>
-      <tr><td class="k">Biomass stock</td><td>Forest Inventory and Analysis plots and GEDI lidar biomass (Dubayah et al. 2022), the reference data of the CEOS biomass validation protocol (Duncanson et al. 2021); comparison with ESA CCI Biomass (Santoro and Cartus)</td><td>&nbsp;</td></tr>
-      <tr><td class="k">Biomass change</td><td>Remeasured Forest Inventory and Analysis plots; the national inventory totals of the USDA Forest Service and EPA greenhouse-gas inventory</td><td>Growth, die-off and losses scored separately; undisturbed stands by stand age; the gain-loss record beside the difference of two biomass maps</td></tr>
-      <tr><td class="k">Photosynthesis (GPP)</td><td>Eddy-covariance towers not used in calibration (AmeriFlux; ONEFlux processing, Pastorello et al. 2020); comparison with MODIS GPP (MOD17) and published global totals</td><td>&nbsp;</td></tr>
-      <tr><td class="k">Disturbance</td><td>USGS reference samples read in time series (LCMAP and Annual NLCD reference data), with area-weighted accuracy (Olofsson et al. 2014); mapped fire severity (MTBS, Eidenshink et al. 2007); comparison with Hansen Global Forest Change (Hansen et al. 2013), LCMS and the US Disturbance Collection (Qiu, Zhu et al. 2025)</td><td>Biomass lost by fire severity; flags by size against mapped events</td></tr>
-      <tr><td class="k">Fire</td><td>Mapped wildfires (MTBS); comparison with FSim burn probability (Moran et al. 2025; USDA Forest Service) and Pyrologix, including the expected-against-burned classes of Moran et al.</td><td>Burned area captured by the fifth of the land ranked highest, on fires the maps did not see, beside simple maps; severity ranked within tree-cover classes; forward, held-out and backcast years scored separately</td></tr>
-      <tr><td class="k">Water</td><td>Gauged reference basins (GAGES-II, Falcone 2011) and the Kling-Gupta efficiency (Gupta et al. 2009); river gauges on four continents (Caravan, Kratzert et al. 2023); eddy-covariance towers; comparison with OpenET (Volk et al. 2024), SSEBop, GLEAM, MODIS MOD16, TerraClimate, G-RUN and Forests to Faucets 2.0</td><td>Runoff year to year beside precipitation alone</td></tr>
-      <tr><td class="k">Die-off vulnerability</td><td>Tree mortality mapped by the USDA Forest Service Aerial Detection Survey</td><td>&nbsp;</td></tr>
-      <tr><td class="k">Soil moisture</td><td>None suits a rooting-zone store</td><td>Not yet tested</td></tr>
-      <tr><td class="k">30 m and 500 m together</td><td>&nbsp;</td><td>The same properties mapped from Landsat and from MODIS, compared layer by layer</td></tr>
-    </table>
-    <p class="small">The new benchmarks will be described in our benchmarking methods document, now in preparation.</p>
-  </section>
-
   <p>The goal is for each layer to be in the top tier of available datasets for recent years, and to keep the year-to-year precision
   that decades-long records need. So these pages test both: agreement with established products and observations in recent
   years, and change through time against remeasured inventory plots, gauged runoff year by year, and mapped fires and
@@ -281,11 +256,33 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
 
   <section class="block">
     <div class="eyebrow">Reading these pages</div>
-    <h2>One format for every property</h2>
-    <p>Each property page opens with what holds up, what to watch for and what not to use the layer for. Then come the figures,
-    the tests (each with the reference it was compared with, the kind of evidence and the scale), and the known artifacts with
-    what was done about them. Each property carries one or more readings:</p>
+    <h2>Scorecard definitions</h2>
+    <p>The cards above are the scorecards, one for each product. Each property page opens with what holds up, what to watch for
+    and what not to use the layer for. Then come the figures, the tests (each with the reference it was compared with, the kind of
+    evidence and the scale), and the known artifacts with what was done about them. On the scorecards and the property pages, each
+    property carries one or more readings:</p>
     <dl class="readdef"><dt><span class="tag ok">Top tier</span></dt><dd>scores within about 10% of the leading available datasets on the same test, and none does clearly better; the evidence cannot rank within this group</dd><dt><span class="tag ok">Agrees with observations</span></dt><dd>agrees closely with observations (inventory plots, gauges, lidar or mapped fire); no other dataset was scored on the same test</dd><dt><span class="tag ok">Consistent across products</span></dt><dd>the 500 m and 30 m products agree closely enough to be read together</dd><dt><span class="tag mid">Middle tier</span></dt><dd>usable, but another available dataset does clearly better on the same test</dd><dt><span class="tag warn">Use with caution</span></dt><dd>a specific limit to know before using the layer</dd><dt><span class="tag bad">Not recommended</span></dt><dd>fails a basic check for this use: do not use the layer for it</dd><dt><span class="tag bad">Exploration only</span></dt><dd>poor agreement; for exploration, not decisions</dd><dt><span class="tag pend">No independent test yet</span></dt><dd>compared only with other modeled maps</dd><dt><span class="tag pend">Comparison in preparation</span></dt><dd>the head-to-head with other datasets is being run</dd></dl>
+  </section>
+
+  <section class="block" id="methods">
+    <div class="eyebrow">Benchmarking methods</div>
+    <h2>How each property is tested</h2>
+    <p>A record of how landscapes change is useful only if its users know how far to trust it, property by property and place by
+    place. Where others have already built a benchmark for a property, we use it and credit its authors. Where none exists yet, we
+    propose one and describe it, so that others can run the same test on their own maps. Other maps of the same property are scored
+    beside ours on the same tests, and named on each property page.</p>
+    <table class="tests glance methods">
+      <tr><th>Property</th><th>Established benchmarks we use</th><th>New benchmarks we use</th></tr>
+      <tr><td class="k">Vegetation cover</td><td>BLM Assessment, Inventory, and Monitoring field plots; RCMAP validation points (Rigge et al., USGS)</td><td>Tree-cover loss by fire severity</td></tr>
+      <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height, by height class</td><td>Agreement in pattern among maps that define height differently</td></tr>
+      <tr><td class="k">Biomass stock</td><td>Forest Inventory and Analysis plots and GEDI lidar biomass (Dubayah et al. 2022), the references of the CEOS biomass protocol (Duncanson et al. 2021)</td><td>&nbsp;</td></tr>
+      <tr><td class="k">Biomass change</td><td>Remeasured Forest Inventory and Analysis plots</td><td>Growth, die-off, and fire and harvest losses scored separately</td></tr>
+      <tr><td class="k">Disturbance</td><td>USGS reference plots (LCMAP, Annual NLCD), area-weighted after Olofsson et al. (2014); MTBS fire severity (Eidenshink et al. 2007)</td><td>Biomass lost by fire severity</td></tr>
+      <tr><td class="k">Fire</td><td>Mapped wildfires (MTBS); the expected-against-burned comparison of Moran et al. (2025)</td><td>Burned area in the highest-ranked fifth of the land, in forward, held-out and backcast years</td></tr>
+      <tr><td class="k">Water</td><td>GAGES-II reference basins (Falcone 2011) and the Kling-Gupta efficiency (Gupta et al. 2009); Caravan gauges (Kratzert et al. 2023); AmeriFlux towers</td><td>Runoff year to year beside precipitation alone</td></tr>
+      <tr><td class="k">Die-off vulnerability</td><td>Aerial Detection Survey tree mortality (USDA Forest Service)</td><td>Mortality beside drought alone</td></tr>
+    </table>
+    <p class="small">The new benchmarks will be described in our benchmarking methods document, now in preparation.</p>
   </section>
 
   <div class="note-box">
