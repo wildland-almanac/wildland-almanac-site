@@ -246,7 +246,7 @@
       </div>
       <div class="body">
         Aboveground live biomass, mainly tree: total dry mass, not carbon (carbon is about half). The layer for biomass level and pattern. Comparison against plot inventories shows it may underestimate biomass in the highest-biomass stands.
-        <div class="meta"><b>Made with:</b> the Almanac's canopy height and cover, calibrated to <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">Forest Inventory and Analysis (FIA)</a> plots.</div>
+        <div class="meta"><b>Made with:</b> calibration to <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">Forest Inventory and Analysis (FIA)</a> plots.</div>
       </div>
     </div>
 
@@ -379,11 +379,11 @@
       </div>
       <div class="body">
         If the pixel burns: the probability that the fire is stand-replacing (relative tree-cover loss above 75%); the expected relative loss of tree cover (10,000 = total loss); and the probability of MTBS high severity. The first two are no-data where tree cover the year before is under 5%; the MTBS layer is mapped everywhere in the mask.
-        <div class="meta"><b>Made with:</b> machine learning that learns where large wildfires burned (<a href="https://www.mtbs.gov/">MTBS</a> perimeters) and how severely (MTBS severity and the Almanac's own tree-cover loss) from each year's vegetation, structure, terrain, burn history and long-term climate. Every score is on fires the models did not see.</div>
+        <div class="meta"><b>Made with:</b> machine learning from mapped large wildfires and their severity (<a href="https://www.mtbs.gov/">MTBS</a>), using each year's landscape and long-term climate. Every score is on fires the models did not see.</div>
       </div>
     </div>
 
-    <div class="note warn"><b>Things to know about the fire layers.</b> (1) They are long-run levels, not a seasonal forecast: they carry no weather beyond climate normals, and change between years is landscape change. (2) Each past year's map comes from a model trained without that year's fires, so the California annual stack changes model between blocks of years: for burn probability between landscape years 2004–05, 2009–10, 2014–15, 2019–20 and 2023–24 (and 1994–95, 1999–2000 in the early years); for severity between 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24. Read change across a boundary as partly a change of model. (3) Burn probability targets large fires mapped by MTBS (generally 1,000 acres and up in the West, 500 in the East). (4) The late-1980s maps see a shortened fire history and run somewhat high. (5) Unlike the v2026.1 fire layers, no-data here is <code>−9999</code>, not 0.</div>
+    <div class="note warn"><b>Things to know about the fire layers.</b> (1) They are long-run levels, not a seasonal forecast: they carry no weather beyond climate normals, and change between years is landscape change. (2) No year's map was made with knowledge of that year's fires. As a result, values step between some years: burn probability at landscape years 1994–95, 1999–2000, 2004–05, 2009–10, 2014–15, 2019–20 and 2023–24, and severity at 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24. Read change across those years with care. (3) Burn probability targets large fires mapped by MTBS (generally 1,000 acres and up in the West, 500 in the East). (4) The late-1980s maps see a shortened fire history and run somewhat high. (5) Unlike the v2026.1 fire layers, no-data here is <code>−9999</code>, not 0.</div>
   </div>
 </section>
 
@@ -449,7 +449,7 @@
 <section class="theme" id="global">
   <div class="wrap">
     <h2>Global 500&nbsp;m <span class="count">17 layers</span></h2>
-    <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Each cell's reflectance history (NASA MODIS) is modeled with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are mapped with machine learning trained on GEDI lidar and Copernicus land-cover data, and the carbon and water layers come from the Almanac's carbon and water-balance model, calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the quantities match.</p>
+    <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Change in each cell's MODIS record is detected with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are estimated with machine learning trained on GEDI lidar and Copernicus land-cover data, and the carbon and water layers come from a carbon and water model calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the quantities match.</p>
     <table class="gl">
       <thead><tr><th>Layer</th><th>Unit (stored as)</th><th>What it is</th></tr></thead>
       <tbody>

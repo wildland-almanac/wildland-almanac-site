@@ -67,9 +67,16 @@ def main(root):
             bad.append((p, 'not normalized: run _tools/site_common.py', 'shared'))
         if SC.FOOTLINE not in t:
             bad.append((p, 'the shared footer line (site_common.FOOTLINE) is missing', 'shared'))
+    meth = []                                  # method words (site_guard.METHOD): reported, not failed; each should be deliberate
+    for p, t in text.items():
+        v = re.sub(r'<[^>]+>', ' ', re.sub(r'<script\b.*?</script>|<style\b.*?</style>', ' ', t, flags=re.S | re.I))
+        meth += [(p, m.group(0)) for m in getattr(G, 'METHOD', re.compile('(?!)')).finditer(v)]
     for p, r, why in bad:
         print(f'  {why:16s} {p}: {r}')
     print(f'{len(pages)} pages, {n} links checked, {len(bad)} problems')
+    if meth:
+        from collections import Counter
+        print('method words (each should be deliberate): ' + ', '.join(f'{p} {w!r}' for (p, w), k in Counter(meth).items()))
     old = {p: len(re.findall(r'v?2026\.1', t)) for p, t in text.items()}
     print('pages mentioning 2026.1: ' + ', '.join(f'{p} {k}' for p, k in old.items() if k))
     return 1 if bad else 0
