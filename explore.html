@@ -269,7 +269,7 @@ const L30 = (P) => [
    {id:"Fire_SeverityTreeLoss",       nm:"Severity: tree-cover loss",            u:"fraction &times;10,000",    cm:"magma", rs:"0,10000", ds:"If it burns, the expected relative loss of tree cover."},
    {id:"Fire_SeverityMTBSHigh",       nm:"Severity: MTBS high",                  u:"probability &times;10,000", cm:"magma", rs:"0,10000", ds:"If it burns, the chance of MTBS high severity."}
  ]},
- ...(P === "ca" ? [{ name:"Tree die-off risk", desc:"California only in release 2027.0. Exposure indices, not mortality maps.", layers:[
+ ...(P === "ca" ? [{ name:"Tree die-off vulnerability", desc:"California only in release 2027.0. Exposure indices, not mortality maps.", layers:[
    {id:"Vulner_TreeDieoff_ObservedPrecip", nm:"Die-off exposure, observed drought", u:"index", cm:"OrRd", rs:"0,1500", ds:"How exposed the canopy was to drought, given the rain that fell. 1985&ndash;88 are spin-up years."},
    {id:"Vulner_TreeDieoff_FixedPrecip",    nm:"Die-off exposure, fixed drought",    u:"index", cm:"OrRd", rs:"0,3000", ds:"How exposed the canopy would be under a fixed severe drought: varies with vegetation, not weather."}
  ]}] : []),

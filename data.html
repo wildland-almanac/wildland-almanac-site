@@ -123,6 +123,12 @@
   table.gl td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
   table.gl td:first-child{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap}
   @media(max-width:640px){table.gl td:first-child{white-space:normal}}
+  /* release notes */
+  .rn h3{font-size:16px;margin:20px 0 6px}
+  .rn ul{margin:0;padding-left:20px;max-width:800px;font-size:14.5px;color:var(--ink-soft)}
+  .rn li{margin:0 0 6px}
+  .rn .rn-k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 4px}
+  .rn .bm{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -169,7 +175,7 @@
       <div class="tier" id="ca">
         <span class="status live">Current · v2027.0</span>
         <h3>California &middot; 30&nbsp;m</h3>
-        <p>26 properties, including the two tree die-off risk layers. Processed and shared for every water year 1985&ndash;2026. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
+        <p>26 properties, including the two tree die-off vulnerability layers. Processed and shared for every water year 1985&ndash;2026. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
       </div>
       <div class="tier" id="conus">
         <span class="status live">Current · v2027.0</span>
@@ -182,7 +188,7 @@
         <p>17 properties. Processed and shared for every calendar year 2003&ndash;2025. 327 files, about 250&nbsp;GB. A first global release: see <a href="#global">its notes</a>. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
       </div>
     </div>
-    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 (California for every year 1985&ndash;2025, 21 properties; CONUS for 1990&ndash;2024 snapshots, 17 properties under an older set of layer names) remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. Use one release end to end.</div>
+    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 (California for every year 1985&ndash;2025, 21 properties; CONUS for 1990&ndash;2024 snapshots, 17 properties under an older set of layer names) remains in each dataset's <code>v2026.1/</code> folder, unchanged, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. On mixing releases, see <a href="#before">Before you analyze</a>.</div>
   </div>
 </section>
 
@@ -196,9 +202,10 @@
       <a href="#carbon">Carbon (6)</a>
       <a href="#hydro">Water (6)</a>
       <a href="#fire">Fire (5)</a>
-      <a href="#dieoff">Tree die-off risk (2, California)</a>
+      <a href="#dieoff">Tree die-off vulnerability (2, California)</a>
       <a href="#disturb">Disturbance (2)</a>
       <a href="#global">Global 500 m (17)</a>
+      <a href="#release-notes">Release notes</a>
     </div>
   </div>
 </section>
@@ -216,6 +223,7 @@
       <div class="body">
         Fractional cover of tree, shrub, herbaceous, and bare ground, viewed from above: a Veg_TreeFrac of 9,000 means trees cover 90% of the pixel. Lower strata hidden beneath the canopy are not counted. The four covers are mapped separately and need not sum to exactly 10,000; a small share of pixels (≤ 0.5%) fall outside 0–10,000, some at the int16 limits of ±32,767; clip to 0–10,000 before use.
         <div class="meta"><b>Made with:</b> machine learning on each pixel's Landsat record, modeled with <a href="https://github.com/GERSL">COLD / CCDC</a>; trained on <a href="https://rangelands.app/">RAP</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS Tree Canopy Cover</a>.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-cover.html">California</a> · <a href="bench-conus-cover.html">CONUS</a> · <a href="bench-global-cover.html">Global</a></div>
       </div>
     </div>
 
@@ -227,6 +235,7 @@
       <div class="body">
         <b>Areal-mean</b> canopy height: the mean over the whole 30 m pixel, gaps and bare ground included. <b>A pixel that is half closed canopy at 20&nbsp;m and half bare ground has an areal-mean height near 10&nbsp;m.</b> This is the height for vegetation structure, biomass and change analysis. It is not a stand or top height (the global product's canopy height is a top height). A few values fall slightly below zero; treat them as zero.
         <div class="meta"><b>Made with:</b> machine learning on the Landsat record, trained on the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">airborne-lidar canopy height</a> of Allred et al. (2025).</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-ch.html">California</a> · <a href="bench-conus-ch.html">CONUS</a> · <a href="bench-global-ch.html">Global</a></div>
       </div>
     </div>
   </div>
@@ -237,7 +246,7 @@
   <div class="wrap">
     <h2>Carbon <span class="count">6 layers</span></h2>
 
-    <div class="note"><b>Two biomass layers, for two jobs.</b> <code>Carbon_AGB</code> maps each year's biomass <i>level</i> and its spatial pattern. <code>Carbon_AGBflux</code> is a biomass-<i>change</i> record that follows each pixel through time. Use <code>Carbon_AGB</code> for where biomass is, and the change record for how it changed: <b>do not difference two years of Carbon_AGB to measure change</b>. The two differ in level by design: at forest-inventory plots, the change record reads about 1.14 times the measured biomass and Carbon_AGB about 0.86 times. <code>Carbon_AGBguide</code> says which record suits a pixel and year.</div>
+    <div class="note"><b>Two biomass layers, for two jobs.</b> <code>Carbon_AGB</code> maps each year's biomass <i>level</i> and its spatial pattern. <code>Carbon_AGBflux</code> is a biomass-<i>change</i> record that follows each pixel through time. Use <code>Carbon_AGB</code> for where biomass is, and the change record for how it changed: <b>do not difference two years of Carbon_AGB to measure change</b>. The two differ in level by design: at forest-inventory plots, the change record and Carbon_AGB read about 1.14 and 0.86 times the measured biomass in CONUS, and 0.92 and 0.73 in California. <code>Carbon_AGBguide</code> says which record suits a pixel and year.</div>
 
     <div class="layer">
       <div class="head">
@@ -247,6 +256,7 @@
       <div class="body">
         Aboveground live biomass, mainly tree: total dry mass, not carbon (carbon is about half). The layer for biomass level and pattern. Comparison against plot inventories shows it may underestimate biomass in the highest-biomass stands.
         <div class="meta"><b>Made with:</b> calibration to <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">Forest Inventory and Analysis (FIA)</a> plots.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-agb.html">California</a> · <a href="bench-conus-agb.html">CONUS</a> · <a href="bench-global-agb.html">Global</a></div>
       </div>
     </div>
 
@@ -258,6 +268,7 @@
       <div class="body">
         The biomass-change record: each pixel's aboveground biomass carried forward year by year, with growth added and natural die-off and disturbance losses taken away. The layer to use for biomass change over time. Divide by 10 for Mg/ha.
         <div class="meta"><b>Made with:</b> growth and mortality informed by repeat measurements on FIA plots, and the disturbances detected in the Landsat record.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-flux.html">California</a> · <a href="bench-conus-flux.html">CONUS</a></div>
       </div>
     </div>
 
@@ -267,7 +278,8 @@
         <span class="units"><b>units</b> Mg/ha/yr ×100 &nbsp;·&nbsp; <b>period</b> annual, 1986–2026</span>
       </div>
       <div class="body">
-        The two gradual terms of the change record: gross annual growth, and annual natural die-off (background mortality, not fire or harvest). Divide by 100 for Mg/ha/yr. <code>Carbon_AGBloss</code> is not the same thing as the tree die-off <i>risk</i> layers below.
+        The two gradual terms of the change record: gross annual growth, and annual natural die-off (background mortality, not fire or harvest). Divide by 100 for Mg/ha/yr. <code>Carbon_AGBloss</code> is not the same thing as the tree die-off <i>vulnerability</i> layers below.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-flux.html">California</a> · <a href="bench-conus-flux.html">CONUS</a></div>
       </div>
     </div>
 
@@ -289,10 +301,11 @@
       <div class="body">
         Annual gross primary production, the carbon taken up by photosynthesis. The layer for productivity patterns and the climatic and vegetation controls on carbon uptake.
         <div class="meta"><b>Made with:</b> the Almanac's carbon and water-balance model, driven by the Landsat vegetation record and <a href="https://prism.oregonstate.edu/">PRISM</a> weather and calibrated against <a href="https://ameriflux.lbl.gov/">AmeriFlux</a> flux towers.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-gpp.html">California</a> · <a href="bench-conus-gpp.html">CONUS</a> · <a href="bench-global-gpp.html">Global</a></div>
       </div>
     </div>
 
-    <div class="note warn"><b>A known step in the change record.</b> <code>Carbon_AGBgrowth</code>, and with it the change record, steps up at some state lines where forest-inventory regions meet (for example Missouri–Arkansas and Ohio–Kentucky). This was corrected on 7 December 2026, when the four biomass-change layers were replaced in place; copies downloaded before then carry the step. A smaller step in natural die-off (<code>Carbon_AGBloss</code>) remains at the North&ndash;South line, so read die-off across it with care.</div>
+    <div class="note warn"><b>Corrected 7 December 2026.</b> The four biomass-change layers were replaced in place to remove a step in growth at some state lines; see the <a href="#release-notes">release notes</a>.</div>
   </div>
 </section>
 
@@ -310,6 +323,7 @@
       </div>
       <div class="body">
         Evapotranspiration if water were never limiting, given the observed vegetation. It depends on the vegetation, not on year-to-year rainfall, so its series isolates the hydrologic effect of vegetation change (management, fire, regrowth).
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-water.html">California</a> · <a href="bench-conus-water.html">CONUS</a></div>
       </div>
     </div>
 
@@ -320,6 +334,7 @@
       </div>
       <div class="body">
         Best estimate of the evapotranspiration that actually occurred, given both the vegetation and the precipitation that fell. Always ≤ the fixed-precipitation layer; equal in wet years, lower in dry ones.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-water.html">California</a> · <a href="bench-conus-water.html">CONUS</a> · <a href="bench-global-water.html">Global</a></div>
       </div>
     </div>
 
@@ -330,6 +345,7 @@
       </div>
       <div class="body">
         Best estimate of the water leaving the rooting zone each year: surface runoff plus deep drainage. Comparable with gauged streamflow over whole basins.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-water.html">California</a> · <a href="bench-conus-water.html">CONUS</a> · <a href="bench-global-water.html">Global</a></div>
       </div>
     </div>
 
@@ -360,7 +376,7 @@
 <section class="theme" id="fire">
   <div class="wrap">
     <h2>Fire <span class="count">5 layers</span></h2>
-    <p class="sec-lede" style="margin-bottom:8px">New in release 2027.0. How likely a pixel is to burn in a large wildfire, and how severe the fire is likely to be if it does. The fire layers carry their own year convention: each file is keyed to its <b>landscape year</b>, so the 2020 file is built on the 2020 landscape and gives the outlook for the 2021 fire season.</p>
+    <p class="sec-lede" style="margin-bottom:8px">New in release 2027.0. How likely a pixel is to burn in a large wildfire, and how severe the fire is likely to be if it does. The fire layers carry their own year convention: each file is keyed to its <b>landscape year</b>, so the 2020 file is built on the 2020 landscape and gives the outlook for the 2021 fire season. No-data is <code>−9999</code>, not 0 as in the v2026.1 fire layers.</p>
 
     <div class="layer">
       <div class="head">
@@ -368,7 +384,8 @@
         <span class="units"><b>units</b> annual probability ×100,000 (500 = 0.5% per year)</span>
       </div>
       <div class="body">
-        The yearly probability that the pixel burns in a large wildfire, and in a stand-replacing one. Pixels without burnable vegetation are 0. Landscapes that are mostly not burnable (farmland, towns) were not modeled and are no-data: about 4% of California's mapped area and 1.5% of CONUS's. The stand-replacing layer is no-data where tree cover is under 5%.
+        The yearly probability that the pixel burns in a large wildfire, and in a stand-replacing one. Pixels without burnable vegetation are 0. Landscapes that are mostly not burnable (farmland, towns) were not modeled and are no-data: about 4% of California's mapped area and 1.5% of CONUS's. The stand-replacing layer is no-data where tree cover is under 5%. Large fires are those mapped by MTBS: generally 1,000 acres and up in the West, 500 in the East.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></div>
       </div>
     </div>
 
@@ -380,17 +397,18 @@
       <div class="body">
         If the pixel burns: the probability that the fire is stand-replacing (relative tree-cover loss above 75%); the expected relative loss of tree cover (10,000 = total loss); and the probability of MTBS high severity. The first two are no-data where tree cover the year before is under 5%; the MTBS layer is mapped everywhere in the mask.
         <div class="meta"><b>Made with:</b> machine learning from mapped large wildfires and their severity (<a href="https://www.mtbs.gov/">MTBS</a>), using each year's landscape and long-term climate. Every score is on fires the models did not see.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></div>
       </div>
     </div>
 
-    <div class="note warn"><b>Things to know about the fire layers.</b> (1) They are long-run levels, not a seasonal forecast: they carry no weather beyond climate normals, and change between years is landscape change. (2) Values step between some years: burn probability at landscape years 1994–95, 1999–2000, 2004–05, 2009–10, 2014–15, 2019–20 and 2023–24, and severity at 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24. Read change across those years with care. (3) Burn probability targets large fires mapped by MTBS (generally 1,000 acres and up in the West, 500 in the East). (4) The late-1980s maps see a shortened fire history and run somewhat high. (5) Unlike the v2026.1 fire layers, no-data here is <code>−9999</code>, not 0.</div>
+    <div class="note warn"><b>Long-run levels, not a forecast.</b> The fire layers carry no weather beyond climate normals, so change between years is landscape change. Steps between some years and the other known issues are in the <a href="#release-notes">release notes</a>.</div>
   </div>
 </section>
 
 <!-- DIEOFF -->
 <section class="theme" id="dieoff">
   <div class="wrap">
-    <h2>Tree die-off risk <span class="count">2 layers · California</span></h2>
+    <h2>Tree die-off vulnerability <span class="count">2 layers · California</span></h2>
     <p class="sec-lede" style="margin-bottom:8px">Posted for California, every year 1985&ndash;2026. Not posted for CONUS in 2027.0.</p>
 
     <div class="layer">
@@ -400,6 +418,7 @@
       </div>
       <div class="body">
         <b>&ldquo;How exposed was this canopy to drought, given the rain that fell?&rdquo;</b> An index of the tree canopy's drought exposure: taller, denser canopies under larger multi-year water deficits score higher. It varies with both vegetation and recent drought. Read it as a relative index; the units are not interpretable in physical terms.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-dieoff.html">California</a></div>
       </div>
     </div>
 
@@ -410,6 +429,7 @@
       </div>
       <div class="body">
         <b>&ldquo;How exposed is this stand if a severe drought arrives?&rdquo;</b> The same index with the drought held fixed, so all variation comes from the vegetation: a way to explore how stand density changes exposure. It is <i>a</i> specified severe drought, not the worst possible one.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-dieoff.html">California</a></div>
       </div>
     </div>
 
@@ -430,6 +450,7 @@
       </div>
       <div class="body">
         California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing can land in a neighboring year: a fire late in the summer falls in the water year that ends that September, which other maps may label a year later, and harvests are often dated a year early: against USGS reference plots read in time series, about half of the harvests found fall in the water year before the one in which they occurred. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-dist.html">California</a></div>
       </div>
     </div>
 
@@ -440,6 +461,7 @@
       </div>
       <div class="body">
         CONUS: the same losses summed over each period between snapshots; the file year is the period's last year (<code>…_cumulative_2010.tif</code> covers 2001–2010). The sums are signed, so a pixel that lost and regained cover within a period nets some of it out. Repeated disturbance (e.g. two harvests) adds up.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-conus-dist.html">CONUS</a></div>
       </div>
     </div>
   </div>
@@ -451,28 +473,28 @@
     <h2>Global 500&nbsp;m <span class="count">17 layers</span></h2>
     <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Change in each cell's MODIS record is detected with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are estimated with machine learning trained on GEDI lidar and Copernicus land-cover data, and the carbon and water layers come from a carbon and water model calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the quantities match.</p>
     <table class="gl">
-      <thead><tr><th>Layer</th><th>Unit (stored as)</th><th>What it is</th></tr></thead>
+      <thead><tr><th>Layer</th><th>Unit (stored as)</th><th>What it is</th><th>Benchmarks</th></tr></thead>
       <tbody>
-        <tr><td>Veg_TreeFrac · ShrubFrac · HerbFrac · BareFrac</td><td>% (% ×100)</td><td>share of the cell covered by trees, shrubs, herbaceous vegetation and bare ground; mapped separately, each clipped to 0–100%</td></tr>
-        <tr><td>Veg_CanopyHt</td><td>m (cm)</td><td>canopy <b>top</b> height: about 5&nbsp;m above the 30&nbsp;m areal mean over the U.S.</td></tr>
-        <tr><td>Carbon_AGB</td><td>Mg/ha</td><td>live aboveground biomass, dry mass</td></tr>
-        <tr><td>Disturbance_Occurrence</td><td>% (0 or 10,000)</td><td>where an abrupt disturbance was detected that year, 2003–2025</td></tr>
-        <tr><td>Disturbance_TreeFrac · Disturbance_AGB</td><td>pp (×100) · Mg/ha (×10)</td><td>tree cover and biomass lost at the disturbance, 2004–2025 (positive = loss)</td></tr>
-        <tr><td>Disturbance_*_cumulative</td><td>as above</td><td>the same, summed over 2004–2010, 2011–2020 and 2021–2025 (files 2010, 2020, 2025)</td></tr>
-        <tr><td>Carbon_GPP</td><td>g C/m²/yr</td><td>gross primary production</td></tr>
-        <tr><td>WaterFlux_AET_ObservedPrecip · _FixedPrecip</td><td>mm/yr</td><td>evapotranspiration that occurred, and if water were never limiting</td></tr>
-        <tr><td>WaterFlux_Runoff</td><td>mm/yr</td><td>water leaving the rooting zone (runoff plus deep drainage)</td></tr>
-        <tr><td>WaterFlux_Soilmoisture</td><td>mm</td><td>rooting-zone water, 12-month mean</td></tr>
-        <tr><td>WaterFlux_MaxDSD</td><td>mm</td><td>largest dry-season drawdown of rooting-zone water: one static map</td></tr>
+        <tr><td>Veg_TreeFrac · ShrubFrac · HerbFrac · BareFrac</td><td>% (% ×100)</td><td>share of the cell covered by trees, shrubs, herbaceous vegetation and bare ground; mapped separately, each clipped to 0–100%</td><td><a href="bench-global-cover.html">Global</a></td></tr>
+        <tr><td>Veg_CanopyHt</td><td>m (cm)</td><td>canopy <b>top</b> height: about 5&nbsp;m above the 30&nbsp;m areal mean over the U.S.</td><td><a href="bench-global-ch.html">Global</a></td></tr>
+        <tr><td>Carbon_AGB</td><td>Mg/ha</td><td>live aboveground biomass, dry mass</td><td><a href="bench-global-agb.html">Global</a></td></tr>
+        <tr><td>Disturbance_Occurrence</td><td>% (0 or 10,000)</td><td>where an abrupt disturbance was detected that year, 2003–2025</td><td><a href="bench-global-dist.html">Global</a></td></tr>
+        <tr><td>Disturbance_TreeFrac · Disturbance_AGB</td><td>pp (×100) · Mg/ha (×10)</td><td>tree cover and biomass lost at the disturbance, 2004–2025 (positive = loss)</td><td><a href="bench-global-dist.html">Global</a></td></tr>
+        <tr><td>Disturbance_*_cumulative</td><td>as above</td><td>the same, summed over 2004–2010, 2011–2020 and 2021–2025 (files 2010, 2020, 2025)</td><td><a href="bench-global-dist.html">Global</a></td></tr>
+        <tr><td>Carbon_GPP</td><td>g C/m²/yr</td><td>gross primary production</td><td><a href="bench-global-gpp.html">Global</a></td></tr>
+        <tr><td>WaterFlux_AET_ObservedPrecip · _FixedPrecip</td><td>mm/yr</td><td>evapotranspiration that occurred, and if water were never limiting</td><td><a href="bench-global-water.html">Global</a></td></tr>
+        <tr><td>WaterFlux_Runoff</td><td>mm/yr</td><td>water leaving the rooting zone (runoff plus deep drainage)</td><td><a href="bench-global-water.html">Global</a></td></tr>
+        <tr><td>WaterFlux_Soilmoisture</td><td>mm</td><td>rooting-zone water, 12-month mean</td><td>none yet</td></tr>
+        <tr><td>WaterFlux_MaxDSD</td><td>mm</td><td>largest dry-season drawdown of rooting-zone water: one static map</td><td>none yet</td></tr>
       </tbody>
     </table>
-    <div class="note warn"><b>A first global release: read these before relying on it.</b> (1) <b>2024 and 2025 are provisional</b>: the MODIS satellites are drifting in orbit and their near-infrared signal brightens from 2024, so biomass and productivity rise faster than is plausible at the end of the record. (2) <b>Biomass change is under-estimated</b>: the focus of this release is level, and on undisturbed U.S. inventory plots Carbon_AGB gains about a fifth of the measured growth; use it for change with caution. (3) North of 51.6°&nbsp;N, where GEDI collects no data, height and biomass are extrapolated. (4) Most detected disturbance area is in cells under 10% tree cover (rainfall and cropping swings); combine Disturbance_Occurrence with tree cover or a loss layer to isolate forest disturbance. (5) Every layer is a calendar year, where the 30&nbsp;m products use water years.</div>
+    <div class="note warn"><b>A first global release.</b> 2024 and 2025 are provisional, and biomass change is under-estimated; these and the other known issues are in the <a href="#release-notes">release notes</a>.</div>
     <div class="note"><b>Grid and mask.</b> Each file covers the whole MODIS grid (43,200 × 86,400 cells of 463.3&nbsp;m, MODIS sinusoidal projection on a sphere; no EPSG code, the WKT is in every file). Vegetation and disturbance layers exclude cells that are mostly cropland, permanent water, snow or ocean (Copernicus LC100, 2019) and cells north of 80°&nbsp;N; carbon and water layers exclude only water and ocean. No-data is <code>−9999</code>.</div>
   </div>
 </section>
 
 <!-- usage cautions -->
-<section class="block">
+<section class="block" id="before">
   <div class="wrap">
     <h2>Before you analyze</h2>
     <div class="note"><b>Check the benchmarks.</b> The <a href="benchmarking.html">Benchmarking</a> pages set out, layer by layer, what each was compared against and how well it agreed. For release 2027.0 they cover all three products: California and CONUS at 30&nbsp;m, and the world at 500&nbsp;m. Some layers are better constrained than others, and the differences matter for what you can ask of them.</div>
@@ -483,15 +505,71 @@
   </div>
 </section>
 
+<!-- release notes: what was posted, what was corrected and the known issues, in one dated place -->
+<section class="block rn" id="release-notes">
+  <div class="wrap">
+    <h2>Release notes</h2>
+    <!-- status statement: owner's text to come -->
+    <p class="sec-lede">What was posted, what has been corrected since, and the known issues, in one place. Each item links to the benchmark page for its layers.</p>
+
+    <h3>Posted</h3>
+    <ul>
+      <li><b>December 2026, California and CONUS 30&nbsp;m.</b> Release 2027.0, water years 1985&ndash;2026; water year 2026 is provisional.</li>
+      <li><b>Global 500&nbsp;m.</b> Release 2027.0, calendar years 2003&ndash;2025, a first global release; 2024 and 2025 are provisional.</li>
+      <li><b>Earlier.</b> Release v2026.1 stays online, unchanged, in each 30&nbsp;m dataset's <code>v2026.1/</code> folder, with its own documentation.</li>
+    </ul>
+
+    <h3>Corrections</h3>
+    <ul>
+      <li><b>7 December 2026, burn probability.</b> The California and CONUS burn-probability files (<code>Fire_BurnProb</code> and <code>Fire_BurnProbStandReplacing</code>) were replaced in place to remove a blocky texture; copies downloaded before then carry it. <span class="bm">Benchmarks: <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></span></li>
+      <li><b>7 December 2026, biomass change.</b> The four California and CONUS biomass-change layers (<code>Carbon_AGBflux</code>, <code>Carbon_AGBgrowth</code>, <code>Carbon_AGBloss</code> and <code>Carbon_AGBguide</code>) were replaced in place to remove a step in growth where the forest inventory's regions meet (for example Missouri&ndash;Arkansas and Ohio&ndash;Kentucky); copies downloaded before then carry the step. The benchmark scores were computed on the files as first posted; the correction changes them by 0.02&nbsp;Mg/ha/yr or less. The <a href="shows-conus.html#s3">CONUS findings page</a> notes where its figures come from the files as first posted. <span class="bm">Benchmarks: <a href="bench-ca-flux.html">California</a> · <a href="bench-conus-flux.html">CONUS</a></span></li>
+    </ul>
+
+    <h3>Known issues</h3>
+    <p class="rn-k">California and CONUS, 30&nbsp;m</p>
+    <ul>
+      <li>Natural die-off (<code>Carbon_AGBloss</code>) still steps, by less, at the North&ndash;South forest-inventory line; read die-off across it with care. <span class="bm">Benchmark: <a href="bench-conus-flux.html">CONUS</a></span></li>
+      <li>In California, natural die-off reads about 0.7 of the forest inventory's; under review. <span class="bm">Benchmark: <a href="bench-ca-flux.html">California</a></span></li>
+      <li>Fire values step between some landscape years: burn probability at 1994&ndash;95, 1999&ndash;2000, 2004&ndash;05, 2009&ndash;10, 2014&ndash;15, 2019&ndash;20 and 2023&ndash;24, and severity at 2011&ndash;12, 2014&ndash;15, 2017&ndash;18, 2020&ndash;21 and 2023&ndash;24; read change across them with care. <span class="bm">Benchmarks: <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></span></li>
+      <li>The late-1980s fire maps see a shortened fire history and run somewhat high. <span class="bm">Benchmarks: <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></span></li>
+      <li>California burn probability implies about half the area burned in large fires: MTBS recorded 1.9 times as much (2.4 times in 2021&ndash;24). Scale it before reading it as an annual probability. <span class="bm">Benchmark: <a href="bench-ca-fire.html">California</a></span></li>
+      <li>Inside California, the California and CONUS burn-probability files differ by a uniform factor in the years both carry (+0.9% in 2000, &minus;2.3% in 2010 and 2020). <span class="bm">Benchmark: <a href="bench-ca-fire.html">California</a></span></li>
+      <li>Tree cover changes more from 1985 to 1986, the first year of the record, than between later years; start change analyses in 1986. <span class="bm">Benchmark: <a href="bench-ca-cover.html">California</a></span></li>
+      <li>A few cover values fall outside 0&ndash;100%, clustered in wetland landscapes; clip before use. <span class="bm">Benchmarks: <a href="bench-ca-cover.html">California</a> · <a href="bench-conus-cover.html">CONUS</a></span></li>
+      <li>Herbaceous cover changes along a north&ndash;south line near 96&ndash;97°&nbsp;W; to be fixed in the next release. <span class="bm">Benchmark: <a href="bench-conus-cover.html">CONUS</a></span></li>
+      <li>Lakes whose level changed (the Great Salt Lake, Goose Lake, Owens Lake) can show spurious change along their shores, including tree cover in wet years. <span class="bm">Benchmark: <a href="bench-conus-cover.html">CONUS</a></span></li>
+      <li>Biomass saturates in the densest forests: read the highest values (about 300&nbsp;Mg/ha) as a lower bound. <span class="bm">Benchmarks: <a href="bench-ca-agb.html">California</a> · <a href="bench-conus-agb.html">CONUS</a></span></li>
+      <li>Canopy height saturates in the tallest stands: read heights above about 30&nbsp;m as &ldquo;30&nbsp;m or more&rdquo;. <span class="bm">Benchmarks: <a href="bench-ca-ch.html">California</a> · <a href="bench-conus-ch.html">CONUS</a></span></li>
+      <li>Disturbance is dated by water year, so a late-summer fire falls in the water year that ends that September; about half of harvests are dated a year early. <span class="bm">Benchmark: <a href="bench-ca-dist.html">California</a></span></li>
+      <li>The CONUS disturbance sums are net within each period, so gross loss from them is a lower bound. <span class="bm">Benchmark: <a href="bench-conus-dist.html">CONUS</a></span></li>
+      <li>Year-to-year differences in photosynthesis show stripes along Landsat paths; sum over areas before reading single-year changes. <span class="bm">Benchmarks: <a href="bench-ca-gpp.html">California</a> · <a href="bench-conus-gpp.html">CONUS</a></span></li>
+      <li>The CONUS water layers carry small steps (about 1%) at a few tile boundaries. <span class="bm">Benchmark: <a href="bench-conus-water.html">CONUS</a></span></li>
+      <li>Tree die-off vulnerability has shown little skill at ranking where trees died in 2015&ndash;16; use it for relative exposure. <span class="bm">Benchmark: <a href="bench-ca-dieoff.html">California</a></span></li>
+      <li>Under review: in the West, bare cover rises 0.7 percentage points a decade over 2003&ndash;2025, while RAP bare ground plus litter falls 0.9. <span class="bm">Benchmark: <a href="bench-conus-cover.html">CONUS</a>; noted on the <a href="shows-conus.html#s3">CONUS findings page</a></span></li>
+      <li>Under review: the slow decline in tree cover across the Arizona and New Mexico woodlands. <span class="bm">Benchmark: <a href="bench-conus-cover.html">CONUS</a>; noted on the <a href="shows-conus.html#s3">CONUS findings page</a></span></li>
+      <li>Under review: much of the northern Plains loss falls in 1986&ndash;90, around the 1988 drought, and may be drought browning read as loss. <span class="bm">Benchmark: <a href="bench-conus-dist.html">CONUS</a>; noted on the <a href="shows-conus.html#s4">CONUS findings page</a></span></li>
+    </ul>
+    <p class="rn-k">Global, 500&nbsp;m</p>
+    <ul>
+      <li>2024 and 2025 are provisional: the MODIS satellites drift in orbit and their near-infrared signal brightens, so biomass and productivity rise faster than is plausible at the end of the record. Read change after 2022 with caution. <span class="bm">Benchmarks: <a href="bench-global-agb.html">Biomass</a> · <a href="bench-global-cover.html">Vegetation cover</a> · <a href="bench-global-gpp.html">Photosynthesis</a></span></li>
+      <li>Biomass change is under-estimated: on undisturbed U.S. inventory plots <code>Carbon_AGB</code> gains about a fifth of the measured growth. <span class="bm">Benchmark: <a href="bench-global-agb.html">Biomass</a></span></li>
+      <li>North of 51.6°&nbsp;N, where GEDI collects no data, height and biomass are extrapolated. <span class="bm">Benchmarks: <a href="bench-global-ch.html">Canopy height</a> · <a href="bench-global-agb.html">Biomass</a></span></li>
+      <li>Most detected disturbance area is in cells under 10% tree cover (rainfall and cropping swings); combine <code>Disturbance_Occurrence</code> with tree cover or a loss layer to isolate forest disturbance. <span class="bm">Benchmark: <a href="bench-global-dist.html">Disturbance</a></span></li>
+      <li>Disturbance detections in 2024&ndash;25 change as more data arrive. <span class="bm">Benchmark: <a href="bench-global-dist.html">Disturbance</a></span></li>
+      <li>Soil moisture drifts over the record and is not benchmarked; do not use it for trends. <span class="bm">See: <a href="bench-global-water.html">Water benchmark</a></span></li>
+    </ul>
+  </div>
+</section>
+
 <!-- license + citation -->
 <section class="block" id="license">
   <div class="wrap">
     <h2>License &amp; citation</h2>
     <p class="sec-lede">Released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Free to use, share, and adapt with attribution. The data are offered as is, without technical support; reports of errors and notes on how the data are used are welcome on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a> and shape future releases.</p>
     <div class="note warn"><b>University of California disclaimer.</b> The University of California ("UC") makes these materials available pursuant to the following disclaimers: the materials are offered "as is"; user assumes any and all risks, of any kind or amount, of using these materials; user shall use the materials only in accordance with law; user releases, waives, discharges and promises not to sue UC, its directors, officers, employees or agents, from liability from any and all claims, including the negligence of UC, resulting in personal injury (including death), accidents or illnesses, property loss, as well as any and all loss of business and/or profit in connection with user's use of the materials; and user shall indemnify and hold UC harmless from any and all claims, actions, suits, procedures, costs, expenses, damages, and liabilities, including attorney's fees, arising out of user's use of the materials and shall reimburse UC for any such incurred expenses, fees or costs. Use of these materials implies user consent to these terms.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Release 2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Release 2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Release 2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
   </div>
 </section>
 

@@ -187,6 +187,7 @@ a.card-link.soon { border-style: dashed; }
 .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px}
 .theme-grid .finding h3 .n,.sec-n{display:inline-block;min-width:1.6em;margin-right:.25em;font-variant-numeric:tabular-nums;opacity:.6}
 .theme-grid .finding a.go{font-size:13px;text-decoration:none;opacity:.75}
+.theme-grid .finding p.graded{font-size:13px;color:var(--muted);margin:6px 0 0}
 .issue{font-size:13px;opacity:.8;margin-top:6px}
 .camaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
 @media(max-width:620px){.camaps{grid-template-columns:minmax(0,1fr)}}
@@ -207,7 +208,7 @@ a.card-link.soon { border-style: dashed; }
   <h1>What the 30 m data show: California</h1>
   <p class="lede">The Wildland Almanac – California: a 30 m, Landsat-derived annual time series of California's wildland ecosystem properties
   across forests, shrublands and grasslands. GeoTIFFs for every water year from 1985 to 2026 are publicly shared. Twenty-six properties span
-  six themes: vegetation cover and structure, carbon, water, fire, past disturbance and drought vulnerability. Created using a unified
+  six themes: vegetation cover and structure, carbon, water, fire, past disturbance and tree die-off vulnerability. Created using a unified
   methodology that emphasizes temporal and cross-property consistency, to track change, explore tradeoffs, and support decision-making and
   scientific discovery. Cloud-Optimized GeoTIFFs. CC BY 4.0.</p>
   <div class="spec"><span>California · 30 m</span><span>Landsat</span><span>Release 2027.0</span><span>Files: every water year, 1985–2026</span></div>
@@ -241,24 +242,30 @@ a.card-link.soon { border-style: dashed; }
     <div class="theme-grid">
       <div class="finding"><h3><span class="n">1</span>The maps follow the state's biogeography and its rainfall</h3><p>Biomass, photosynthesis and runoff
         peak in the wet north coast and the Sierra Nevada and fall away into the Central Valley's grasslands and the southeastern deserts.</p>
-        <a class="go" href="#s1">The maps ↓</a></div>
+        <a class="go" href="#s1">The maps ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-ca-agb.html">Biomass stock</a> · <a href="bench-ca-gpp.html">Photosynthesis</a> · <a href="bench-ca-water.html">Water</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">2</span>The layers agree</h3><p>Across 480 m cells, biomass tracks tree cover (r <span data-v="rTA"></span>),
         and photosynthesis tracks evapotranspiration (r <span data-v="rGE"></span>) and falls where bare ground rises (r <span data-v="rBG"></span>),
-        though each layer is mapped separately.</p><a class="go" href="#s2">Carbon and water ↓</a></div>
+        though each layer is mapped separately.</p><a class="go" href="#s2">Carbon and water ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-ca-cover.html">Vegetation cover</a> · <a href="bench-ca-agb.html">Biomass stock</a> · <a href="bench-ca-gpp.html">Photosynthesis</a> · <a href="bench-ca-water.html">Water</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">3</span>Water follows the weather</h3><p>Runoff swung from <span data-v="roMin"></span> km³ in
         <span data-v="roMinY"></span> to <span data-v="roMax"></span> km³ in <span data-v="roMaxY"></span>; photosynthesis moved far less, from
-        <span data-v="gppMin"></span> to <span data-v="gppMax"></span> Tg C a year.</p><a class="go" href="#s2">Carbon and water ↓</a></div>
+        <span data-v="gppMin"></span> to <span data-v="gppMax"></span> Tg C a year.</p><a class="go" href="#s2">Carbon and water ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-ca-water.html">Water</a> · <a href="bench-ca-gpp.html">Photosynthesis</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">4</span>Fire reshaped the vegetation</h3><p>Tree canopy fell by <span data-v="treePct"></span>
         (<span data-v="dTree"></span> Mha) from 1986 to 2025, while bare ground, grass and shrub gained. <span data-v="lossFire"></span> of the canopy lost
         at disturbances was inside mapped fire perimeters; 2020 and 2021 alone lost <span data-v="ca2021"></span> kha.</p>
-        <a class="go" href="#s3">Vegetation change ↓</a></div>
+        <a class="go" href="#s3">Vegetation change ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-ca-cover.html">Vegetation cover</a> · <a href="bench-ca-dist.html">Disturbance</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">5</span>California's forests turned from a biomass sink to a source</h3><p>Biomass grew by
         <span data-v="net8611"></span> Tg a year from 1986 to 2011 and has fallen by <span data-v="net1225"></span> Tg a year since, through the 2012–15
         drought's die-off (peak <span data-v="dieMaxY"></span>) and the 2020–21 fires (<span data-v="net2021"></span> Tg a year).</p>
-        <a class="go" href="#s4">Biomass ↓</a></div>
+        <a class="go" href="#s4">Biomass ↓</a>
+        <p class="graded">How this layer is graded: <a href="bench-ca-flux.html">Biomass change benchmark&nbsp;→</a></p></div>
       <div class="finding"><h3><span class="n">6</span>Where fire burns is predictable, even if the year is not</h3><p>The fifth of the land rated most
         likely to burn held 55% of the area burned in fires the maps never saw, against 38% for simple benchmark maps.</p>
-        <a class="go" href="#s5">Fire ↓</a></div>
+        <a class="go" href="#s5">Fire ↓</a>
+        <p class="graded">How this layer is graded: <a href="bench-ca-fire.html">Fire benchmark&nbsp;→</a></p></div>
     </div>
   </section>
 

@@ -2,11 +2,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What the 30 m Data Show: CONUS</title>
 <!--site-meta-->
-<meta name="description" content="The Wildland Almanac – CONUS: a 30 m, Landsat-derived time series of conterminous-U.S. wildland ecosystem properties across forests, shrublands and grasslands. GeoTIFFs for water years 1990, 2000…">
+<meta name="description" content="The Wildland Almanac – CONUS: a 30 m, Landsat-derived time series of contiguous-U.S. wildland ecosystem properties across forests, shrublands and grasslands. GeoTIFFs for water years 1990, 2000…">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Wildland Almanac">
 <meta property="og:title" content="What the 30 m Data Show: CONUS">
-<meta property="og:description" content="The Wildland Almanac – CONUS: a 30 m, Landsat-derived time series of conterminous-U.S. wildland ecosystem properties across forests, shrublands and grasslands. GeoTIFFs for water years 1990, 2000…">
+<meta property="og:description" content="The Wildland Almanac – CONUS: a 30 m, Landsat-derived time series of contiguous-U.S. wildland ecosystem properties across forests, shrublands and grasslands. GeoTIFFs for water years 1990, 2000…">
 <meta property="og:url" content="https://wildlandalmanac.org/shows-conus.html">
 <meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -187,6 +187,7 @@ a.card-link.soon { border-style: dashed; }
 .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px}
 .theme-grid .finding h3 .n,.regcards .finding h3 .n,.sec-n{display:inline-block;min-width:1.6em;margin-right:.25em;font-variant-numeric:tabular-nums;opacity:.6}
 .theme-grid .finding a.go{font-size:13px;text-decoration:none;opacity:.75}
+.theme-grid .finding p.graded{font-size:13px;color:var(--muted);margin:6px 0 0}
 .issue{font-size:13px;opacity:.8;margin-top:6px}
 .annomap{position:relative}
 .annomap .anno{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
@@ -220,7 +221,7 @@ a.card-link.soon { border-style: dashed; }
 <main class="wrap">
   <div class="crumbs"><a href="index.html">Home</a> / <a href="shows.html">What It Shows</a> / Contiguous U.S.</div>
   <h1>What the 30 m data show: the contiguous U.S.</h1>
-  <p class="lede">The Wildland Almanac – CONUS: a 30 m, Landsat-derived time series of conterminous-U.S. wildland ecosystem properties across
+  <p class="lede">The Wildland Almanac – CONUS: a 30 m, Landsat-derived time series of contiguous-U.S. wildland ecosystem properties across
   forests, shrublands and grasslands. GeoTIFFs for water years 1990, 2000, 2010, 2020, 2025 and 2026 are publicly shared. Twenty-four
   properties span five themes: vegetation cover and structure, carbon, water, fire, and past disturbance; disturbance is summed over the
   period between snapshots. Created using a unified methodology that emphasizes temporal and cross-property consistency, to track change,
@@ -257,34 +258,42 @@ a.card-link.soon { border-style: dashed; }
       <div class="finding"><h3><span class="n">1</span>The maps follow the continent's biogeography</h3><p>Biomass, photosynthesis and runoff peak where
         rain is plentiful, in the Pacific Northwest (<span data-v="pnwDen"></span> Mg/ha of biomass) and across the eastern forests, and thin out
         across the dry interior. The West holds <span data-v="westLand"></span> of the mapped land but <span data-v="agbWest"></span> of the biomass.</p>
-        <a class="go" href="#s1">The maps ↓</a></div>
+        <a class="go" href="#s1">The maps ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-agb.html">Biomass stock</a> · <a href="bench-conus-gpp.html">Photosynthesis</a> · <a href="bench-conus-water.html">Water</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">2</span>The layers agree, and water follows the weather</h3><p>Across 7.5 km blocks biomass tracks tree
         cover (r <span data-v="rTA"></span>), and photosynthesis tracks evapotranspiration (r <span data-v="rGE"></span>) and falls where bare ground
         rises (r <span data-v="rBG"></span>), though each layer is mapped separately. Runoff swings with wet and dry years, from
         <span data-v="roMin"></span> km³ in <span data-v="roMinY"></span> to <span data-v="roMax"></span> in <span data-v="roMaxY"></span>.</p>
-        <a class="go" href="#s2">Carbon and water ↓</a></div>
+        <a class="go" href="#s2">Carbon and water ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-cover.html">Vegetation cover</a> · <a href="bench-conus-agb.html">Biomass stock</a> · <a href="bench-conus-gpp.html">Photosynthesis</a> · <a href="bench-conus-water.html">Water</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">3</span>Biomass rose while the tree canopy held</h3><p>Aboveground biomass grew by
         <span data-v="agbInc"></span> Pg (<span data-v="agbIncPct"></span>) from 1986 to 2025, while the tree canopy area changed by
         <span data-v="dTree"></span> Mha (<span data-v="dTreePct"></span>): forests grew denser more than they spread.</p>
-        <a class="go" href="#s3">Biomass and cover ↓</a></div>
+        <a class="go" href="#s3">Biomass and cover ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-flux.html">Biomass change</a> · <a href="bench-conus-cover.html">Vegetation cover</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">4</span>Disturbance picked up, and where fire burns is predictable</h3><p>Canopy lost to fires, harvests
         and other severe disturbances rose from <span data-v="loss90s"></span> Mha a year in 1991–2000 to <span data-v="loss10s"></span> in 2011–2020.
         Fire took <span data-v="westFire"></span> of the West's loss; harvest dominates in the Southeast. The large-fire chances map where fires burn,
         even if not the year.</p>
-        <a class="go" href="#s4">Disturbance and fire ↓</a></div>
+        <a class="go" href="#s4">Disturbance and fire ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-dist.html">Disturbance</a> · <a href="bench-conus-fire.html">Fire</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">5</span>The West: fewer trees, more fire</h3><p>The West's tree canopy fell by <span data-v="wTree"></span>
         (<span data-v="wTreeMha"></span> Mha) from 1986 to 2025 and its biomass by <span data-v="wAgb"></span>. It carries
         <span data-v="fireWest"></span> of the expected large-fire area.</p><p class="issue" id="iss_west"></p>
-        <a class="go" href="#s5">The regions ↓</a></div>
+        <a class="go" href="#s5">The regions ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-cover.html">Vegetation cover</a> · <a href="bench-conus-flux.html">Biomass change</a> · <a href="bench-conus-fire.html">Fire</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">6</span>The Plains and Midwest: trees move into grassland</h3><p>Tree canopy grew by
         <span data-v="pmTree"></span> (<span data-v="pmTreeMha"></span> Mha), herbaceous cover fell by <span data-v="pmHerbMha"></span> Mha, and
-        biomass rose by <span data-v="pmAgb"></span>.</p><a class="go" href="#s5">The regions ↓</a></div>
+        biomass rose by <span data-v="pmAgb"></span>.</p><a class="go" href="#s5">The regions ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-cover.html">Vegetation cover</a> · <a href="bench-conus-flux.html">Biomass change</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">7</span>The Southeast: cut, regrow, repeat</h3><p>The Southeast loses the most canopy to disturbance,
         <span data-v="seLoss"></span> Mha a year, mostly outside fire perimeters, yet its canopy area held (<span data-v="seTree"></span>) and its
-        biomass rose by <span data-v="seAgb"></span>, <span data-v="seShare"></span> of the national gain.</p><a class="go" href="#s5">The regions ↓</a></div>
+        biomass rose by <span data-v="seAgb"></span>, <span data-v="seShare"></span> of the national gain.</p><a class="go" href="#s5">The regions ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-dist.html">Disturbance</a> · <a href="bench-conus-flux.html">Biomass change</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">8</span>The Northeast: steady forests, growing denser</h3><p>The Northeast's canopy area barely moved
         (<span data-v="neTree"></span>) and it loses little to disturbance, but its biomass rose by <span data-v="neAgb"></span>.</p>
-        <a class="go" href="#s5">The regions ↓</a></div>
+        <a class="go" href="#s5">The regions ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-conus-cover.html">Vegetation cover</a> · <a href="bench-conus-flux.html">Biomass change</a> benchmarks&nbsp;→</p></div>
     </div>
   </section>
 

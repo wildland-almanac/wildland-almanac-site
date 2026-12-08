@@ -383,6 +383,7 @@ source.coop/wildland-almanac/
 │       │   └── … (1990, 2000, 2010, 2020, 2025, 2026)
 │       └── … (24 properties)
 └── global/                             <span class="comment"># the world, 500 m</span>
+    ├── README.md
     └── v2027.0/
         ├── Carbon_AGB/
         │   └── WildlandAlmanac_Global_Carbon_AGB_{2003…2025}.tif
@@ -500,28 +501,6 @@ aws s3 sync \
   s3://us-west-2.opendata.source.coop/wildland-almanac/california/v2027.0/ \
   ./wildland-almanac-ca-v2027.0/ --no-sign-request</pre>
     <div class="note"><b>A note on scale.</b> Release 2027.0 is large: California about 670&nbsp;GB (26 properties × 42 years), CONUS about 1.5&nbsp;TB (24 properties × 6 years) and global about 250&nbsp;GB. For most uses, streaming a windowed read is faster and lighter than bulk download. Reach for the CLI when you genuinely need whole layers offline.</div>
-  </div>
-</section>
-
-<!-- FIRE_LCP ASSEMBLY -->
-<section class="block" id="lcp">
-  <div class="wrap">
-    <h2>Working with Fire_LCP <span class="tag">v2026.1 · assemble a landscape</span></h2>
-    <p class="sec-lede"><b>From the California v2026.1 release.</b> Release 2027.0 replaces the fuels landscape and the fire-behavior layers with new fire layers; v2026.1 stays online, so this recipe still works. The <code>Fire_LCP</code> landscape is delivered as eight single-band COGs: five that vary per year (fuel model, canopy cover, canopy height, canopy base height, canopy bulk density) and three static topographic bands (elevation, slope, aspect). Single-band delivery lets you pull any one band on its own (canopy height, for example) or clip and stack all eight to build a landscape for your area of interest.</p>
-    <pre><span class="comment"># 1. virtually stack the 8 bands for one year, in LCP order, straight from the cloud</span>
-gdalbuildvrt -separate Fire_LCP_2020.vrt \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_Elevation.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_Slope.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_Aspect.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_FBFM40_2020.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_CC_2020.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_CH_2020.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_CBH_2020.tif \
-  /vsicurl/https://data.source.coop/wildland-almanac/california/v2026.1/Fire_LCP/WildlandAlmanac_CA_Fire_LCP_CBD_2020.tif
-
-<span class="comment"># 2. cut your area of interest (EPSG:5070 meters: xmin ymax xmax ymin) to a local 8-band GeoTIFF</span>
-gdal_translate -projwin -2000000 2000000 -1900000 1900000 Fire_LCP_2020.vrt Fire_LCP_2020_aoi.tif</pre>
-    <div class="note"><b>Building the FlamMap landscape.</b> The result is an 8-band GeoTIFF in LCP band order. Fire-behavior models such as <a href="https://research.fs.usda.gov/firelab/projects/flammap">FlamMap</a> build their landscape (<code>.lcp</code>) from rasters like these; GDAL can also write an <code>.lcp</code> directly with <code>gdal_translate -of LCP</code>. The per-band units (canopy height and base height in decimeters, bulk density &times;100, cover in percent, FBFM40 categorical) are listed in the <a href="https://data.source.coop/wildland-almanac/california/WildlandAlmanac_CA_Documentation_v2026.1.pdf">documentation PDF</a>; set them when you build the landscape.</div>
   </div>
 </section>
 

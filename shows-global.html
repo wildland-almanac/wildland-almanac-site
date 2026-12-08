@@ -16,7 +16,7 @@
   --paper: #fbfaf7; --card: #ffffff; --ink: #1f2421; --ink2: #4a524c; --muted: #767d77; --rule: #e3e1da; --rule2: #d2cfc6;
   --accent: #2f5d3a; --accentsoft: #e8efe6; --link: #1a4f78; --warn: #7a5200; --warnbg: #fbf2df; --mock: #7a3b9a; --mockbg: #f4ecf8;
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cover: #2f7a3f; --loss: #c2502a; --teal: #21706d; --olive: #66791f; --blue: #2a78d6;
-  --prov: rgba(150, 120, 60, 0.10); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
+  --prov: rgba(150, 120, 60, 0.10); --shade: rgba(150, 120, 60, 0.20); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
   --dneg: #2a78d6; --dmid: #f0efec; --dpos: #e34948; --band: rgba(47, 93, 58, 0.10);
   --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -24,13 +24,13 @@
   --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
   --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
-  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --prov: rgba(229, 184, 102, 0.09); --shade: rgba(229, 184, 102, 0.16); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
   --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); } }
 :root[data-theme="dark"] {
   --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
   --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
-  --prov: rgba(229, 184, 102, 0.09); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --prov: rgba(229, 184, 102, 0.09); --shade: rgba(229, 184, 102, 0.16); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
   --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); }
 
 * { box-sizing: border-box; }
@@ -41,7 +41,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .mockbar { background: var(--mockbg); color: var(--mock); font: 600 12.5px/1.4 var(--mono); letter-spacing: .02em; border-bottom: 1px solid var(--rule); }
 .mockbar .wrap { padding-block: 7px; }
 header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
-header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px; }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px;
+  justify-content: space-between;
+}
 .brand { font: 700 19px/1.2 var(--serif); color: var(--ink); text-decoration: none; }
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; }
 nav.site a { color: var(--ink2); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
@@ -97,6 +99,8 @@ figure.map { margin: 18px 0 6px; }
 .chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
 .chart .hit { fill: transparent; cursor: crosshair; }
 .chart .prov { fill: var(--prov); }
+.chart .shade { fill: var(--shade); }
+.csub .swatch { display: inline-block; width: 12px; height: 9px; background: var(--shade); vertical-align: 0; margin-right: 4px; }
 .chart .provlab { font: 10.5px var(--mono); fill: var(--warn); }
 .chart .bar, .chart .seg { stroke: var(--paper); stroke-width: 1; }
 .chart .bar.on, .chart .seg.on { filter: brightness(1.12); }
@@ -183,6 +187,7 @@ a.card-link.soon { border-style: dashed; }
 .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px}
 .theme-grid .finding h3 .n,.sec-n{display:inline-block;min-width:1.6em;margin-right:.25em;font-variant-numeric:tabular-nums;opacity:.6}
 .theme-grid .finding a.go{font-size:13px;text-decoration:none;opacity:.75}
+.theme-grid .finding p.graded{font-size:13px;color:var(--muted);margin:6px 0 0}
 .issue{font-size:13px;opacity:.8;margin-top:6px}
 .sub-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:18px 0 6px}
 .annomap{position:relative}
@@ -219,7 +224,7 @@ a.card-link.soon { border-style: dashed; }
   <h1>What the global data show, 2003–2025</h1>
   <p class="lede">Twenty-three years of the world's vegetation at 500 m: where tree cover grew and shrank, where biomass sits, where
   forests were cleared or burned, and how much water the land cycles each year.</p>
-  <div class="spec"><span>Global · 500 m</span><span>MODIS</span><span>Release v2027.0</span><span>Calendar years 2003–2025</span></div>
+  <div class="spec"><span>Global · 500 m</span><span>MODIS</span><span>Release 2027.0</span><span>Calendar years 2003–2025</span></div>
 
   <div class="tiles">
     <div class="tile"><div class="k">Aboveground biomass</div><div class="v"><span data-v="agb20"></span><small>Pg</small></div>
@@ -241,7 +246,7 @@ a.card-link.soon { border-style: dashed; }
     <img class="mapimg lt" src="img/shows/global/agb_2020_light.png" alt="Map of aboveground biomass in 2020, highest in the Amazon, the Congo basin and Southeast Asia, low across the deserts">
     <img class="mapimg dk" src="img/shows/global/agb_2020_dark.png" alt="Map of aboveground biomass in 2020 (dark theme)">
     <div class="scale" data-scale="teal" data-lo="0" data-hi="300 Mg/ha" data-unit="dry mass · gray: not mapped (cropland, water, ice)"></div>
-    <p class="srcline">Wildland Almanac – Global 500 m, v2027.0 · ~9 km block means · Equal Earth projection</p>
+    <p class="srcline">Wildland Almanac – Global 500 m, release 2027.0 · ~9 km block means · Equal Earth projection</p>
   </figure>
 
   <section class="block">
@@ -251,31 +256,39 @@ a.card-link.soon { border-style: dashed; }
     <div class="theme-grid">
       <div class="finding"><h3><span class="n">1</span>The maps follow the climate</h3><p>Biomass, photosynthesis and evapotranspiration peak in the wet
         tropics and thin out toward the deserts and the cold north. The tropics hold <span data-v="tropShare"></span> of the world's aboveground
-        biomass, South America alone <span data-v="saShare"></span>.</p><a class="go" href="#s1">The maps ↓</a></div>
+        biomass, South America alone <span data-v="saShare"></span>.</p><a class="go" href="#s1">The maps ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-global-agb.html">Biomass</a> · <a href="bench-global-gpp.html">Photosynthesis</a> · <a href="bench-global-water.html">Water</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">2</span>The global totals line up with earlier estimates</h3><p>Evapotranspiration
         (<span data-v="aet"></span> thousand km³ a year) and forest biomass sit inside the published ranges; photosynthesis is about
         <span data-v="gppVs"></span> above a widely used estimate, and runoff a little below river discharge, on a smaller footprint.</p>
-        <a class="go" href="#s2">The comparison ↓</a></div>
+        <a class="go" href="#s2">The comparison ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-global-water.html">Water</a> · <a href="bench-global-gpp.html">Photosynthesis</a> · <a href="bench-global-agb.html">Biomass</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">3</span>The world's tree cover grew, and its bare ground shrank</h3><p>Tree cover rose by
         <span data-v="dTreeAbs"></span> Mha and bare ground fell by <span data-v="dBare"></span> Mha between 2003–05 and 2021–23, mostly bare ground
-        turning to grass and grass to trees. The places are well established; part of the size is sensor drift.</p><a class="go" href="#s3">Cover change ↓</a></div>
+        turning to grass and grass to trees. The places are well established; part of the size is sensor drift.</p><a class="go" href="#s3">Cover change ↓</a>
+        <p class="graded">How this layer is graded: <a href="bench-global-cover.html">Vegetation cover benchmark&nbsp;→</a></p></div>
       <div class="finding"><h3><span class="n">4</span>Losses are clear; gains in biomass are harder to see</h3><p>At least
         <span data-v="cumLoss"></span> Mha of tree canopy was lost to clearing, fire and storms from 2004 to 2025. Biomass rose by
-        <span data-v="agbPct"></span>, likely an underestimate.</p><a class="go" href="#s4">Disturbance and biomass ↓</a></div>
+        <span data-v="agbPct"></span>, likely an underestimate.</p><a class="go" href="#s4">Disturbance and biomass ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-global-dist.html">Disturbance</a> · <a href="bench-global-agb.html">Biomass</a> benchmarks&nbsp;→</p></div>
     </div>
     <p class="sub-eyebrow">Region by region</p>
     <div class="theme-grid">
       <div class="finding"><h3><span class="n">5</span>Asia led the gain</h3><p>Asia (excluding Russia) added <span data-v="asiaTree"></span> Mha
         of tree cover, the most of any region: southern China (<span data-v="chinaPp"></span> points) and central India.</p>
-        <a class="go" href="#s5">Tree hot spots ↓</a></div>
+        <a class="go" href="#s5">Tree hot spots ↓</a>
+        <p class="graded">How this layer is graded: <a href="bench-global-cover.html">Vegetation cover benchmark&nbsp;→</a></p></div>
       <div class="finding"><h3><span class="n">6</span>South America lost trees; Africa both ways</h3><p>South America is the only region where
         tree cover fell (<span data-v="saTree"></span> Mha), along the Amazon arc and in the Gran Chaco. In Africa, savanna north of the Congo
-        forest gained trees while the miombo woodlands lost them.</p><a class="go" href="#s5">Tree hot spots ↓</a></div>
+        forest gained trees while the miombo woodlands lost them.</p><a class="go" href="#s5">Tree hot spots ↓</a>
+        <p class="graded">How this layer is graded: <a href="bench-global-cover.html">Vegetation cover benchmark&nbsp;→</a></p></div>
       <div class="finding"><h3><span class="n">7</span>The boreal north grew greener, with fire scars</h3><p>Tree cover rose across eastern Siberia,
-        western Canada and European Russia, broken by large burns such as Yakutia's 2019–21 fires.</p><a class="go" href="#s5">Tree hot spots ↓</a></div>
+        western Canada and European Russia, broken by large burns such as Yakutia's 2019–21 fires.</p><a class="go" href="#s5">Tree hot spots ↓</a>
+        <p class="graded">How these layers are graded: <a href="bench-global-cover.html">Vegetation cover</a> · <a href="bench-global-dist.html">Disturbance</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">8</span>Drylands moved, mostly greener</h3><p>Bare ground fell along the southern Sahara edge
         (<span data-v="sahelPp"></span> points), in the Indus basin (<span data-v="indusPp"></span>) and on the Loess Plateau, and rose in the Kazakh
-        steppe and Central Asian deserts (<span data-v="kazPp"></span>). Part of the desert greening is sensor drift.</p><a class="go" href="#s8">Dryland hot spots ↓</a></div>
+        steppe and Central Asian deserts (<span data-v="kazPp"></span>). Part of the desert greening is sensor drift.</p><a class="go" href="#s8">Dryland hot spots ↓</a>
+        <p class="graded">How this layer is graded: <a href="bench-global-cover.html">Vegetation cover benchmark&nbsp;→</a></p></div>
     </div>
   </section>
 
@@ -397,7 +410,7 @@ a.card-link.soon { border-style: dashed; }
 </main>
 <footer class="site"><div class="wrap"><p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p></div></footer>
 
-<script>/* Small SVG chart kit for the Wildland Almanac global mock-ups. No libraries. Colors come from CSS custom properties
+<script>/* Small SVG chart kit for the Wildland Almanac pages. No libraries. Colors come from CSS custom properties
    (style="stroke:var(--s1)"), so a theme switch needs no re-render. Every chart gets a hover tooltip and a
    "Show the numbers" table. Charts re-render on resize to keep text at its real size. */
 (function () {
@@ -470,7 +483,9 @@ a.card-link.soon { border-style: dashed; }
   function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; }
 
   /* line chart: {x:[years], series:[{name, values, color}], fmt, yLabel, prov:[y0,y1], zero:bool, yDomain:[lo,hi], h, labels:bool,
-     dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px]}; x may be uneven */
+     dots:bool (mark every point: snapshot years), xticks:[years to label], xticksNarrow:[fewer, under 300 px],
+     xName (the x axis in the tooltip and the data table, when x is not years),
+     shade:{spans:[[y0,y1], ...], label} (shaded year spans, e.g. droughts; the label tags those years in the tooltip)}; x may be uneven */
   function line(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
@@ -488,6 +503,10 @@ a.card-link.soon { border-style: dashed; }
         el('rect', { x: a, y: m.t, width: Math.min(b, W - m.r + 6) - a, height: H - m.t - m.b, class: 'prov' }, svg);
         txt(svg, Math.min(b, W - m.r + 6), m.t - 7, 'provisional', 'provlab', 'end');
       }
+      if (sp.shade) sp.shade.spans.forEach(s => {
+        const a = X(Math.max(s[0] - 0.5, x0)), b = X(Math.min(s[1] + 0.5, x1));
+        el('rect', { x: a, y: m.t, width: Math.max(1, b - a), height: H - m.t - m.b, class: 'shade' }, svg);
+      });
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const step = W < 460 ? 5 : (W < 700 ? 4 : 2);
       if (sp.xticks) (W < 300 && sp.xticksNarrow ? sp.xticksNarrow : sp.xticks).forEach(v => txt(svg, X(v), H - 8, String(v), 'ax', 'middle'));
@@ -519,13 +538,14 @@ a.card-link.soon { border-style: dashed; }
         xs.forEach((v, k) => { if (Math.abs(X(v) - px) < Math.abs(X(xs[i]) - px)) i = k; });
         cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
         sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
-        const pv = sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '';
-        showTip('<b>' + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
+        const pv = (sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '')
+          + (sp.shade && sp.shade.label && sp.shade.spans.some(s => xs[i] >= s[0] && xs[i] <= s[1]) ? ' <em>' + esc(sp.shade.label) + '</em>' : '');
+        showTip('<b>' + (sp.xName ? esc(sp.xName) + ' ' : '') + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
       };
       hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
       hit.addEventListener('pointerleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
     });
-    table(host, ['Year', ...sp.series.map(s => s.name)], sp.x.map((y, i) => [y, ...sp.series.map(s => sp.fmt(s.values[i]))]));
+    table(host, [sp.xName || 'Year', ...sp.series.map(s => s.name)], sp.x.map((y, i) => [y, ...sp.series.map(s => sp.fmt(s.values[i]))]));
   }
 
   /* horizontal bars: {items:[{label, value, note}], fmt, color, zero:bool} sorted by caller */
@@ -586,23 +606,31 @@ a.card-link.soon { border-style: dashed; }
     table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
   }
 
-  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, ref:{value,label}} */
+  /* grouped vertical bars: {groups:[label], series:[{name, values, color}], fmt, yMax, h,
+     ref:[{group, value}] (a short line inside one group), refs:[{value, label}] (a full-width labeled line, as on line charts),
+     ticks:[group labels to show] (e.g. round years when the groups are years; default: thin by width),
+     compact:bool (a group packs only the series it has, centered: for a series that covers some groups only)} */
   function group(host, sp) {
     legend(host, sp.series);
     mount(host, sp, (holder, W) => {
       const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
-      const hi = sp.yMax || Math.max(...sp.series.flatMap(s => s.values)), ny = nice(0, hi, 4);
+      // negative values (e.g. a net loss) draw below the zero line
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
       const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
       const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       const every = gw < 46 ? Math.ceil(46 / gw) : 1;   // thin the labels when groups are narrow
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
       sp.groups.forEach((g, gi) => {
-        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, gi % every === 0 ? g : '', 'cat', 'middle');
-        if (every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
         sp.series.forEach((s, k) => {
           const v = s.values[gi]; if (v == null) return;
-          const x = cx - n * bw / 2 + k * bw + 1, r = el('rect', { x, y: Y(v), width: bw - 2, height: Y(0) - Y(v), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
           const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
           const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
           hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
@@ -615,8 +643,68 @@ a.card-link.soon { border-style: dashed; }
           el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
         });
       }
+      // full-width reference lines, drawn over the bars, labeled at the left
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
     });
     table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  /* blocks of bars on one axis, one block per dataset, each block its own run of years (so each dataset's level reads at a glance
+     instead of two series interleaved year by year): {blocks:[{name, color, x:[labels], values, level:{value, label}}], fmt, yMax, h,
+     gap (empty slots between blocks, default 2), refs:[{value, label}] (full-width dashed line, labeled at the left under the line),
+     ticks:[x labels to show in long blocks]}. A block of 4 or fewer bars is labeled with its range. level = a solid line across
+     its block (e.g. the pooled score over the block's years), labeled above its left end. */
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        // the label sits at the left, just under the line (not beside the last dataset on the right), with a halo
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      // the block levels last, over the bars; the label carries a halo in the page color so it reads across bars
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
   }
 
   /* ranges against a shared axis: {rows:[{label, lo, hi, note, hl}], fmt, unit} — a bar where lo < hi, a dot where lo == hi;
@@ -625,9 +713,12 @@ a.card-link.soon { border-style: dashed; }
     mount(host, sp, (holder, W) => {
       const rowH = 28, m = { l: Math.min(190, W * 0.4), r: 18, t: 6, b: 24 }, H = m.t + m.b + rowH * sp.rows.length;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'ranges' }, holder);
-      const vals = sp.rows.flatMap(r => [r.lo, r.hi]), ny = nice(sp.min != null ? sp.min : Math.min(...vals), Math.max(...vals), 4);
+      // sp.ref (optional): a reference value drawn as a vertical line (e.g. 1 for a ratio, 0.5 for an AUC)
+      const vals = sp.rows.flatMap(r => [r.lo, r.hi]).concat(sp.ref != null ? [sp.ref] : []);
+      const ny = nice(sp.min != null ? sp.min : Math.min(...vals), sp.max != null ? sp.max : Math.max(...vals), 4);
       const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
       ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: 'grid' }, svg); txt(svg, X(t), H - 7, sp.fmt(t, true), 'ax', 'middle'); });
+      if (sp.ref != null) el('line', { x1: X(sp.ref), x2: X(sp.ref), y1: m.t, y2: H - m.b, class: 'refl' }, svg);
       const ours = sp.rows.find(r => r.hl);
       if (ours) el('rect', { x: X(ours.lo), y: m.t, width: Math.max(2, X(ours.hi) - X(ours.lo)), height: H - m.t - m.b, class: 'band' }, svg);
       sp.rows.forEach((r, i) => {
@@ -715,22 +806,34 @@ a.card-link.soon { border-style: dashed; }
       sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
   }
 
-  /* scatter with a 1:1 line: {points:[[x, y, label]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max} */
+  /* scatter with a 1:1 line: {points:[[x, y, label, group]], xLabel, yLabel, fmt, color, h, oneToOne:bool, max,
+     groups:[{name, color}] (optional: p[3] indexes it; a legend is drawn), fit:{slope, icpt, label} (optional: the fitted line,
+     solid, over the data's x range, labeled at its right end), square:bool (a square plot area, for scatters set side by side)} */
   function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
     mount(host, sp, (holder, W) => {
-      const H = sp.h || Math.min(340, Math.max(220, W * 0.75)), m = { l: 52, r: 14, t: 12, b: 40 };
+      const H = sp.h || (sp.square ? Math.min(520, Math.max(220, W - 14)) : Math.min(340, Math.max(220, W * 0.75))), m = { l: 52, r: 14, t: 12, b: 40 };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
       // one scale for both axes (a 1:1 comparison) unless xMax / yMax give each axis its own (two different quantities)
       const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
-      const ny = nice(0, sp.yMax || mx, 4), nx = sp.xMax ? nice(0, sp.xMax, 4) : ny, fx = sp.fmtX || sp.fmt;
+      // xMin (optional) extends the x axis below 0, for a reference that can go negative (e.g. precipitation minus streamflow)
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
       const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
       ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
       nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
       txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
       const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
       if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
-      const g = el('g', { style: 'fill:' + (sp.color || 'var(--s1)') + ';fill-opacity:.45' }, svg);
-      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, g));
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
       const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
       const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
       const mv = ev => {
@@ -775,7 +878,7 @@ a.card-link.soon { border-style: dashed; }
     table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
   }
 
-  window.WAC = { line, hbar, stack, group, range, tiles, diverge, scatter, flows };
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
 })();
 </script>
 <script>

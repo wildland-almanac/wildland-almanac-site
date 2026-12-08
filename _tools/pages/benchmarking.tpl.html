@@ -48,11 +48,12 @@
     <p class="small">Each grade links to its property's page, which opens with the tests, the cautions and what not to use the layer
     for; point at a grade to see what it rests on.</p>
 <!--SCORECARD-->
-<!--WHOLE-->
     <p>The grades are as much for us as for users. They show where to improve the Almanac: each Middle tier and Not recommended grade
-    is a target for the next release, and the record is reprocessed and benchmarked again each time. We hope others will run the
-    same tests on their own datasets; the references are public, and each test is described on its property page. Benchmarks run in
-    parallel across many datasets are how the field moves forward.</p>
+    is a target for the next release, and the record is reprocessed and benchmarked again each time. We chose, ran and graded these
+    tests ourselves, and independent checks are welcome. We hope others will run the same tests on their own datasets; the references
+    are public, and each test is described on its property page. Benchmarks run in parallel across many datasets are how the field
+    moves forward.</p>
+<!--WHOLE-->
   </section>
 
   <div class="prodcards">
@@ -71,6 +72,17 @@
       dry year where it should show) against the year-to-year noise where nothing happened. The noise sets the smallest change the
       record can tell apart from noise, and slow drift, steps at Landsat sensor changes and wet-year or dry-year swings in stable
       places are scored as noise</dd>
+      <dt id="precision"><b>Precision where nothing happened</b></dt><dd>the test behind each property's "Precision where nothing
+      happened" row. In California: 38,981 forest and 55,402 rangeland pixels at 30 m with no recorded fire (CAL FIRE FRAP, MTBS),
+      forest loss (Hansen Global Forest Change) or tree mortality (USDA Forest Service aerial surveys) at any time, at least 90 m from
+      any such record, 1986 to 2025. Worldwide: 500 m cells on 26 MODIS tiles across six continents with no forest loss in Hansen
+      Global Forest Change (2001 to 2025) and no MODIS or VIIRS burned area (2000 to 2025), 52,000 forest and 52,000 open cells,
+      2003 to 2025. The noise floor is the smallest change at a pixel, over one year or over ten, that stands out from 95 % of the
+      changes there; signal to noise divides the change after a severe burn or forest loss by the year-to-year spread there. This
+      dataset reports water years (October to September), the other datasets calendar years</dd>
+      <dt><b>Properties and themes</b></dt><dd>the benchmarks grade seven properties (vegetation cover, canopy height, biomass,
+      disturbance, fire, water and tree die-off vulnerability); the Data Guide groups the same layers into six themes, the folders of
+      the release</dd>
     </dl>
     <p>Land-model benchmarking already scores place-to-place pattern and year-to-year variation separately (the International Land
     Model Benchmarking system, ILAMB; Collier et al. 2018), and scores models beside simple baselines (Best et al. 2015). These pages
@@ -102,9 +114,9 @@
   <div class="note-box">
     <h3>Versions and corrections</h3>
     <ul>
-      <li>These pages describe release 2027.0 as corrected on 7 December 2026, when the burn-probability and biomass-change files
-        were replaced in place. The biomass-change scores were computed on the files as first posted; the correction changes them
-        by 0.02 Mg/ha/yr or less.</li>
+      <li>These pages describe release 2027.0 as corrected on 7 December 2026; the corrections and known issues are listed, with
+        their dates, in the Data Guide's <a href="data.html#release-notes">release notes</a>. The biomass-change scores were computed
+        on the files as first posted; the correction changes them by 0.02 Mg/ha/yr or less.</li>
       <li>Where release v2026.1 reported the same test, its result is shown beside the 2027.0 one.</li>
       <li>Photosynthesis (GPP) is tested at flux towers and against other estimates on its own pages (<!--GPPLINKS-->); it is not
         graded on the scorecard.</li>
