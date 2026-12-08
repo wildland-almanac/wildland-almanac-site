@@ -188,6 +188,23 @@ a.card-link.soon { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
+.gr2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;align-items:baseline;margin:4px 0 6px}
+.gr2 .gl{font:600 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gr2 .tag{margin:0;justify-self:start}
+.scorewrap{overflow-x:auto;margin:12px 0 4px}
+table.score{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;table-layout:fixed}table.score col.p{width:11.5em}
+table.score th,table.score td{padding:6px 7px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.score thead th{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.score thead tr:first-child th{font-size:12.5px;color:var(--ink2);border-bottom:none;padding-bottom:0}
+table.score thead tr:first-child th a{text-decoration:none}
+table.score .g0{border-left:2px solid var(--rule2);padding-left:10px}
+table.score td.k{font-weight:600;white-space:nowrap}
+table.score td a{text-decoration:none}
+table.score .tag{font-size:10.5px;white-space:normal;margin:0}
+table.score td.na{color:var(--muted)}
+.scorelinks{font:13px/1.6 var(--mono);margin:6px 0 0}.scorelinks a{text-decoration:none;margin-right:18px;display:inline-block;white-space:nowrap}
+
+
 .tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
 .tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
 .tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
@@ -217,7 +234,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-global.html">Global</a> / Canopy height</div>
-<div class="eyebrow">Global · Canopy height</div><h1>Canopy height is in line with the other global height maps</h1><p class="layers">Veg_CanopyHt</p><span class="rtags"><span class="tag ok">Top tier · <i>among the global height maps, all of them trained on GEDI spaceborne lidar</i></span><span class="tag warn">Use with caution · <i>level: above the other top-height maps</i></span><span class="tag warn">Use with caution · <i>north of 51.6° N: beyond the lidar</i></span></span>
+<div class="eyebrow">Global · Canopy height</div><h1>Canopy height is in line with the other global height maps</h1><p class="layers">Veg_CanopyHt</p><span class="gr2"><span class="gl">Spatial</span><span class="tag ok">Top tier · <i>among the global height maps, all of them trained on GEDI spaceborne lidar</i></span><span class="gl">Through time</span><span class="tag pend">No test identified · <i>height change: no reference covers it at 500 m</i></span></span><span class="rtags"><span class="tag warn">Use with caution · <i>level: above the other top-height maps</i></span><span class="tag warn">Use with caution · <i>north of 51.6° N: beyond the lidar</i></span></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>In places withheld from training it follows GEDI lidar heights with R² 0.58</li><li>Over the U.S. the height pattern matches three other height maps (R² 0.92–0.95) and the 30 m Almanac (0.95)</li></ul></td><td><ul><li>Every global height map, this one included, learns from the same spaceborne lidar, so their agreement is partly shared training</li><li>It is a GEDI top height: 2.33 × the 30 m Almanac's airborne-lidar mean height and 1.17–1.77 × the other top-height maps on U.S. blocks</li><li>North of 51.6° N the lidar has no data, so height there is extrapolated</li></ul></td><td><ul><li>Mean canopy height or the height of single stands: this is a top height on 500 m cells</li><li>Height change between years</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>No independent global record of canopy height exists: every global height map, this one included, learns from GEDI spaceborne lidar. The fair test against GEDI is on places withheld from training, which the model never saw (R² 0.58, all MODIS tiles). The layer was also compared, over the contiguous U.S. on 7.5 km blocks, with two global height maps trained on the same lidar (UMD/GLAD 2019, Potapov et al.; ETH 2020, Lang et al.), with LANDFIRE canopy height, and with the 30 m Almanac, a mean height that includes gaps. Levels differ by definition, so the maps are judged on R².</p>
 <div class="spec"><span>7.5 km blocks (U.S.)</span><span>Held-out places, all MODIS tiles</span></div>

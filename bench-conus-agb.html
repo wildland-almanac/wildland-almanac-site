@@ -188,6 +188,23 @@ a.card-link.soon { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
+.gr2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;align-items:baseline;margin:4px 0 6px}
+.gr2 .gl{font:600 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gr2 .tag{margin:0;justify-self:start}
+.scorewrap{overflow-x:auto;margin:12px 0 4px}
+table.score{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;table-layout:fixed}table.score col.p{width:11.5em}
+table.score th,table.score td{padding:6px 7px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.score thead th{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.score thead tr:first-child th{font-size:12.5px;color:var(--ink2);border-bottom:none;padding-bottom:0}
+table.score thead tr:first-child th a{text-decoration:none}
+table.score .g0{border-left:2px solid var(--rule2);padding-left:10px}
+table.score td.k{font-weight:600;white-space:nowrap}
+table.score td a{text-decoration:none}
+table.score .tag{font-size:10.5px;white-space:normal;margin:0}
+table.score td.na{color:var(--muted)}
+.scorelinks{font:13px/1.6 var(--mono);margin:6px 0 0}.scorelinks a{text-decoration:none;margin-right:18px;display:inline-block;white-space:nowrap}
+
+
 .tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
 .tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
 .tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
@@ -217,7 +234,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-conus.html">CONUS</a> / Biomass stock</div>
-<div class="eyebrow">CONUS · Biomass stock</div><h1>Biomass pattern matches lidar and ESA CCI</h1><p class="layers">Carbon_AGB</p><span class="rtags"><span class="tag ok">Top tier · <i>spatial pattern</i></span><span class="tag warn">Use with caution · <i>level in the densest stands</i></span><span class="tag warn">Use with caution · <i>not for change: see Biomass change</i></span></span>
+<div class="eyebrow">CONUS · Biomass stock</div><h1>Biomass pattern matches lidar and ESA CCI</h1><p class="layers">Carbon_AGB</p><span class="gr2"><span class="gl">Spatial</span><span class="tag ok">Top tier · <i>spatial pattern</i></span><span class="gl">Through time</span><span class="tag bad">Not recommended · <i>change by stock difference (the biomass maps differenced): see Biomass change</i></span></span><span class="rtags"><span class="tag warn">Use with caution · <i>level in the densest stands</i></span></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>The biomass pattern agrees with lidar (R² 0.90) and with ESA CCI (R² 0.88)</li><li>Up to about 150 Mg/ha the map follows lidar closely on 7.5 km blocks</li></ul></td><td><ul><li>The map flattens in the densest landscapes: where lidar reads 338 Mg/ha, its median is 282</li><li>Levels differ among the references themselves: this map reads 0.82 of GEDI, 1.02 of ESA CCI and 0.86 of the inventory</li><li>The biomass-change record reads 1.14 of the inventory: the two biomass layers differ in level</li></ul></td><td><ul><li>Measuring change by subtracting two years of the map (stock difference): see Biomass change</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>The biomass map (Carbon_AGB, the stock in each year; here its 2019–23 mean) was compared with GEDI L4B spaceborne lidar biomass (version 2, April 2019 to August 2021) and the ESA CCI Biomass map on 7.5 km blocks, and its level with inventory plots at their latest visit. Biomass change has its own page.</p>
 <div class="spec"><span>7.5 km blocks</span><span>Inventory plots</span><span>50 km cells</span></div>

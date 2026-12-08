@@ -188,6 +188,23 @@ a.card-link.soon { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
+.gr2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;align-items:baseline;margin:4px 0 6px}
+.gr2 .gl{font:600 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gr2 .tag{margin:0;justify-self:start}
+.scorewrap{overflow-x:auto;margin:12px 0 4px}
+table.score{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;table-layout:fixed}table.score col.p{width:11.5em}
+table.score th,table.score td{padding:6px 7px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.score thead th{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.score thead tr:first-child th{font-size:12.5px;color:var(--ink2);border-bottom:none;padding-bottom:0}
+table.score thead tr:first-child th a{text-decoration:none}
+table.score .g0{border-left:2px solid var(--rule2);padding-left:10px}
+table.score td.k{font-weight:600;white-space:nowrap}
+table.score td a{text-decoration:none}
+table.score .tag{font-size:10.5px;white-space:normal;margin:0}
+table.score td.na{color:var(--muted)}
+.scorelinks{font:13px/1.6 var(--mono);margin:6px 0 0}.scorelinks a{text-decoration:none;margin-right:18px;display:inline-block;white-space:nowrap}
+
+
 .tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
 .tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
 .tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
@@ -217,7 +234,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-conus.html">CONUS</a> / Water</div>
-<div class="eyebrow">CONUS · Water</div><h1>Runoff matches river gauges</h1><p class="layers">WaterFlux_Runoff · WaterFlux_AET*</p><span class="rtags"><span class="tag ok">Top tier · <i>runoff</i></span><span class="tag ok">Top tier · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across western basins, as in every map tested</i></span></span>
+<div class="eyebrow">CONUS · Water</div><h1>Runoff matches river gauges</h1><p class="layers">WaterFlux_Runoff · WaterFlux_AET*</p><span class="gr2"><span class="gl">Spatial</span><span class="tag ok">Top tier · <i>runoff</i></span><span class="gl">Through time</span><span class="tag ok">Top tier · <i>runoff year to year at gauged basins, ahead of precipitation alone</i></span></span><span class="rtags"><span class="tag ok">Top tier · <i>evapotranspiration, of the maps tested</i></span><span class="tag warn">Use with caution · <i>evapotranspiration compressed across western basins, as in every map tested</i></span></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>Runoff is right in level and pattern (R² 0.95, slope 0.94 on the same basins as Forests to Faucets 2.0, which scores 0.91 and 0.72)</li><li>Evapotranspiration has the highest R² and the lowest error of the five maps scored on the same basins and years</li></ul></td><td><ul><li>Every evapotranspiration map tested is compressed across western basins (slopes 0.21–0.34): part of that is the reference itself, since mountain precipitation is uncertain</li><li>Two of the other maps follow the range across basins more closely (slope 0.73 for SSEBop, 0.62 for TerraClimate, against 0.51 here), at lower R²</li><li>Most of the year-to-year swing in runoff follows precipitation: precipitation alone scores R² 0.71, against 0.79 here, though its swings are smaller than the gauged ones (slope 0.54, against 0.95 here)</li></ul></td><td><ul><li>Evapotranspiration differences between individual basins</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>Runoff and evapotranspiration were compared at 1,147 gauged basins, water years 2001–2025. Evapotranspiration is set against each basin's precipitation minus its gauged streamflow, using the gauge set's own precipitation, which none of the maps uses. Four other evapotranspiration maps (SSEBop, GLEAM, MODIS MOD16, TerraClimate) were scored the same way, on the same basins and years. Runoff was also scored beside Forests to Faucets 2.0, one long-term map, set against the gauged means.</p>
 <div class="spec"><span>Gauged basins</span><span>Water years 2001–2025</span><span>Each other map on its own years</span></div>

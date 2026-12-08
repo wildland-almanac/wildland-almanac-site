@@ -188,6 +188,23 @@ a.card-link.soon { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
+.gr2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;align-items:baseline;margin:4px 0 6px}
+.gr2 .gl{font:600 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gr2 .tag{margin:0;justify-self:start}
+.scorewrap{overflow-x:auto;margin:12px 0 4px}
+table.score{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;table-layout:fixed}table.score col.p{width:11.5em}
+table.score th,table.score td{padding:6px 7px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.score thead th{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.score thead tr:first-child th{font-size:12.5px;color:var(--ink2);border-bottom:none;padding-bottom:0}
+table.score thead tr:first-child th a{text-decoration:none}
+table.score .g0{border-left:2px solid var(--rule2);padding-left:10px}
+table.score td.k{font-weight:600;white-space:nowrap}
+table.score td a{text-decoration:none}
+table.score .tag{font-size:10.5px;white-space:normal;margin:0}
+table.score td.na{color:var(--muted)}
+.scorelinks{font:13px/1.6 var(--mono);margin:6px 0 0}.scorelinks a{text-decoration:none;margin-right:18px;display:inline-block;white-space:nowrap}
+
+
 .tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
 .tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
 .tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
@@ -217,7 +234,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-conus.html">CONUS</a> / Fire</div>
-<div class="eyebrow">CONUS · Fire</div><h1>Burn probability ranks where large fires burn</h1><p class="layers">Fire_BurnProb · Fire_BurnProbStandReplacing · Fire_Severity*</p><span class="rtags"><span class="tag ok">Top tier · <i>where fire burns, against FSim (USFS national), 2021–24</i></span><span class="tag ok">Top tier · <i>fire severity</i></span><span class="tag mid">Middle tier · <i>in California, against FSim (Moran et al.): see the California page</i></span></span>
+<div class="eyebrow">CONUS · Fire</div><h1>Burn probability ranks where large fires burn</h1><p class="layers">Fire_BurnProb · Fire_BurnProbStandReplacing · Fire_Severity*</p><span class="gr2"><span class="gl">Spatial</span><span class="tag ok">Top tier · <i>where fire burns, against FSim (USFS national), 2021–24</i></span><span class="gl">Through time</span><span class="tag ok">Top tier · <i>where fire burns, year by year 2001–2024: above the best simple map in every year</i></span></span><span class="rtags"><span class="tag ok">Top tier · <i>fire severity</i></span><span class="tag mid">Middle tier · <i>in California, against FSim (Moran et al.): see the California page</i></span></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>Far above the best simple map CONUS-wide, in every fire year 2001–2024</li><li>Severity ranks stand-replacing fire within tree-cover classes in every year 2013–2024 (0.68–0.80)</li></ul></td><td><ul><li>Skill varies by year (0.63–0.94)</li><li>Lower in the West (0.67) than in the East (0.93), where fire keeps returning to the same places</li><li>Inside California these files score 0.55 over 2001–2024, as the California files do; in 2021–2024 0.52, level with tree cover alone (0.51)</li><li>In California in 2021–24, burn probability and FSim (USFS national) are level on where fire burned (0.52 and 0.53)</li><li>FSim (USFS national) scored higher on where fire burned in CONUS 2022 (0.73 against 0.72 here), the West 2022 (0.65 against 0.61 here), California 2021 (0.52 against 0.44 here)</li></ul></td><td><ul><li>A forecast of a coming season</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>Every score is on fires the maps did not see. The most recent fire years, 2021–24 (2022–24 for severity), are a forward test, scored as a forecast. Earlier years are held out: 2001–20 (2013–21 for severity). Years before that are a backcast: 1986–2000 (before 2013 for severity). Of the years scored here, 2001, 2011 and 2021 can be checked against the posted CONUS files. The ranked area is the cells the layer covers. "Top-fifth capture" is the share of burned area in the fifth of the land ranked highest; a random map scores 20%. The CONUS maps are made for selected years, so the scores by fire year come from the same held-out models, scored on random samples of each year's burned area. Severity is scored within tenths of pre-fire tree cover, so a map gets no credit for knowing that forests burn hotter than grass. Fire years 2021–2024 are also scored beside FSim (USFS national), on the same samples; its fuels describe 2020 and its fire record ends there, so earlier years would not be a fair test of it.</p>
 <div class="spec"><span>30 m</span><span>MTBS wildfires 2001–2024; severity 2013–2024</span><span>95% intervals from a bootstrap over fires</span></div>

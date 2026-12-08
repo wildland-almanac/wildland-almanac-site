@@ -4,20 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking - The Wildland Almanac</title>
-<!-- Template for benchmarking.html, filled by the benchmark generator (bench30_build.py, site mode): CSS, nav, product cards,
-     readings and kinds of evidence. Edit the prose here and re-run, rather than editing benchmarking.html. -->
+<!-- Template for benchmarking.html, filled by the benchmark generator in site mode: the scorecard, the 30 m and 500 m card and the grade
+     definitions. Edit the prose here and re-run, rather than editing benchmarking.html. -->
 <style>/*CSS*/
-.prodcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 10px}
-@media(max-width:860px){.prodcards{grid-template-columns:minmax(0,1fr)}}
+.prodcards{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
 .prodcard{display:flex;flex-direction:column;border:1px solid var(--line,#d8d6d0);border-radius:6px;padding:16px 18px 18px;background:var(--panel,#fff)}
 .prodcard .k{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .prodcard h2{margin:6px 0 10px;font-size:22px}.prodcard h2 a{text-decoration:none}
-.prodcard ul.plist{list-style:none;margin:0 0 14px;padding:0;font-size:14.5px;line-height:1.45}
-.prodcard ul.plist li{margin:0 0 7px}.prodcard ul.plist li a{font-weight:600;margin-right:4px}
 .prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px;text-decoration:none}
-.prodcard.soon{border-style:dashed}.prodcard.soon p{font-size:14.5px;margin:0}
-.prodcard.span{grid-column:1/-1}.prodcard.span p{font-size:14.5px;margin:0 0 12px;max-width:80ch}
-dl.readdef dt .kind{display:inline-block;min-width:9em}
+.prodcard.span p{font-size:14.5px;margin:0 0 12px;max-width:80ch}
 </style>
 </head>
 <body>
@@ -35,23 +30,38 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
   plots, stream gauges, airborne lidar, mapped fires and aerial surveys) and, where other maps of the same property exist,
   scored beside them on the same test. The results are stated as measured, including where another dataset does better.</p>
   <div class="spec"><span>Release 2027.0</span><span>California 30 m</span><span>CONUS 30 m</span><span>Global 500 m</span></div>
+
   <p>The goal is for each layer to be in the top tier of available datasets for recent years, and to keep the year-to-year precision
-  that decades-long records need. So these pages test both: agreement with established products and observations in recent
-  years, and change through time against remeasured inventory plots, gauged runoff year by year, and mapped fires and
-  disturbances.</p>
+  that decades-long records need. So each property gets two grades: one for its map in recent years, and one for its change through
+  time.</p>
+
+  <section class="block" id="scorecard">
+    <div class="eyebrow">Scorecard</div>
+    <h2>Two grades for each property</h2>
+    <p class="small">Point at a grade to see what it rests on; follow it to the property's page, which opens with the tests, the
+    cautions and what not to use the layer for.</p>
+<!--SCORECARD-->
+  </section>
 
   <div class="prodcards">
-<!--CARDS-->
+<!--X30-->
   </div>
 
   <section class="block">
     <div class="eyebrow">Reading these pages</div>
     <h2>Scorecard definitions</h2>
-    <p>The cards above are the scorecards, one for each product. Each property page opens with what holds up, what to watch for
-    and what not to use the layer for. Then come the figures, the tests (each with the reference it was compared with, the kind of
-    evidence and the scale), and the known artifacts with what was done about them. On the scorecards and the property pages, each
-    property carries one or more readings:</p>
-    <dl class="readdef"><!--READDEF--></dl>
+    <dl class="readdef">
+      <dt><b>Spatial</b></dt><dd>how closely a recent year's map matches independent observations, and other maps of the same property,
+      from place to place</dd>
+      <dt><b>Through time</b></dt><dd>how closely the record's change matches independent observations of change (its size, its timing,
+      and its stability where nothing changed), and whether its skill holds year after year</dd>
+    </dl>
+    <p>Land-model benchmarking already scores place-to-place pattern and year-to-year variation separately (the International Land
+    Model Benchmarking system, ILAMB; Collier et al. 2018), and scores models beside simple baselines (Best et al. 2015). These pages
+    follow both practices. Each property page opens with what holds up, what to watch for and what not to use the layer for. Then
+    come the figures, the tests (each with the reference it was compared with, the kind of evidence and the scale), and the known
+    artifacts with what was done about them. The grades:</p>
+    <dl class="readdef"><!--GRADEDEF--></dl>
   </section>
 
   <section class="block" id="methods">
@@ -65,9 +75,8 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
       <tr><th>Property</th><th>Established benchmarks we use</th><th>New benchmarks we use</th></tr>
       <tr><td class="k">Vegetation cover</td><td>BLM Assessment, Inventory, and Monitoring field plots; RCMAP validation points (Rigge et al., USGS)</td><td>Tree-cover loss by fire severity</td></tr>
       <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height, by height class</td><td>Agreement in pattern among maps that define height differently</td></tr>
-      <tr><td class="k">Biomass stock</td><td>Forest Inventory and Analysis plots and GEDI lidar biomass (Dubayah et al. 2022), the references of the CEOS biomass protocol (Duncanson et al. 2021)</td><td>&nbsp;</td></tr>
-      <tr><td class="k">Biomass change</td><td>Remeasured Forest Inventory and Analysis plots</td><td>Growth, die-off, and fire and harvest losses scored separately</td></tr>
-      <tr><td class="k">Disturbance</td><td>USGS reference plots (LCMAP, Annual NLCD), area-weighted after Olofsson et al. (2014); MTBS fire severity (Eidenshink et al. 2007)</td><td>Biomass lost by fire severity</td></tr>
+      <tr><td class="k">Biomass</td><td>Forest Inventory and Analysis plots and GEDI lidar biomass (Dubayah et al. 2022), the references of the CEOS biomass protocol (Duncanson et al. 2021); remeasured inventory plots for change</td><td>Growth, die-off, and fire and harvest losses scored separately</td></tr>
+      <tr><td class="k">Disturbance</td><td>USGS reference plots read in time series (LCMAP, Annual NLCD), area-weighted after Olofsson et al. (2014); MTBS fire severity (Eidenshink et al. 2007)</td><td>Biomass lost by fire severity</td></tr>
       <tr><td class="k">Fire</td><td>Mapped wildfires (MTBS); the expected-against-burned comparison of Moran et al. (2025)</td><td>Burned area in the highest-ranked fifth of the land, in forward, held-out and backcast years</td></tr>
       <tr><td class="k">Water</td><td>GAGES-II reference basins (Falcone 2011) and the Kling-Gupta efficiency (Gupta et al. 2009); Caravan gauges (Kratzert et al. 2023); AmeriFlux towers</td><td>Runoff year to year beside precipitation alone</td></tr>
       <tr><td class="k">Die-off vulnerability</td><td>Aerial Detection Survey tree mortality (USDA Forest Service)</td><td>Mortality beside drought alone</td></tr>
@@ -82,7 +91,9 @@ dl.readdef dt .kind{display:inline-block;min-width:9em}
         were replaced in place. The biomass-change scores were computed on the files as first posted; the correction changes them
         by 0.02 Mg/ha/yr or less.</li>
       <li>Where release v2026.1 reported the same test, its result is shown beside the 2027.0 one.</li>
-      <li>Not yet tested: the soil-moisture layers (30 m and 500 m), for which no reference data suit a rooting-zone store.</li>
+      <li>Photosynthesis (GPP) is tested at flux towers and against other estimates on its own pages (<!--GPPLINKS-->); it is not
+        graded on the scorecard.</li>
+      <li>No test identified: the soil-moisture layers (30 m and 500 m), for which no reference data suit a rooting-zone store.</li>
       <li>The record is reprocessed as a whole for each release, and benchmarked again: read these results as one turn of that
         cycle. They document the dataset now, and show where the next round of development is aimed.</li>
     </ul>

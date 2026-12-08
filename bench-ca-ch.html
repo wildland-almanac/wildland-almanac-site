@@ -188,6 +188,23 @@ a.card-link.soon { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
+.gr2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;align-items:baseline;margin:4px 0 6px}
+.gr2 .gl{font:600 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gr2 .tag{margin:0;justify-self:start}
+.scorewrap{overflow-x:auto;margin:12px 0 4px}
+table.score{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;table-layout:fixed}table.score col.p{width:11.5em}
+table.score th,table.score td{padding:6px 7px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.score thead th{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.score thead tr:first-child th{font-size:12.5px;color:var(--ink2);border-bottom:none;padding-bottom:0}
+table.score thead tr:first-child th a{text-decoration:none}
+table.score .g0{border-left:2px solid var(--rule2);padding-left:10px}
+table.score td.k{font-weight:600;white-space:nowrap}
+table.score td a{text-decoration:none}
+table.score .tag{font-size:10.5px;white-space:normal;margin:0}
+table.score td.na{color:var(--muted)}
+.scorelinks{font:13px/1.6 var(--mono);margin:6px 0 0}.scorelinks a{text-decoration:none;margin-right:18px;display:inline-block;white-space:nowrap}
+
+
 .tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
 .tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
 .tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
@@ -217,7 +234,7 @@ table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{co
 <header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-california.html">California</a> / Canopy height</div>
-<div class="eyebrow">California · Canopy height</div><h1>Canopy height matches airborne lidar</h1><p class="layers">Veg_CanopyHt</p><span class="rtags"><span class="tag mid">Middle tier · <i>against airborne lidar, CTrees and NTSG NAIP-CHM score higher</i></span><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m</i></span></span>
+<div class="eyebrow">California · Canopy height</div><h1>Canopy height matches airborne lidar</h1><p class="layers">Veg_CanopyHt</p><span class="gr2"><span class="gl">Spatial</span><span class="tag mid">Middle tier · <i>against airborne lidar, CTrees and NTSG NAIP-CHM score higher</i></span><span class="gl">Through time</span><span class="tag pend">Not yet tested · <i>height change, against repeat airborne lidar</i></span></span><span class="rtags"><span class="tag warn">Use with caution · <i>tallest stands: flattens near 33 m</i></span></span>
 <table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>Height follows the lidar 1:1 up to about 25 m, with almost no overall bias (+0.2 m)</li><li>On 990 m blocks it agrees closely (R² 0.91)</li><li>Third of the seven height maps scored on the same pixels, after NTSG NAIP-CHM and CTrees</li></ul></td><td><ul><li>Above about 25 m it flattens: where the lidar reads 50 m the median here is 33 m (CTrees 38 m; NTSG NAIP-CHM 42 m on the sample)</li><li>CTrees and NTSG NAIP-CHM, both trained on airborne lidar, score higher: on the same sampled pixels R² 0.80 and 0.80, RMSE 3.6 and 3.7 m, against 0.71 and 4.3 m here</li><li>On 990 m blocks, which include low vegetation, the level reads 1.15 × the lidar: short vegetation reads a little tall</li><li>The lidar survey years are not recorded; harvest since the survey is not removed</li></ul></td><td><ul><li>Heights of the tallest stands</li><li>Top height or single trees: this is the mean canopy height of each 30 m cell</li></ul></td></tr></table>
 <section class="block"><div class="eyebrow">What was compared</div><p>Canopy height was compared with California's statewide airborne lidar canopy height model (the mean height of each 30 m cell), on the same 76 million pixels as five other height maps (CTrees, Meta/WRI, UMD/GLAD 2019, ETH 2020, LANDFIRE 2023): pixels where the lidar reads 3 m or more and no fire has burned since 2008. This dataset was trained on airborne lidar of the same kind, probably in part the same flights, so the test checks the fit more than it tests independently; CTrees and NTSG NAIP-CHM, the maps that score higher, were trained on airborne lidar too. NTSG NAIP-CHM is mapped at 0.6 m across the state, so it was scored on a random sample of 2,000 990 m blocks (1.2 million of the same pixels), with every map scored again on that sample. UMD/GLAD 2019 and ETH 2020 were trained on GEDI spaceborne lidar heights near the top of the canopy (the height below which 95% or 98% of the returned energy lies, RH95 and RH98), so they map the height of the tallest trees and read higher than a mean height by definition: judge them on R² and the shape of the curve. LANDFIRE maps height in classes, for fuels. The lidar's survey years are not recorded; the maps are of 2019–23.</p>
 <div class="spec"><span>30 m pixels</span><span>990 m blocks</span><span>Lidar ≥ 3 m, unburned since 2008</span></div>
