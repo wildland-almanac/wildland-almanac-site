@@ -67,12 +67,16 @@
       from place to place</dd>
       <dt><b>Through time</b></dt><dd>how closely the record's change matches independent observations of change (its size, its timing,
       and its stability where nothing changed), and whether its skill holds year after year</dd>
+      <dt><b>Signal to noise</b></dt><dd>weighed in every through-time grade: the size of real change (a severe burn, a harvest, a wet or
+      dry year where it should show) against the year-to-year noise where nothing happened. The noise sets the smallest change the
+      record can tell apart from noise, and slow drift, steps at Landsat sensor changes and wet-year or dry-year swings in stable
+      places are scored as noise</dd>
     </dl>
     <p>Land-model benchmarking already scores place-to-place pattern and year-to-year variation separately (the International Land
     Model Benchmarking system, ILAMB; Collier et al. 2018), and scores models beside simple baselines (Best et al. 2015). These pages
     follow both practices. Each property page opens with what holds up, what to watch for and what not to use the layer for. Then
     come the figures, the tests (each with the reference it was compared with, the kind of evidence and the scale), and the known
-    artifacts with what was done about them. The grades:</p>
+    artifacts with what was done about them; older validation figures sit under "More figures". The grades:</p>
     <dl class="readdef"><!--GRADEDEF--></dl>
   </section>
 
@@ -85,7 +89,7 @@
     <table class="tests glance methods">
       <tr><th>Property</th><th>Established benchmarks we use</th><th>New benchmarks we use</th></tr>
       <tr><td class="k">Vegetation cover</td><td>BLM Assessment, Inventory, and Monitoring field plots; RCMAP validation points (Rigge et al., USGS)</td><td>Year-to-year stability where nothing happened, beside the change in burned and harvested forest</td></tr>
-      <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height, by height class</td><td>Height change against repeat airborne lidar from the same sensor</td></tr>
+      <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height (state collections and NEON), by height class</td><td>Height change against repeat airborne lidar from the same sensor</td></tr>
       <tr><td class="k">Biomass</td><td>Forest Inventory and Analysis plots and GEDI lidar biomass (Dubayah et al. 2022), the references of the CEOS biomass protocol (Duncanson et al. 2021); remeasured inventory plots for change</td><td>Growth, die-off, and fire and harvest losses scored separately</td></tr>
       <tr><td class="k">Disturbance</td><td>USGS reference plots read in time series (LCMAP, Annual NLCD), area-weighted after Olofsson et al. (2014); MTBS fire severity (Eidenshink et al. 2007)</td><td>Biomass lost by fire severity</td></tr>
       <tr><td class="k">Fire</td><td>Mapped wildfires (MTBS); the expected-against-burned comparison of Moran et al. (2025)</td><td>Burned area in the highest-ranked fifth of the land, in forward, held-out and backcast years</td></tr>
