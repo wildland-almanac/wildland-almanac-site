@@ -3,7 +3,8 @@
 
   - every local href / src in every page resolves to a file in the repo, and every #anchor to an id in its target page;
   - no placeholder links (href="#") are left;
-  - no internal path, run id or name is left anywhere (the list import_shows.py uses);
+  - no internal path, run id or name is left anywhere (the lists live in the project's private repo: site_guard.py);
+  - every page shares the head tags, the footer line, "CC BY 4.0" and the "15%" style of site_common.py;
   - reports which pages still mention v2026.1, for a read-through (an earlier release is mentioned on purpose in places).
 
 usage: python check_site.py [<repo root>]
@@ -13,15 +14,10 @@ import re
 import sys
 from urllib.parse import unquote
 
-DENY = re.compile(r'Z:\\|Z:/|/dfs\d|_cc_work|forestsignal|sandbox|261116|261021|M8g2|\bMike\b|FOGGY|mgoulden(?!@uci\.edu)|wa_findings'
-                  r'|wa_global|\bharness\b', re.I)       # the public contact address on about.html is meant to be there
-DENY_TEXT = re.compile(r'MOCK-UP|[Mm]ock-up')             # in the visible text only (script comments are not shown)
-# Public voice (12-07): no em-dashes, American spelling, no build vocabulary, no review-host meta tag. Checked in the visible text
-# and in the chart text (titles, subtitles, labels) the pages carry in their data.
-VOICE = re.compile(r'—|&mdash;|\b(colour\w*|modell\w+|favour\w*|finalis\w*|summaris\w*|labell\w+|'
-                   r'centre\w*|neighbour\w*|behaviour\w*|catalogue|organis\w+|recognis\w+|normalis\w+|grey|levell\w+|centimetre\w*|kilometre\w*|programmes?)\b|'
-                   r'\b(re-run|rerun|posted build|earlier build|this build|scorecard|card\'s)\b', re.I)
-META = re.compile(r'<meta\s+name="claude:', re.I)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_common as SC  # noqa: E402
+G = SC.guard()   # the internal-term and voice lists, kept in the project's private repo
+DENY, DENY_TEXT, VOICE, META = G.DENY, G.DENY_TEXT, G.VOICE, G.META
 TAG = re.compile(r'<(?:a|img|link|script|source)\b[^>]*>', re.I)
 REF = re.compile(r'''(?:href|src)\s*=\s*["']([^"']+)["']''', re.I)
 IDS = re.compile(r'''\sid\s*=\s*["']([^"']+)["']''', re.I)
@@ -66,6 +62,11 @@ def main(root):
         for src in (vis, chart):
             for m in VOICE.finditer(src):
                 bad.append((p, src[max(0, m.start() - 50):m.end() + 30].replace('\n', ' '), 'voice'))
+        # what every page shares (site_common.py, 12-07): run site_common.py after any build
+        if SC.normalize(p, t) != t:
+            bad.append((p, 'not normalized: run _tools/site_common.py', 'shared'))
+        if SC.FOOTLINE not in t:
+            bad.append((p, 'the shared footer line (site_common.FOOTLINE) is missing', 'shared'))
     for p, r, why in bad:
         print(f'  {why:16s} {p}: {r}')
     print(f'{len(pages)} pages, {n} links checked, {len(bad)} problems')

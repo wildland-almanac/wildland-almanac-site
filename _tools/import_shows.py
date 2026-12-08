@@ -1,10 +1,8 @@
 #!/usr/bin/env python
 """import_shows.py -- bring the "What It Shows" pages into the site.
 
-The findings pages are built outside this repo, by the findings engines:
-  CONUS and California 30 m   forestsignal\\wa_findings\\wf_build30.py  -> wa_30m_findings_conus.html, wa_30m_findings_ca.html, maps30\\, maps30ca\\
-  Global 500 m                forestsignal\\wa_global\\sandbox\\findings_20261129\\fd_build_pages.py -> wa_global_findings.html, maps\\
-Those builds are review mock-ups. This script turns each into a site page:
+The findings pages are built outside this repo, as review mock-ups (wa_30m_findings_conus.html, wa_30m_findings_ca.html
+and wa_global_findings.html, with their map folders). This script turns each into a site page:
   - drops the mock-up banner; wires the header, crumbs, footer and in-page links to the site's pages;
   - copies only the map images a page uses into img/shows/<product>/ and points the page at them;
   - removes internal issue numbers ("(I24)") from the text;
@@ -22,6 +20,10 @@ import re
 import shutil
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_common as SC  # noqa: E402
+G = SC.guard()   # the internal-term and voice lists, kept in the project's private repo
+
 PAGES = {  # product: (source html, source map folder, site page, image folder, crumb, footer name, source.coop dataset)
     'conus': ('wa_30m_findings_conus.html', 'maps30', 'shows-conus.html', 'img/shows/conus', 'Contiguous U.S.',
               'CONUS 30 m', 'conus'),
@@ -32,9 +34,7 @@ PAGES = {  # product: (source html, source map folder, site page, image folder, 
 }
 # keys the pages never read, which hold internal comparisons and paths (dropped wherever they occur)
 DROP_KEYS = {'xref', 'gauges', 'dagb_tgc', 'readout', 'rd'}
-# nothing matching these may reach the public site
-DENY = re.compile(r'Z:\\|Z:/|/dfs\d|_cc_work|forestsignal|sandbox|261116|261021|M8g2|\bMike\b|FOGGY|mgoulden|wa_findings|wa_global',
-                  re.I)
+DENY = G.DENY
 NAV = ('<a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html" class="on">What It Shows</a>'
        '<a href="benchmarking.html">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a>'
        '<a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>')
@@ -71,11 +71,8 @@ def convert(prod, src_dir, site):
         t = t.replace('</style>', '</style>\n<style>header.top .wrap{justify-content:space-between}</style>', 1)
     t = re.sub(r'<div class="mockbar">.*?</div></div>\s*', '', t, count=1, flags=re.S)
     t = re.sub(r'<meta name="claude:[^"]*"[^>]*>\s*', '', t)        # the review host's display hint: not for the public site
-    # American spelling (12-07): the global page is written by another engine; the CONUS and CA templates are already American
-    for a, b in (('colour', 'color'), ('Colour', 'Color'), ('modelled', 'modeled'), ('favours', 'favors'), ('finalised', 'finalized'),
-                 ('summarised', 'summarized'), ('labelled', 'labeled'), ('centre', 'center'), ('neighbourhood', 'neighborhood'), ('neighbours', 'neighbors'), ('neighbour', 'neighbor'),
-                 ('behaviour', 'behavior'), ('normalised', 'normalized'), ('grey', 'gray'), ('programmes', 'programs'),
-                 ('programme', 'program'), ('levelled', 'leveled'), ('centimetres', 'centimeters'), ('kilometres', 'kilometers')):
+    # American spelling: the global page is written by another engine
+    for a, b in G.AMERICAN:
         t = re.sub(r'\b' + a + r'\b', b, t)
     t = re.sub(r'<a class="brand" href="#">', '<a class="brand" href="index.html">', t, count=1)
     t = re.sub(r'(<nav class="site" aria-label="Site">).*?(</nav>)', lambda m: m.group(1) + '\n    ' + NAV + '\n  ' + m.group(2),
@@ -83,11 +80,8 @@ def convert(prod, src_dir, site):
     t = re.sub(r'<div class="crumbs">.*?</div>',
                f'<div class="crumbs"><a href="index.html">Home</a> / <a href="shows.html">What It Shows</a> / {crumb}</div>',
                t, count=1, flags=re.S)
-    t = re.sub(r'<footer class="site">.*?</footer>',
-               f'<footer class="site"><div class="wrap">The Wildland Almanac &ndash; {foot_name}, release 2027.0, CC BY 4.0 &middot; '
-               f'<a href="https://source.coop/wildland-almanac/{ds}">Data on Source Cooperative&nbsp;&#8599;</a> &middot; '
-               '<a href="data.html">Data Guide</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; '
-               '<a href="shows.html">What It Shows</a></div></footer>', t, count=1, flags=re.S)
+    t = re.sub(r'<footer class="site">.*?</footer>', lambda m: '<footer class="site"><div class="wrap">' + SC.FOOTLINE + '</div></footer>',
+               t, count=1, flags=re.S)
     t = t.replace('<a href="#">Benchmarking</a>', '<a href="benchmarking.html">Benchmarking</a>')
     t = t.replace('<a href="#">Documentation</a>', '<a href="data.html">Data Guide</a>')
     # the 2027.0 benchmark pages, one per product (12-04)
@@ -110,6 +104,7 @@ def convert(prod, src_dir, site):
         sys.exit(f'{prod}: internal strings left in the page: {bad}; not written')
     if re.search(r'href="#"', t):
         print(f'  {prod}: note: a href="#" is left in the page')
+    t = SC.normalize(out_html, t)
     open(os.path.join(site, out_html), 'w', encoding='utf-8', newline='\n').write(t)
     print(f'{prod}: {out_html} ({len(t):,} chars), {len(used)} images -> {img_dir}')
 
@@ -123,6 +118,7 @@ def build_hub(site):
     for f in re.findall(r'src="(img/shows/[^"]+)"', t):
         if not os.path.exists(os.path.join(site, f)):
             sys.exit(f'shows.html: missing image {f}; import the findings pages first')
+    t = SC.normalize('shows.html', t)
     open(os.path.join(site, 'shows.html'), 'w', encoding='utf-8', newline='\n').write(t)
     print(f'hub: shows.html ({len(t):,} chars)')
 

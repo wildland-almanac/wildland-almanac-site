@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use It - The Wildland Almanac</title>
+<!--site-meta-->
+<meta name="description" content="How to stream, download and analyze the Wildland Almanac in ArcGIS Pro, QGIS, Python and R.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="Use It - The Wildland Almanac">
+<meta property="og:description" content="How to stream, download and analyze the Wildland Almanac in ArcGIS Pro, QGIS, Python and R.">
+<meta property="og:url" content="https://wildlandalmanac.org/use.html">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
 <style>
   :root{
     --ink:#1b1b1b;
@@ -31,14 +41,14 @@
 
   /* top bar (shared with homepage) */
   .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
   .brandmark{font-family:var(--serif);font-size:18px;color:var(--ink)}
   .brandmark a{color:inherit}
   .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
   .nav a{color:var(--ink-soft);font-size:14px;margin-left:22px}
   .nav a:hover{color:var(--accent)}
   .nav a.here{color:var(--accent);font-weight:600}
-  @media(max-width:640px){.nav a{margin-left:14px;font-size:13px}.topbar .wrap{height:52px}}
+  @media(max-width:640px){.nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}.topbar .wrap{min-height:52px}}
 
   /* breadcrumb + page head */
   .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);padding:18px 0 0}
@@ -134,6 +144,21 @@
   .cloudnative p{max-width:760px;color:var(--ink-soft);margin:0 0 14px}
   .cloudnative p strong{color:var(--ink)}
   .cloudnative .eye{background:var(--accent-soft);border-radius:5px;padding:14px 18px;margin:0 0 18px;max-width:760px;font-size:15px}
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  /* dark theme (12-07): follows the system setting, as the generated pages do */
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -305,7 +330,7 @@
         </text>
       </svg>
 
-      <p class="figcaption"><b>One source, streamed into the tools you already use.</b> The Almanac lives in one place on Source Cooperative as Cloud-Optimized GeoTIFFs, documented at each dataset root, so tools can stream it. Analysts pull only the layers, years, and area they need directly into ArcGIS&nbsp;Pro, QGIS, Python, AGOL, or wherever they work, and what they learn in use, including reports of data issues, feeds back into each annual release. Both the work and the data improve over time.</p>
+      <p class="figcaption"><b>One source, streamed into the tools you already use.</b> The Almanac lives in one place on Source Cooperative as Cloud-Optimized GeoTIFFs, documented at each dataset root, so tools can stream it. Analysts pull only the layers, years, and area they need directly into ArcGIS&nbsp;Pro, QGIS, Python, AGOL, or wherever they work, and what they learn in use, including reports of data issues, feeds back into each release. Both the work and the data improve over time.</p>
     </div>
   </div>
 </section>
@@ -395,16 +420,20 @@ source.coop/wildland-almanac/
 
     <h3 class="step">Python (rasterio)</h3>
     <pre>import rasterio
+from rasterio.windows import from_bounds
 
 url = ("/vsicurl/https://data.source.coop/wildland-almanac/"
        "california/v2027.0/Carbon_AGB/"
        "WildlandAlmanac_CA_Carbon_AGB_2025.tif")
 
 with rasterio.open(url) as src:
-    <span class="comment"># windowed read: only the bytes you need are fetched</span>
-    window = src.window(*src.bounds)  <span class="comment"># or a sub-bbox</span>
-    agb = src.read(1, window=window)
-    print(src.crs, src.res, agb.shape)</pre>
+    <span class="comment"># a 30 km box around Yosemite Valley, in the files' EPSG:5070 meters;</span>
+    <span class="comment"># only the tiles inside it are fetched</span>
+    win = from_bounds(-2053000, 1873000, -2023000, 1903000, src.transform)
+    agb = src.read(1, window=win, masked=True)
+    <span class="comment"># or the whole state 16 times coarser, read from the built-in overviews</span>
+    small = src.read(1, out_shape=(src.height // 16, src.width // 16), masked=True)
+    print(src.crs, src.res, agb.shape, small.shape)</pre>
 
     <h3 class="step">R (terra)</h3>
     <pre>library(terra)
@@ -500,16 +529,13 @@ gdal_translate -projwin -2000000 2000000 -1900000 1900000 Fire_LCP_2020.vrt Fire
 <section class="block">
   <div class="wrap">
     <h2>Spot a problem, or have a use case?</h2>
-    <p class="sec-lede">We don't have time to offer much technical support at the moment, but notes on errors and use cases are genuinely valuable and shape future releases. Please file feedback and reports of errors on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a>.</p>
+    <p class="sec-lede">The data are offered as is, without technical support; reports of errors and notes on how the data are used are welcome on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a> and shape future releases.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="row">
-      <div>The Wildland Almanac · open under CC&nbsp;BY · developed from UC&nbsp;Irvine Earth System Science research</div>
-      <div><a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a> · <a href="index.html">Home</a></div>
-    </div>
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
   </div>
 </footer>
 

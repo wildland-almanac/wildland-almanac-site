@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wildland Almanac - an open record of forests, shrublands &amp; grasslands</title>
+<!--site-meta-->
+<meta name="description" content="An open, frequently updated record of how forests, shrublands and grasslands change: California and the contiguous U.S. at 30 m from Landsat, and the world at 500 m from MODIS. Free under CC BY 4.0.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="The Wildland Almanac - an open record of forests, shrublands &amp; grasslands">
+<meta property="og:description" content="An open, frequently updated record of how forests, shrublands and grasslands change: California and the contiguous U.S. at 30 m from Landsat, and the world at 500 m from MODIS. Free under CC BY 4.0.">
+<meta property="og:url" content="https://wildlandalmanac.org/">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
 <style>
   :root{
     --ink:#1b1b1b;
@@ -41,10 +51,7 @@
     border-bottom:1px solid var(--line);
     background:var(--panel);
   }
-  .topbar .wrap{
-    display:flex;align-items:center;justify-content:space-between;
-    height:58px;
-  }
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
   .brandmark{
     font-family:var(--serif);
     font-size:18px;
@@ -59,8 +66,8 @@
   }
   .nav a:hover{color:var(--accent)}
   @media(max-width:640px){
-    .nav a{margin-left:14px;font-size:13px}
-    .topbar .wrap{height:52px}
+    .nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}
+    .topbar .wrap{min-height:52px}
   }
 
   /* ---------- hero / masthead ---------- */
@@ -264,6 +271,22 @@
     padding:10px 12px;color:var(--ink-soft);margin-top:8px;line-height:1.5;
     word-break:break-word;
   }
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media(max-width:640px){.specs span{white-space:normal}}
+  /* dark theme (12-07): follows the system setting, as the generated pages do */
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
 </style>
 <style>
   .prop-table .prod{font-weight:600;color:var(--ink);white-space:nowrap}
@@ -333,13 +356,13 @@
   <div class="wrap">
     <h1 class="title">The Wildland Almanac</h1>
     <p class="tagline">An open, frequently updated record of how the vegetation, carbon, water, fire and disturbance of forests, shrublands
-    and grasslands change, shared freely under CC&nbsp;BY. Mapped at 30&nbsp;m from Landsat across California and
+    and grasslands change, shared freely under CC&nbsp;BY&nbsp;4.0. Mapped at 30&nbsp;m from Landsat across California and
     the contiguous U.S. since 1985, and at 500&nbsp;m from MODIS across the world since 2003.</p>
     <div class="specs">
       <span><b>Release 2027.0</b></span>
       <span><b>California</b>&nbsp;+&nbsp;<b>CONUS</b>&nbsp;30&nbsp;m&nbsp;&middot;&nbsp;water years 1985&ndash;2026</span>
       <span><b>Global</b>&nbsp;500&nbsp;m&nbsp;&middot;&nbsp;2003&ndash;2025</span>
-      <span><b>CC&nbsp;BY</b></span>
+      <span><b>CC&nbsp;BY&nbsp;4.0</b></span>
     </div>
   </div>
 </section>
@@ -502,22 +525,15 @@
     <div class="cols">
       <div>
         <h4>The Wildland Almanac</h4>
-        <p>An open geospatial record of how wildland landscapes change: California and the contiguous U.S. at 30&nbsp;m, the world at 500&nbsp;m. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY.</p>
-      </div>
-      <div>
-        <h4>Links</h4>
-        <p><a href="https://source.coop/wildland-almanac">Data on Source Cooperative ↗</a></p>
-        <p><a href="shows.html">What the data show</a></p>
-        <p><a href="use.html">How-to guides</a></p>
-        <p><a href="about.html">About</a></p>
-        <p><a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report a data issue ↗</a></p>
+        <p>An open geospatial record of how wildland landscapes change: California and the contiguous U.S. at 30&nbsp;m, the world at 500&nbsp;m. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY 4.0.</p>
       </div>
       <div>
         <h4>Cite as</h4>
-        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac (Release 2027.0): California 30&nbsp;m, CONUS 30&nbsp;m and Global 500&nbsp;m. Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac (Release 2027.0): California 30&nbsp;m, CONUS 30&nbsp;m and Global 500&nbsp;m. Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
         <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Use of these data is subject to the University of California disclaimer. <a href="data.html#license">License &amp; terms →</a></p>
       </div>
     </div>
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
   </div>
 </footer>
 

@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Guide - The Wildland Almanac</title>
+<!--site-meta-->
+<meta name="description" content="Every layer of the Wildland Almanac, release 2027.0: units, years, masks, grids, what to know before analysis, license and citation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="Data Guide - The Wildland Almanac">
+<meta property="og:description" content="Every layer of the Wildland Almanac, release 2027.0: units, years, masks, grids, what to know before analysis, license and citation.">
+<meta property="og:url" content="https://wildlandalmanac.org/data.html">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
 <style>
   :root{
     --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
@@ -23,14 +33,14 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
   .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
   .brandmark{font-family:var(--serif);font-size:18px;color:var(--ink)}
   .brandmark a{color:inherit}
   .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
   .nav a{color:var(--ink-soft);font-size:14px;margin-left:22px}
   .nav a:hover{color:var(--accent)}
   .nav a.here{color:var(--accent);font-weight:600}
-  @media(max-width:640px){.nav a{margin-left:14px;font-size:13px}.topbar .wrap{height:52px}}
+  @media(max-width:640px){.nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}.topbar .wrap{min-height:52px}}
 
   .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);padding:18px 0 0}
   .crumb a{color:var(--muted)}
@@ -87,6 +97,22 @@
   footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;font-size:13.5px;color:var(--muted);margin-top:8px}
   footer a{color:var(--link)}
   footer .row{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media(max-width:640px){.specs span{white-space:normal}}
+  /* dark theme (12-07): follows the system setting, as the generated pages do */
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
 </style>
 <style>
   .tiers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -123,13 +149,13 @@
 <div class="pagehead">
   <div class="wrap">
     <h1>Data guide</h1>
-    <p class="lede">Release 2027.0 has three products: California and the contiguous U.S. at 30&nbsp;m from Landsat, and the world at 500&nbsp;m from MODIS. Within each, every property is derived by one pipeline on one grid, so the layers can be used together as a single stack. This page lists every layer, its units and years, and what to know before analysis. Each product's README and documentation PDF sit at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>; those for release 2027.0 are being prepared, and until they are posted this page is the reference.</p>
+    <p class="lede">Release 2027.0 has three products: California and the contiguous U.S. at 30&nbsp;m from Landsat, and the world at 500&nbsp;m from MODIS. Within each, every property is derived by one pipeline on one grid, so the layers can be used together as a single stack. This page lists every layer, its units and years, and what to know before analysis. Each product's README and documentation PDF sit at its dataset root on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
     <div class="specs">
       <span><b>3</b>&nbsp;products</span>
       <span><b>30&nbsp;m</b>&nbsp;water years 1985–2026</span>
       <span><b>500&nbsp;m</b>&nbsp;2003–2025</span>
       <span>COG</span>
-      <span>CC&nbsp;BY</span>
+      <span>CC&nbsp;BY&nbsp;4.0</span>
     </div>
   </div>
 </div>
@@ -461,20 +487,17 @@
 <section class="block" id="license">
   <div class="wrap">
     <h2>License &amp; citation</h2>
-    <p class="sec-lede">Released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY)</a>. Free to use, share, and adapt with attribution. Offered as is, with no promise of technical support; please file feedback and reports of errors on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a>.</p>
+    <p class="sec-lede">Released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Free to use, share, and adapt with attribution. The data are offered as is, without technical support; reports of errors and notes on how the data are used are welcome on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a> and shape future releases.</p>
     <div class="note warn"><b>University of California disclaimer.</b> The University of California ("UC") makes these materials available pursuant to the following disclaimers: the materials are offered "as is"; user assumes any and all risks, of any kind or amount, of using these materials; user shall use the materials only in accordance with law; user releases, waives, discharges and promises not to sue UC, its directors, officers, employees or agents, from liability from any and all claims, including the negligence of UC, resulting in personal injury (including death), accidents or illnesses, property loss, as well as any and all loss of business and/or profit in connection with user's use of the materials; and user shall indemnify and hold UC harmless from any and all claims, actions, suits, procedures, costs, expenses, damages, and liabilities, including attorney's fees, arising out of user's use of the materials and shall reimburse UC for any such incurred expenses, fees or costs. Use of these materials implies user consent to these terms.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
-    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Version v2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="row">
-      <div>The Wildland Almanac · open under CC&nbsp;BY · developed from UC&nbsp;Irvine Earth System Science research</div>
-      <div><a href="use.html">Use It</a> · <a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a> · <a href="index.html">Home</a></div>
-    </div>
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
   </div>
 </footer>
 
