@@ -10,8 +10,8 @@
 .prodcards{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:18px 0 10px}
 .prodcard{display:flex;flex-direction:column;border:1px solid var(--line,#d8d6d0);border-radius:6px;padding:16px 18px 18px;background:var(--panel,#fff)}
 .prodcard .k{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.prodcard h2{margin:6px 0 10px;font-size:22px}.prodcard h2 a{text-decoration:none}
-.prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px;text-decoration:none}
+.prodcard h2{margin:6px 0 10px;font-size:22px}
+.prodcard .go{margin-top:auto;font-family:var(--mono,monospace);font-size:13px}
 .prodcard.span p{font-size:14.5px;margin:0 0 12px;max-width:80ch}
 </style>
 </head>
@@ -26,21 +26,32 @@
 <main class="wrap">
   <div class="crumbs"><a href="index.html">Home</a> / Benchmarking</div>
   <h1>How well the data hold up</h1>
-  <p class="lede">Each layer of release 2027.0 was compared with observations made independently of it (forest inventory
-  plots, stream gauges, airborne lidar, mapped fires and aerial surveys) and, where other maps of the same property exist,
-  scored beside them on the same test. The results are stated as measured, including where another dataset does better.</p>
+  <p class="lede">Each layer of release 2027.0 was tested against observations wherever suitable ones exist (forest inventory
+  and field plots, stream gauges, airborne lidar, mapped fires and aerial surveys) and, where other maps of the same property
+  exist, scored beside them on the same test. Each test names its kind of evidence: independent observations, a training
+  reference or another map. The results are stated as measured, including where another dataset does better.</p>
   <div class="spec"><span>Release 2027.0</span><span>California 30 m</span><span>CONUS 30 m</span><span>Global 500 m</span></div>
 
   <p>The goal is for each layer to be in the top tier of available datasets for recent years, and to keep the year-to-year precision
   that decades-long records need. So each property gets two grades: one for its map in recent years, and one for its change through
   time.</p>
 
+  <p>The Almanac is not a specialist dataset. Maps built for one property, one region or one use can score higher on their own
+  test, and the scorecard shows where they do. The Almanac is built as one record: many properties, mapped consistently and linked
+  to one another, from 30 m to global, with both the map in any year and its change across decades held to account. That suits it
+  to questions a set of separate specialist maps cannot answer well, such as how a disturbance plays out in biomass, water and
+  fire, or how places and decades compare on one footing.</p>
+
   <section class="block" id="scorecard">
     <div class="eyebrow">Scorecard</div>
     <h2>Two grades for each property</h2>
-    <p class="small">Point at a grade to see what it rests on; follow it to the property's page, which opens with the tests, the
-    cautions and what not to use the layer for.</p>
+    <p class="small">Each grade links to its property's page, which opens with the tests, the cautions and what not to use the layer
+    for; point at a grade to see what it rests on.</p>
 <!--SCORECARD-->
+    <p>The grades are as much for us as for users. They show where to improve the Almanac: each Middle tier and Not recommended grade
+    is a target for the next release, and the record is reprocessed and benchmarked again each time. We hope others will run the
+    same tests on their own datasets; the references are public, and each test is described on its property page. Benchmarks run in
+    parallel across many datasets are how the field moves forward.</p>
   </section>
 
   <div class="prodcards">
@@ -69,19 +80,18 @@
     <h2>How each property is tested</h2>
     <p>A record of how landscapes change is useful only if its users know how far to trust it, property by property and place by
     place. Where others have already built a benchmark for a property, we use it and credit its authors. Where none exists yet, we
-    propose one and describe it, so that others can run the same test on their own maps. Other maps of the same property are scored
-    beside ours on the same tests, and named on each property page.</p>
+    propose one. Other maps of the same property are scored beside ours on the same tests, and named on each property page.</p>
     <table class="tests glance methods">
       <tr><th>Property</th><th>Established benchmarks we use</th><th>New benchmarks we use</th></tr>
       <tr><td class="k">Vegetation cover</td><td>BLM Assessment, Inventory, and Monitoring field plots; RCMAP validation points (Rigge et al., USGS)</td><td>Tree-cover loss by fire severity</td></tr>
-      <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height, by height class</td><td>Agreement in pattern among maps that define height differently</td></tr>
+      <tr><td class="k">Canopy height</td><td>Airborne lidar canopy height, by height class</td><td>Height change against repeat airborne lidar from the same sensor</td></tr>
       <tr><td class="k">Biomass</td><td>Forest Inventory and Analysis plots and GEDI lidar biomass (Dubayah et al. 2022), the references of the CEOS biomass protocol (Duncanson et al. 2021); remeasured inventory plots for change</td><td>Growth, die-off, and fire and harvest losses scored separately</td></tr>
       <tr><td class="k">Disturbance</td><td>USGS reference plots read in time series (LCMAP, Annual NLCD), area-weighted after Olofsson et al. (2014); MTBS fire severity (Eidenshink et al. 2007)</td><td>Biomass lost by fire severity</td></tr>
       <tr><td class="k">Fire</td><td>Mapped wildfires (MTBS); the expected-against-burned comparison of Moran et al. (2025)</td><td>Burned area in the highest-ranked fifth of the land, in forward, held-out and backcast years</td></tr>
       <tr><td class="k">Water</td><td>GAGES-II reference basins (Falcone 2011) and the Kling-Gupta efficiency (Gupta et al. 2009); Caravan gauges (Kratzert et al. 2023); AmeriFlux towers</td><td>Runoff year to year beside precipitation alone</td></tr>
       <tr><td class="k">Die-off vulnerability</td><td>Aerial Detection Survey tree mortality (USDA Forest Service)</td><td>Mortality beside drought alone</td></tr>
     </table>
-    <p class="small">The new benchmarks will be described in our benchmarking methods document, now in preparation.</p>
+    <p class="small">Each new benchmark is described, with its results, on the property pages.</p>
   </section>
 
   <div class="note-box">
@@ -94,8 +104,6 @@
       <li>Photosynthesis (GPP) is tested at flux towers and against other estimates on its own pages (<!--GPPLINKS-->); it is not
         graded on the scorecard.</li>
       <li>No test identified: the soil-moisture layers (30 m and 500 m), for which no reference data suit a rooting-zone store.</li>
-      <li>The record is reprocessed as a whole for each release, and benchmarked again: read these results as one turn of that
-        cycle. They document the dataset now, and show where the next round of development is aimed.</li>
     </ul>
   </div>
 </main>
