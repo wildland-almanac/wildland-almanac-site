@@ -268,8 +268,8 @@ a.card-link.soon { border-style: dashed; }
         turning to grass and grass to trees. The places are well established; part of the size is sensor drift.</p><a class="go" href="#s3">Cover change ↓</a>
         <p class="graded">How this layer is graded: <a href="bench-global-cover.html">Vegetation cover benchmark&nbsp;→</a></p></div>
       <div class="finding"><h3><span class="n">4</span>Losses are clear; gains in biomass are harder to see</h3><p>At least
-        <span data-v="cumLoss"></span> Mha of tree canopy was lost to clearing, fire and storms from 2004 to 2025. Biomass rose by
-        <span data-v="agbPct"></span>, likely an underestimate.</p><a class="go" href="#s4">Disturbance and biomass ↓</a>
+        <span data-v="cumLoss"></span> Mha of tree canopy was lost to clearing, fire and storms from 2004 to 2025. The biomass maps show
+        where biomass rose and fell, but differencing them cannot give the size of the global change.</p><a class="go" href="#s4">Disturbance and biomass ↓</a>
         <p class="graded">How these layers are graded: <a href="bench-global-dist.html">Disturbance</a> · <a href="bench-global-agb.html">Biomass</a> benchmarks&nbsp;→</p></div>
     </div>
     <p class="sub-eyebrow">Region by region</p>
@@ -349,17 +349,20 @@ a.card-link.soon { border-style: dashed; }
       <div><p class="ctitle">Tree canopy lost to disturbance</p><p class="csub">Mha per year, by latitude band</p><div id="c_loss"></div></div>
       <div><p class="ctitle">Tree canopy lost by region</p><p class="csub">Mha, 2004–2025 total</p><div id="c_lossreg"></div></div>
     </div>
+    <p class="issue"><b>The yearly totals are not a trend record.</b> Mapped forest loss rises 64% from 2004–10 to 2021–23. Large fire years
+      are part of that, but the FAO Global Forest Resources Assessment 2020 Remote Sensing Survey has deforestation falling 29% from 2000–10 to
+      2010–18. Where the loss is holds up better than how much: see the <a href="bench-global-dist.html">Disturbance benchmark</a>.</p>
     <figure class="map"><div class="capt"><span>■ Tree canopy lost to disturbance · Global</span><span class="when">2004–2025</span></div>
       <img class="mapimg lt" src="img/shows/global/loss_cum_light.png" alt="Map of tree canopy lost to disturbance, 2004-2025, concentrated in the southern Amazon, Southeast Asia, the boreal forests of Canada and Siberia, and the southeastern United States"><img class="mapimg dk" src="img/shows/global/loss_cum_dark.png" alt="Map of tree canopy lost to disturbance (dark theme)">
       <div class="scale" data-scale="loss" data-lo="0" data-hi="20 pp" data-unit="tree cover lost, averaged over each ~9 km block"></div></figure>
     <div class="grid2">
-      <div><p class="ctitle">Global aboveground biomass</p><p class="csub">Pg dry mass, every year</p><div id="c_agb"></div></div>
+      <div><p class="ctitle">Global aboveground biomass</p><p class="csub">Pg dry mass, the level each year; the change between years is not a measure of biomass change</p><div id="c_agb"></div></div>
       <figure><div class="capt"><span>■ Biomass change</span><span class="when">2003–05 to 2021–23</span></div>
         <img class="mapimg lt" src="img/shows/global/agb_change_light.png" alt="Map of aboveground biomass change: losses along the Amazon arc and in fire-scarred boreal forest, gains across China and the boreal north"><img class="mapimg dk" src="img/shows/global/agb_change_dark.png" alt="Map of biomass change (dark theme)">
         <div class="scale" data-scale="div" data-lo="−40" data-hi="+40" data-unit="Mg/ha · brown less, green more"></div></figure>
     </div>
-    <p class="issue"><b>Read biomass change with caution.</b> Measuring biomass change from space is a long-standing challenge. Satellite signals
-      saturate in dense forest, so these layers likely underestimate the overall change; the spatial pattern is more reliable than the global total.</p>
+    <p class="issue"><b>Read biomass change with caution.</b> Measuring biomass change from space is a long-standing challenge. The maps under-read
+      gains in dense forest and miss many losses, so the global total can be off in either direction; the pattern is more reliable than the total.</p>
   </section>
 
   <section class="block" id="s5">
@@ -401,9 +404,10 @@ a.card-link.soon { border-style: dashed; }
         stand out from their neighbors by far more than any drift.</li>
       <li><b>Photosynthesis: the level, not the trend.</b> The trend in photosynthesis is held back while a possible drift in the near-infrared band
         is checked; the maps and the total give its level.</li>
-      <li><b>Biomass: trust the level and the pattern; treat the global trend with caution.</b> Gains in dense stands are underestimated, and the
-        boreal north of 51.6° N is extrapolated.</li>
-      <li><b>Disturbance losses are a lower bound.</b> Small clearings and most savanna and grassland fire are not detected.</li>
+      <li><b>Biomass: trust the level and the pattern, not the global trend.</b> The maps under-read gains in dense stands and miss many losses,
+        so the change in the global total can be off in either direction; the boreal north of 51.6° N is extrapolated.</li>
+      <li><b>Disturbance losses are a lower bound.</b> Small clearings and most savanna and grassland fire are not detected; in the moist forest
+        of the Congo Basin the mapped loss is 4–7% of the area Hansen Global Forest Change maps. The yearly totals are not a trend record.</li>
       <li>Comparisons with independent data for each layer are on the <a href="bench-global.html">Benchmarking</a> pages.</li>
     </ul>
   </div>
@@ -929,10 +933,10 @@ const D = {"source":"Wildland Almanac - Global 500 m v2027.0 release COGs; 9.27 
     'Southern China': ['Reported across sensors and in national inventories (Chen et al. 2019)', 'afforestation and plantations', 'Yes'],
     'Loess Plateau and Ordos': ['The core of China\'s greening (Chen et al. 2019)', 'the Grain for Green and Three-North programs', 'Yes'],
     'Central and southern India': ['India\'s greening is mostly cropland (Chen et al. 2019); a tree gain this size is not documented', '—', 'Partly'],
-    'Savanna north of the Congo forest': ['Woody encroachment in African savannas (Mitchard & Flintrop 2013)', 'less fire, rainfall or CO₂; not settled', 'Yes'],
+    'Savanna north of the Congo forest': ['Woody encroachment in African savannas (Mitchard & Flintrop 2013)', 'less fire, rainfall or CO₂; not settled', 'Yes; microwave vegetation optical depth (VODCA) agrees'],
     'Eastern Siberia': ['Greening at the cold edge of the boreal forest (Berner & Goetz 2022)', 'warming; recovery from fire', 'Yes in sign'],
     'European Russia': ['Europe\'s largest net forest gain (Potapov et al. 2022)', 'farmland abandonment', 'Yes'],
-    'Western Canadian boreal': ['Boreal greening is reported (Berner & Goetz 2022)', 'warming; recovery from older fires untested', 'Yes in sign'],
+    'Western Canadian boreal': ['Boreal greening is reported (Berner & Goetz 2022)', 'regrowth after fires of the 1970s to 1990s; warming is proposed, but microwave vegetation optical depth (VODCA) does not show the northern-margin gain', 'Yes in sign'],
     'Amazon deforestation arc': ['Every sensor and national monitoring', 'clearing for pasture and crops', 'Yes'],
     'Gran Chaco': ['Landsat studies of clearing', 'deforestation for pasture and soy', 'Yes'],
     'Miombo (Mozambique, Malawi, Zambia)': ['Landsat studies of clearing', 'clearing for farms and charcoal', 'Yes'],

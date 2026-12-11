@@ -271,10 +271,11 @@ a.card-link.soon { border-style: dashed; }
         <span data-v="dTree"></span> Mha (<span data-v="dTreePct"></span>): forests grew denser more than they spread.</p>
         <a class="go" href="#s3">Biomass and cover ↓</a>
         <p class="graded">How these layers are graded: <a href="bench-conus-flux.html">Biomass change</a> · <a href="bench-conus-cover.html">Vegetation cover</a> benchmarks&nbsp;→</p></div>
-      <div class="finding"><h3><span class="n">4</span>Disturbance picked up, and where fire burns is predictable</h3><p>Canopy lost to fires, harvests
-        and other severe disturbances rose from <span data-v="loss90s"></span> Mha a year in 1991–2000 to <span data-v="loss10s"></span> in 2011–2020.
-        Fire took <span data-v="westFire"></span> of the West's loss; harvest dominates in the Southeast. The large-fire chances map where fires burn,
-        even if not the year.</p>
+      <div class="finding"><h3><span class="n">4</span>Fire loss rose in the West, and where fire burns is predictable</h3><p>In the West, canopy lost
+        to fires, harvests and other severe disturbances rose from <span data-v="wLoss90s"></span> Mha a year in 1991–2000 to
+        <span data-v="wLoss10s"></span> in 2011–2020, almost all of the rise in fire (<span data-v="wFire90s"></span> to <span data-v="wFire10s"></span>
+        Mha a year). Fire took <span data-v="westFire"></span> of the West's loss over the record; harvest dominates in the Southeast. The large-fire
+        chances map where fires burn, even if not the year.</p>
         <a class="go" href="#s4">Disturbance and fire ↓</a>
         <p class="graded">How these layers are graded: <a href="bench-conus-dist.html">Disturbance</a> · <a href="bench-conus-fire.html">Fire</a> benchmarks&nbsp;→</p></div>
       <div class="finding"><h3><span class="n">5</span>The West: fewer trees, more fire</h3><p>The West's tree canopy fell by <span data-v="wTree"></span>
@@ -378,6 +379,9 @@ a.card-link.soon { border-style: dashed; }
       <div><p class="ctitle">Tree canopy lost by region</p><p class="csub">Mha, 1986–2025 total. Great Plains: mostly the East Texas and eastern Oklahoma pine
         belt; Midwest: the northern forests of Minnesota, Wisconsin and Michigan</p><div id="c_lossreg"></div></div>
     </div>
+    <p class="issue">The Southeast's larger loss after 2010 is not more harvest. Forest Inventory and Analysis (FIA) timber removals and the USGS
+      reference plots show harvest about flat, while the canopy this record counts for each detected harvest is about 1.6 times larger after 2010.
+      Compare harvest loss between periods with care: see the <a href="bench-conus-dist.html">Disturbance benchmark</a>.</p>
     <figure class="map">
       <div class="capt"><span>■ Tree canopy lost to disturbance · Contiguous U.S.</span><span class="when">1986–2025 · dashed: what mostly drives it</span></div>
       <div class="annomap" data-anno="loss"><img class="mapimg lt" src="img/shows/conus/loss_cum_8625_light.png" alt="Map of tree canopy lost to disturbance 1986-2025: the southeastern harvest belt and western fire areas stand out">
@@ -964,6 +968,8 @@ const D = {"source":"Wildland Almanac 30 m 2027.0 release COGs (CONUS snapshots 
     dTree: sg(tree('CONUS')[i25] - tree('CONUS')[i86], f1), dTreePct: spc(tree('CONUS')[i25], tree('CONUS')[i86]),
     loss90s: DS ? f2(dz('CONUS').tree_mha_yr[1]) : '', loss10s: DS ? f2(dz('CONUS').tree_mha_yr[3]) : '',
     westFire: DS ? pc(dz('West').tree_fire_total_mha, dz('West').tree_total_mha) : '',
+    wLoss90s: DS ? f2(dz('West').tree_mha_yr[1]) : '', wLoss10s: DS ? f2(dz('West').tree_mha_yr[3]) : '',
+    wFire90s: DS ? f2(dz('West').tree_fire_mha_yr[1]) : '', wFire10s: DS ? f2(dz('West').tree_fire_mha_yr[3]) : '',
     wTree: down(tree('West')[i25], tree('West')[i86]), wTreeMha: f1(tree('West')[i86] - tree('West')[i25]), wAgb: down(agb('West')[i25], agb('West')[i86]),
     fireWest: pc(westRegs.reduce((s, r) => s + fe.expected_mha[r][fy], 0), fe.expected_mha.CONUS[fy]),
     pmTree: up(pmT[i25], pmT[i86]), pmTreeMha: f1(pmT[i25] - pmT[i86]), pmHerbMha: f1(pmH[i86] - pmH[i25]), pmAgb: up(pmA[i25], pmA[i86]),
