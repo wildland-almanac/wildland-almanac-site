@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wildland Almanac - an open record of forests, shrublands &amp; grasslands</title>
+<!--site-meta-->
+<meta name="description" content="A geospatial record of how forests, shrublands and grasslands change: California and the contiguous U.S. at 30 m from Landsat, and global lands at 500 m from MODIS. Updated multiple times a year and shared under CC BY 4.0.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="The Wildland Almanac - an open record of forests, shrublands &amp; grasslands">
+<meta property="og:description" content="A geospatial record of how forests, shrublands and grasslands change: California and the contiguous U.S. at 30 m from Landsat, and global lands at 500 m from MODIS. Updated multiple times a year and shared under CC BY 4.0.">
+<meta property="og:url" content="https://wildlandalmanac.org/">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
+<style>
+  :root{
+    --ink:#1b1b1b;
+    --ink-soft:#3a3a3a;
+    --muted:#6a6a6a;
+    --line:#d8d6d0;
+    --line-strong:#bdbab2;
+    --paper:#fbfaf7;
+    --panel:#ffffff;
+    --accent:#2f5d3a;
+    --accent-soft:#eef2ec;
+    --link:#1a4f78;
+    --code-bg:#f4f2ec;
+    --maxw:980px;
+    --mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+  }
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
+  }
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
+  .brandmark{
+    font-family:var(--serif);
+    font-size:18px;
+    letter-spacing:.2px;
+    color:var(--ink);
+  }
+  .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
+  .nav a{
+    color:var(--ink-soft);
+    font-size:14px;
+    margin-left:22px;
+  }
+  .nav a:hover{color:var(--accent)}
+  @media(max-width:640px){
+    .nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}
+    .topbar .wrap{min-height:52px}
+  }
+
+  .masthead{
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff, var(--paper));
+    padding:46px 0 38px;
+  }
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:38px;
+    line-height:1.1;
+    margin:0 0 10px;
+    letter-spacing:-.2px;
+  }
+  .tagline{
+    font-size:18px;
+    color:var(--ink-soft);
+    margin:0 0 22px;
+    max-width:680px;
+  }
+  .specs{
+    display:flex;flex-wrap:wrap;gap:0;
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    overflow:hidden;
+    background:var(--panel);
+    font-family:var(--mono);
+    font-size:13px;
+    width:max-content;
+    max-width:100%;
+  }
+  .specs span{
+    padding:7px 14px;
+    border-right:1px solid var(--line);
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .specs span:last-child{border-right:none}
+  .specs b{color:var(--ink);font-weight:600}
+  @media(max-width:640px){
+    h1.title{font-size:29px}
+    .tagline{font-size:16px}
+    .specs{width:100%}
+    .specs span{flex:1 1 auto;text-align:center}
+  }
+
+  .intro{padding:34px 0 8px}
+  .intro p{margin:0 0 16px;max-width:760px;color:var(--ink-soft)}
+  .intro p strong{color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:4px;
+    font-size:15px;font-weight:600;
+    border:1px solid var(--line-strong);
+  }
+  .btn.primary{
+    background:var(--accent);color:#fff;border-color:var(--accent);
+  }
+  .btn.primary:hover{background:#264c30;text-decoration:none}
+  .btn.ghost{background:var(--panel);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .btn .arrow{font-family:var(--mono);font-size:13px;opacity:.8}
+
+  .showcase{padding:30px 0 6px;border-bottom:1px solid var(--line)}
+  .show-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:start}
+  @media(max-width:760px){.show-grid{grid-template-columns:1fr;gap:22px}}
+  .chrome{border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;background:#12081f;
+    box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 26px -18px rgba(0,0,0,.45)}
+  .chrome-bar{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#efece6;
+    border-bottom:1px solid var(--line-strong)}
+  .chrome-bar .dot{width:9px;height:9px;border-radius:50%;background:#c9c4ba;flex:none}
+  .chrome-url{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chrome-body{background:#1b1d22}
+  .chrome-body img{display:block;width:100%;height:auto}
+  .chrome-legend{display:flex;align-items:center;gap:9px;padding:8px 11px;background:#efece6;
+    border-top:1px solid var(--line-strong);font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .chrome-legend .ramp{flex:1;height:8px;border-radius:2px;
+    background:linear-gradient(90deg,#440154,#46317e,#365b8c,#277e8e,#1fa187,#49c16d,#9fd938,#fde724)}
+  .show-text h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:0 0 8px;letter-spacing:-.15px}
+  .show-text p{margin:0 0 14px;max-width:60ch;color:var(--ink-soft)}
+  .show-text p strong{color:var(--ink)}
+  .yearpick{display:flex;align-items:center;gap:12px;margin:18px 0 14px;padding:11px 15px;
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:5px;max-width:460px}
+  .yearpick label{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .yearpick input[type=range]{flex:1;min-width:110px;accent-color:var(--accent)}
+  .yearpick .yrnum{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--accent);
+    min-width:4.4ch;text-align:right;font-variant-numeric:tabular-nums}
+  .show-note{font-size:12.5px;color:var(--muted);margin:12px 0 0;max-width:60ch}
+
+  .scope{padding:8px 0 14px}
+  .scope-frame{
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:5px;
+    background:var(--panel);
+    padding:20px 22px 16px;
+  }
+  .scope-frame h2{
+    font-family:var(--serif);font-size:19px;font-weight:600;
+    margin:0 0 10px;color:var(--ink);
+  }
+  .scope-frame p{margin:0 0 12px;max-width:780px;color:var(--ink-soft)}
+  .scope-frame p strong{color:var(--ink)}
+  .scope-frame .scope-note{
+    font-size:14px;color:var(--muted);margin-bottom:0;
+    border-top:1px solid var(--line);padding-top:12px;
+  }
+
+  .properties{padding:8px 0 14px}
+  .properties h2{
+    font-family:var(--serif);font-size:22px;font-weight:600;
+    margin:0 0 4px;color:var(--ink);letter-spacing:-.15px;
+  }
+  .properties .prop-lede{margin:0 0 16px;max-width:760px;color:var(--ink-soft)}
+  .prop-table{
+    width:100%;border-collapse:collapse;max-width:880px;
+    font-size:14.5px;
+  }
+  .prop-table thead th{
+    text-align:left;font-family:var(--mono);font-size:11px;
+    text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+    font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line-strong);
+  }
+  .prop-table tbody td{
+    padding:11px 12px 11px 0;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);vertical-align:top;line-height:1.5;
+  }
+  .prop-table tbody tr:last-child td{border-bottom:none}
+  .prop-table .theme{font-weight:600;color:var(--ink);white-space:nowrap}
+  .prop-table .count{
+    font-family:var(--mono);font-size:12px;color:var(--accent);
+    white-space:nowrap;padding-right:14px;
+  }
+  .prop-foot{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+  @media(max-width:640px){
+    .prop-table .theme{white-space:normal}
+    .prop-table,.prop-table tbody,.prop-table tr,.prop-table td{display:block;width:100%}
+    .prop-table thead{display:none}
+    .prop-table tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
+    .prop-table tbody td{border:none;padding:2px 0}
+    .prop-table .count{padding:0}
+  }
+
+
+  .explore{padding:14px 0 46px}
+  .explore h2{
+    font-family:var(--serif);font-size:22px;font-weight:600;
+    margin:0 0 4px;
+  }
+  .explore .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .cards{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  }
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+  .card-link{
+    display:block;border:1px solid var(--line);border-radius:5px;
+    background:var(--panel);padding:18px 18px 16px;
+    color:inherit;
+  }
+  .card-link:hover{border-color:var(--accent);text-decoration:none;
+    box-shadow:0 1px 0 var(--line)}
+  .card-link .k{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.09em;
+  }
+  .card-link h3{
+    font-size:17px;margin:6px 0 6px;color:var(--ink);font-weight:600;
+  }
+  .card-link p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .card-link .go{
+    font-family:var(--mono);font-size:13px;color:var(--link);margin-top:10px;
+    display:inline-block;
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    background:var(--panel);
+    padding:30px 0 40px;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer .cols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+  footer h4{
+    font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-soft);margin:0 0 8px;font-weight:600;
+  }
+  footer p{margin:0 0 6px;max-width:420px;line-height:1.5}
+  .cite{
+    font-family:var(--mono);font-size:12px;background:var(--code-bg);
+    border:1px solid var(--line);border-radius:4px;
+    padding:10px 12px;color:var(--ink-soft);margin-top:8px;line-height:1.5;
+    word-break:break-word;
+  }
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media(max-width:640px){.specs span{white-space:normal}}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
+</style>
+<style>
+  .prop-table .prod{font-weight:600;color:var(--ink);white-space:nowrap}
+  .prop-table .prod small{display:block;font-weight:400;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+  .prop-table .golinks{white-space:nowrap;font-size:13.5px}
+  .prop-table .golinks a{display:block;line-height:1.6}
+  .lineage{margin:4px 0 20px;padding:12px 18px;
+    background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:5px}
+  .lineage::after{content:"";display:block;clear:both}
+  .lineage img{float:left;width:160px;height:auto;margin:3px 18px 2px 0}
+  .lineage p{margin:0;color:var(--ink-soft);max-width:none;font-size:15px;line-height:1.5}
+  .lineage .lk{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin-right:6px}
+  @media(max-width:640px){.lineage img{float:none;display:block;width:150px;margin:0 0 6px}
+    .prop-table .golinks a{display:inline;margin-right:12px}}
+  .vtag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  @media(max-width:640px){.prop-table .prod{white-space:normal}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "DataCatalog",
+  "name": "The Wildland Almanac",
+  "description": "An open record of how forests, shrublands and grasslands change: vegetation cover and structure, carbon, water, fire and disturbance, mapped at 30 m from Landsat for California and the contiguous United States (water years 1985-2026) and at 500 m from MODIS for the world (2003-2025). Release 2027.0, distributed as Cloud-Optimized GeoTIFFs.",
+  "url": "https://wildlandalmanac.org/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {"@type": "Organization", "name": "The Wildland Almanac, University of California, Irvine", "url": "https://wildlandalmanac.org/"},
+  "dataset": [
+    {"@type": "Dataset", "name": "The Wildland Almanac - California 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/california",
+     "description": "Twenty-six 30 m Landsat-derived properties of California's wildland surface for every water year 1985-2026.",
+     "spatialCoverage": {"@type": "Place", "name": "California, USA"}, "temporalCoverage": "1984-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/california/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - CONUS 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/conus",
+     "description": "Twenty-four 30 m Landsat-derived properties of the contiguous U.S. wildland surface for water years 1990, 2000, 2010, 2020, 2025 and 2026.",
+     "spatialCoverage": {"@type": "Place", "name": "Contiguous United States"}, "temporalCoverage": "1985-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/conus/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - Global 500 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/global",
+     "description": "Seventeen 500 m MODIS-derived properties of the world's vegetated land for every calendar year 2003-2025.",
+     "spatialCoverage": {"@type": "Place", "name": "Global land"}, "temporalCoverage": "2003-01-01/2025-12-31",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/global/v2027.0/"}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark"><span class="the">The</span>Wildland Almanac</div>
+    <nav class="nav">
+      <a href="data.html">Data Guide</a>
+      <a href="explore.html">View the Maps</a>
+      <a href="shows.html">What It Shows</a>
+      <a href="benchmarking.html">Benchmarking</a>
+      <a href="use.html">Use It</a>
+      <a href="about.html">About</a>
+      <a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="masthead">
+  <div class="wrap">
+    <h1 class="title">The Wildland Almanac</h1>
+    <p class="tagline">A geospatial record of how the vegetation, carbon, water, fire and disturbance of forests, shrublands
+    and grasslands change. Mapped annually across California and the contiguous U.S. for 1985&ndash;2026 at 30&nbsp;m from
+    Landsat, and for global lands for 2003&ndash;2025 at 500&nbsp;m from MODIS. Updated multiple times a year and shared with
+    minimal restrictions under CC&nbsp;BY&nbsp;4.0.</p>
+    <div class="specs">
+      <span><b>Release 2027.0</b></span>
+      <span><b>California</b>&nbsp;+&nbsp;<b>CONUS</b>&nbsp;30&nbsp;m&nbsp;&middot;&nbsp;water years 1985&ndash;2026</span>
+      <span><b>Global</b>&nbsp;500&nbsp;m&nbsp;&middot;&nbsp;2003&ndash;2025</span>
+      <span><b>CC&nbsp;BY&nbsp;4.0</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <p>The ecosystem properties are in physical units where possible and were selected to align with metrics that are commonly used in both applied decision making and basic science. The entire data set is calculated by a single pipeline, and the properties are cross-consistent with one another and over four decades. Each release reprocesses the whole record using updated code, and earlier releases stay online unchanged. <strong>Release 2027.0</strong> covers water years October&nbsp;1984 through September&nbsp;2026 at 30&nbsp;m and calendar years January&nbsp;2003 through December&nbsp;2025 at 500&nbsp;m.</p>
+
+    <div class="lineage">
+      <img src="img/cecs_logo.png" width="427" height="109" alt="Center for Ecosystem Climate Solutions">
+      <p><span class="lk">Where it comes from</span>The Wildland Almanac grew out of the <strong>Center for Ecosystem Climate
+        Solutions (CECS)</strong>, a 2019&ndash;2023 research program led by UC&nbsp;Irvine and UC&nbsp;Merced and funded by
+        California&rsquo;s Strategic Growth Council. CECS brought together more than twenty leading scientists from
+        across the University of California and partner universities, who applied their understanding of basic science to target
+        questions California&rsquo;s land managers ask about forests, carbon, water and fire. CECS produced more than forty
+        peer-reviewed papers in journals including <em>PNAS</em>, <em>Science Advances</em> and <em>AGU Advances</em>.
+        <a href="about.html#history">How it got started &rarr;</a></p>
+    </div>
+
+    <p>We benchmark our datasets against independent observations and report the dataset&rsquo;s spatial accuracy in recent years
+    and its temporal precision across the full record. The results, including where other datasets do better, are on the
+    <a href="benchmarking.html">Benchmarking pages</a>.</p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="explore.html">View the maps <span class="arrow">→</span></a>
+      <a class="btn ghost" href="shows.html">See what it shows <span class="arrow">→</span></a>
+      <a class="btn ghost" href="benchmarking.html">See how good it is <span class="arrow">→</span></a>
+      <a class="btn ghost" href="use.html">Bring it into your tools <span class="arrow">→</span></a>
+      <a class="btn ghost" href="https://source.coop/wildland-almanac">Get the data <span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="properties" style="padding-top:30px">
+  <div class="wrap">
+    <h2>Three spatial scales</h2>
+    <p class="prop-lede">California and the contiguous U.S. are mapped at 30&nbsp;m and global lands at 500&nbsp;m. The California
+    and CONUS datasets come from a single national run that includes the entire time series, and are subsequently masked to exclude
+    open water, cropland and pasture, and medium- and high-intensity developed land. The global 500&nbsp;m product covers the
+    world's land outside mostly-cropland, water, snow and the far north.</p>
+    <table class="prop-table">
+      <thead>
+        <tr><th>Product</th><th>Properties</th><th>Years processed</th><th>Years shared</th><th>Go to</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prod">California<small>30 m · Landsat</small></td>
+          <td class="count">26 layers</td>
+          <td>Water years 1985&ndash;2026</td>
+          <td>Every year</td>
+          <td class="golinks"><a href="data.html#ca">Layers</a><a href="explore.html">Maps</a><a href="shows-california.html">Findings</a><a href="https://source.coop/wildland-almanac/california">Download&nbsp;↗</a></td>
+        </tr>
+        <tr>
+          <td class="prod">Contiguous U.S.<small>30 m · Landsat</small></td>
+          <td class="count">24 layers</td>
+          <td>Water years 1985&ndash;2026</td>
+          <td>1990, 2000, 2010, 2020, 2025 and 2026. Disturbance is summed over the periods between them (1986&ndash;90 through 2021&ndash;25).</td>
+          <td class="golinks"><a href="data.html#conus">Layers</a><a href="explore.html#conus">Maps</a><a href="shows-conus.html">Findings</a><a href="https://source.coop/wildland-almanac/conus">Download&nbsp;↗</a></td>
+        </tr>
+        <tr>
+          <td class="prod">Global<small>500 m · MODIS</small></td>
+          <td class="count">17 layers</td>
+          <td>Calendar years 2003&ndash;2025</td>
+          <td>Every year: vegetation cover and biomass, disturbance, carbon and water.</td>
+          <td class="golinks"><a href="data.html#global">Layers</a><a href="explore.html#global">Maps</a><a href="shows-global.html">Findings</a><a href="https://source.coop/wildland-almanac/global">Download&nbsp;↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="prop-foot">Water years run October&ndash;September: water year 1985 runs from October&nbsp;1984 to September&nbsp;1985. Water year 2026 (30&nbsp;m) and 2024 and 2025 (global) are provisional. <a href="data.html">Layer details, units and caveats →</a></p>
+  </div>
+</section>
+
+<section class="properties">
+  <div class="wrap">
+    <h2>Six themes at 30&nbsp;m</h2>
+    <p class="prop-lede">Each property and year is a separate Cloud-Optimized GeoTIFF.</p>
+    <table class="prop-table">
+      <thead>
+        <tr><th>Theme</th><th>Layers</th><th>Coverage</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="theme">Vegetation cover &amp; structure</td>
+          <td class="count">5 layers</td>
+          <td>Fractional cover of trees, shrubs, herbaceous plants and bare ground, plus areal-mean canopy height.</td>
+        </tr>
+        <tr>
+          <td class="theme">Carbon</td>
+          <td class="count">6 layers</td>
+          <td>Includes aboveground live biomass mapped each year, as well as the annual growth, die-off and disturbance losses, and gross primary production. The combination of datasets allows largely independent estimates of annual aboveground live biomass change based on the stock-change and gain-loss methods.<span class="vtag">new: change record</span></td>
+        </tr>
+        <tr>
+          <td class="theme">Water</td>
+          <td class="count">6 layers</td>
+          <td>Evapotranspiration and runoff are provided based on both observed and fixed precipitation, along with soil moisture.</td>
+        </tr>
+        <tr>
+          <td class="theme">Fire</td>
+          <td class="count">5 layers</td>
+          <td>The annual probability a pixel will burn in a large wildfire and the expected local severity of burning in a fire.<span class="vtag">new in 2027.0</span></td>
+        </tr>
+        <tr>
+          <td class="theme">Tree die-off vulnerability</td>
+          <td class="count">2 layers</td>
+          <td>Drought exposure of the tree canopy, as it occurred and under a fixed severe drought. California only in 2027.0. Note: the benchmark scores for die-off vulnerability are poor and the data set is being provided for basic research and exploration. <a href="bench-ca-dieoff.html">How these layers are graded&nbsp;&rarr;</a></td>
+        </tr>
+        <tr>
+          <td class="theme">Disturbance</td>
+          <td class="count">2 layers</td>
+          <td>Tree cover and biomass lost at detected disturbances.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="prop-foot"><a href="data.html">See full layer details, units, and caveats, for all three products →</a></p>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="wrap">
+    <div class="show-grid">
+      <div class="chrome">
+        <div class="chrome-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="chrome-url">cog-viewer &nbsp;·&nbsp; CONUS Carbon_AGB &nbsp;·&nbsp; 2025</span>
+        </div>
+        <div class="chrome-body">
+          <img src="img/agb_2025_conus.png" width="900" height="590"
+               alt="Aboveground live biomass across the contiguous U.S., 2025, 30 m. The Pacific Northwest's coastal and Cascade forests read brightest, then the southern Appalachians and the eastern forests; the dry interior West and the Plains read low.">
+        </div>
+        <div class="chrome-legend">
+          <span>0</span><span class="ramp"></span><span>300+&nbsp;Mg/ha</span>
+        </div>
+      </div>
+
+      <div class="show-text">
+        <h2>See it before you download it</h2>
+        <p><strong>Aboveground live biomass, 2025.</strong> Each pixel's live aboveground biomass, in megagrams dry mass per hectare. It is highest in the Pacific Northwest's coastal and Cascade forests, as well as the southern Appalachians and eastern forests, and lowest across the interior West and the Plains.</p>
+        <p>Every layer can be opened directly into your GIS or analysis software, without an account or a download.</p>
+
+        <div class="yearpick">
+          <label for="heroYr">Water year</label>
+          <input type="range" id="heroYr" min="0" max="5" value="4" step="1">
+          <span class="yrnum" id="heroYrOut">2025</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" id="heroOpen" target="_blank" rel="noopener" href="#">Open 2025 in the viewer <span class="arrow">&#8599;</span></a>
+          <a class="btn ghost" href="explore.html">View every layer, every year <span class="arrow">&rarr;</span></a>
+        </div>
+        <p class="show-note">The image is a fixed preview of 2025. Move the slider through the CONUS years and the button
+        opens that year. California's files cover every year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>The Wildland Almanac</h4>
+        <p>An open geospatial record of how wildland landscapes change: California and the contiguous U.S. at 30&nbsp;m, the world at 500&nbsp;m. Developed by M. L. Goulden, Department of Earth System Science, University of California, Irvine, in collaboration with university scientists. Released under CC BY 4.0.</p>
+      </div>
+      <div>
+        <h4>Cite as</h4>
+        <div class="cite">Goulden, M.L. (2026). The Wildland Almanac (Release 2027.0): California 30&nbsp;m, CONUS 30&nbsp;m and Global 500&nbsp;m. Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Use of these data is subject to the University of California disclaimer. <a href="data.html#license">License &amp; terms →</a></p>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 0">What has been posted, and when: <a href="data.html#release-notes">Release notes →</a></p>
+      </div>
+    </div>
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var VIEWER = "https://source-cooperative.github.io/cog-viewer/";
+  var DATA   = "https://data.source.coop/wildland-almanac/conus/v2027.0/";
+  var YEARS  = [1990, 2000, 2010, 2020, 2025, 2026];
+  var s = document.getElementById("heroYr"),
+      o = document.getElementById("heroYrOut"),
+      b = document.getElementById("heroOpen");
+  if(!s || !o || !b) return;
+  function build(){
+    var y = YEARS[parseInt(s.value, 10)];
+    o.textContent = y;
+    b.innerHTML = 'Open ' + y + ' in the viewer <span class="arrow">&#8599;</span>';
+    var cog = DATA + "Carbon_AGB/WildlandAlmanac_CONUS_Carbon_AGB_" + y + ".tif";
+    var q = new URLSearchParams();
+    q.set("url", cog); q.set("mode","single"); q.set("rescale","0,300");
+    q.set("colormap","viridis"); q.set("nodata","-9999");
+    b.href = VIEWER + "?" + q.toString();
+  }
+  s.addEventListener("input", build);
+  build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire · How the 30 m data compare: California - The Wildland Almanac</title>
+<!--site-meta-->
+<meta name="description" content="Fire · How the 30 m data compare: California - The Wildland Almanac: what holds up, what to watch for, and the tests behind it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="Fire · How the 30 m data compare: California - The Wildland Almanac">
+<meta property="og:description" content="Fire · How the 30 m data compare: California - The Wildland Almanac: what holds up, what to watch for, and the tests behind it.">
+<meta property="og:url" content="https://wildlandalmanac.org/bench-ca-fire.html">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
+<style>:root {
+  --paper: #fbfaf7; --card: #ffffff; --ink: #1f2421; --ink2: #4a524c; --muted: #767d77; --rule: #e3e1da; --rule2: #d2cfc6;
+  --accent: #2f5d3a; --accentsoft: #e8efe6; --link: #1a4f78; --warn: #7a5200; --warnbg: #fbf2df; --mock: #7a3b9a; --mockbg: #f4ecf8;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --cover: #2f7a3f; --loss: #c2502a; --teal: #21706d; --olive: #66791f; --blue: #2a78d6;
+  --prov: rgba(150, 120, 60, 0.10); --shade: rgba(150, 120, 60, 0.20); --grid: #e7e5de; --base: #c3c2b7; --ttbg: #ffffff;
+  --dneg: #2a78d6; --dmid: #f0efec; --dpos: #e34948; --band: rgba(47, 93, 58, 0.10);
+  --serif: Georgia, "Times New Roman", serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --shade: rgba(229, 184, 102, 0.16); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); } }
+:root[data-theme="dark"] {
+  --paper: #121513; --card: #1a1e1b; --ink: #e8ebe7; --ink2: #b8bfb9; --muted: #8b938c; --rule: #2a302b; --rule2: #39403a;
+  --accent: #86c08f; --accentsoft: #1d2a20; --link: #8fbde6; --warn: #e5b866; --warnbg: #2a2314; --mock: #c99be0; --mockbg: #261c2b;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --cover: #73bd6a; --loss: #e8804c; --teal: #5fb7aa; --olive: #b4c352; --blue: #3987e5;
+  --prov: rgba(229, 184, 102, 0.09); --shade: rgba(229, 184, 102, 0.16); --grid: #262b27; --base: #3a403b; --ttbg: #20251f; color-scheme: dark;
+  --dneg: #3987e5; --dmid: #383835; --dpos: #e66767; --band: rgba(134, 192, 143, 0.12); }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); margin: 0; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mockbar { background: var(--mockbg); color: var(--mock); font: 600 12.5px/1.4 var(--mono); letter-spacing: .02em; border-bottom: 1px solid var(--rule); }
+.mockbar .wrap { padding-block: 7px; }
+header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding-block: 14px;
+  justify-content: space-between;
+}
+.brand { font: 700 19px/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+nav.site { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; }
+nav.site a { color: var(--ink2); text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+nav.site a.on { color: var(--accent); border-bottom-color: var(--accent); }
+.crumbs { font: 12.5px/1.4 var(--mono); color: var(--muted); padding-top: 18px; }
+.crumbs a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.12; margin: 10px 0 8px; font-weight: 700; }
+h2 { font-size: 25px; line-height: 1.2; margin: 0 0 6px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 66ch; margin: 0 0 14px; }
+.spec { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: .02em; text-transform: uppercase; padding: 8px 0 22px; border-bottom: 1px solid var(--rule); }
+section.block { padding: 30px 0 8px; border-bottom: 1px solid var(--rule); }
+section.block > p, .prose { max-width: 70ch; color: var(--ink2); }
+.eyebrow { font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 18px; margin: 4px 0 8px; }
+.grid4 > div { min-width: 0; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 14px 12px; min-width: 0; }
+.tile .k { font: 600 11.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tile .v { font: 700 30px/1.15 var(--serif); margin: 6px 0 4px; color: var(--ink); }
+.tile .v small { font: 600 14px var(--sans); color: var(--ink2); margin-left: 4px; }
+.tile .d { font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+.tile.flag { border-color: var(--rule2); }
+.tile.flag .k::after { content: " · size uncertain"; color: var(--warn); }
+figure.map { margin: 18px 0 6px; }
+.capt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font: 600 12.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 6px; }
+.capt .when { color: var(--muted); font-weight: 500; }
+.mapimg { display: block; width: 100%; height: auto; margin: 8px 0 4px; }
+.mapimg.dk { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapimg.lt { display: none; } :root:not([data-theme="light"]) .mapimg.dk { display: block; } }
+:root[data-theme="dark"] .mapimg.lt { display: none; } :root[data-theme="dark"] .mapimg.dk { display: block; }
+.scale { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink2); flex-wrap: wrap; }
+.scale .bar { height: 10px; width: min(320px, 60vw); border-radius: 2px; }
+.scale .ends { display: flex; justify-content: space-between; width: min(320px, 60vw); font: 12px var(--mono); color: var(--muted); }
+.srcline { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 26px; margin: 18px 0 8px; }
+.grid2 > div, .grid3 > div { min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; margin: 14px 0 8px; }
+.ctitle { font: 600 14.5px/1.35 var(--sans); color: var(--ink); margin: 0 0 2px; }
+.csub { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.chart .svgholder { width: 100%; }
+.chart svg { display: block; overflow: visible; font-family: var(--sans); }
+.chart .ax { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .cat { font-size: 12px; fill: var(--ink2); }
+.chart .val { font-size: 11.5px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+.chart .dl { font-size: 12px; fill: var(--ink2); font-weight: 600; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .base { stroke: var(--base); stroke-width: 1; }
+.chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .end { stroke: var(--paper); stroke-width: 2; }
+.chart .hov { stroke: var(--paper); stroke-width: 2; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .prov { fill: var(--prov); }
+.chart .shade { fill: var(--shade); }
+.csub .swatch { display: inline-block; width: 12px; height: 9px; background: var(--shade); vertical-align: 0; margin-right: 4px; }
+.chart .provlab { font: 10.5px var(--mono); fill: var(--warn); }
+.chart .bar, .chart .seg { stroke: var(--paper); stroke-width: 1; }
+.chart .bar.on, .chart .seg.on { filter: brightness(1.12); }
+.chart .refl { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink2); margin: 2px 0 4px; }
+.legend i, .tt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tt { position: fixed; z-index: 20; pointer-events: none; background: var(--ttbg); color: var(--ink); border: 1px solid var(--rule2); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 260px; }
+.tt b { font-weight: 700; } .tt em { color: var(--warn); font-style: normal; font-size: 11px; margin-left: 4px; }
+.tt span { float: right; margin-left: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tt .tot { border-top: 1px solid var(--rule); margin-top: 3px; padding-top: 3px; } .tt .note { color: var(--muted); font-size: 11.5px; }
+details.datatable { margin: 4px 0 2px; font-size: 12.5px; }
+details.datatable summary { cursor: pointer; color: var(--link); width: max-content; }
+.tablewrap { overflow-x: auto; max-height: 260px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 4px; margin-top: 4px; }
+.tablewrap table, table.ev, table.spec { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tablewrap th, .tablewrap td { padding: 3px 8px; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.tablewrap td.n { text-align: right; } .tablewrap th { position: sticky; top: 0; background: var(--card); color: var(--ink2); font-weight: 600; }
+.note-box { background: var(--warnbg); border: 1px solid var(--rule2); border-radius: 6px; padding: 14px 16px; margin: 18px 0; color: var(--ink); }
+.note-box h3 { margin-bottom: 6px; } .note-box ul { margin: 6px 0 0 18px; padding: 0; } .note-box li { margin: 3px 0; color: var(--ink2); }
+.synth { background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; padding: 16px 18px; margin: 20px 0; }
+.pill { display: inline-block; font: 600 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; margin-right: 6px; }
+.pill.hi { background: var(--accent); color: var(--paper); } .pill.lo { background: var(--warnbg); color: var(--warn); border: 1px solid var(--rule2); }
+.evwrap { overflow-x: auto; }
+table.ev th, table.ev td { border: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; text-align: left; font-size: 14px; color: var(--ink2); }
+table.ev th { background: var(--card); color: var(--ink); font-family: var(--serif); font-size: 15px; }
+table.ev td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+table.ev ul { margin: 0; padding-left: 16px; } table.ev li { margin: 2px 0; }
+.pref { font: 600 11.5px var(--mono); color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px 8px; min-width: 0; }
+.panel .plab, .capt .plab { font: 700 13px var(--mono); color: var(--accent); margin-right: 8px; text-transform: none; }
+table.spec td { border-bottom: 1px solid var(--rule); padding: 7px 8px; vertical-align: top; font-size: 14px; color: var(--ink2); }
+table.spec td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+footer.site { padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 24px; margin: 16px 0 6px; }
+.finding { border-top: 2px solid var(--accent); padding-top: 8px; min-width: 0; }
+.finding h3 { font-size: 16.5px; } .finding p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink2); }
+.finding.caveat { border-top-color: var(--warn); }
+.dk-only { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lt-only { display: none !important; } :root:not([data-theme="light"]) .dk-only { display: block !important; } }
+:root[data-theme="dark"] .lt-only { display: none !important; } :root[data-theme="dark"] .dk-only { display: block !important; }
+.maps2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 26px; }
+.maps2 > figure { min-width: 0; margin: 14px 0 4px; }
+.flagtag { font: 600 11px var(--mono); color: var(--warn); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; }
+.chart .reflab { font: 11px var(--sans); fill: var(--ink2); }
+.chart .band { fill: var(--band); }
+.chart .cat.hl { fill: var(--accent); font-weight: 700; }
+.chart .tileframe { fill: none; stroke: var(--rule); }
+.chart .tile { stroke: var(--paper); stroke-width: .5; cursor: crosshair; }
+.chart .tile.on { stroke: var(--ink); stroke-width: 1.5; }
+.sec-lede { max-width: 72ch; color: var(--ink2); margin: 0 0 14px; }
+figure.bench { margin: 14px 0 18px; }
+figure.bench img { display: block; width: 100%; height: auto; border: 1px solid var(--rule2); border-radius: 6px; background: #ffffff; }
+figure.bench figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+p.panels { font-size: 14.5px; color: var(--ink2); margin: 0 0 8px; max-width: 80ch; }
+p.panels b { font: 700 12.5px var(--mono); color: var(--accent); margin-right: 6px; }
+.tw { overflow-x: auto; margin: 14px 0 20px; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+.tw th { text-align: left; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 0 14px 8px 0; border-bottom: 1px solid var(--rule2); vertical-align: bottom; }
+.tw td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink2); vertical-align: top; }
+.tw tr:last-child td { border-bottom: none; }
+.tw td.axis { color: var(--ink); font-weight: 600; white-space: nowrap; width: 160px; }
+.tw td ul { margin: 0; padding-left: 16px; } .tw td li { margin: 2px 0; }
+table.spectable td { padding: 8px 14px 8px 0; font-size: 14px; }
+table.spectable td:first-child { color: var(--ink); font-weight: 600; width: 28%; }
+.note { margin: 16px 0; padding: 14px 18px; max-width: 82ch; background: var(--accentsoft); border: 1px solid var(--rule2); border-radius: 6px; font-size: 14.5px; color: var(--ink2); }
+.note.warn { background: var(--warnbg); } .note b { color: var(--ink); }
+.axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 8px; }
+.axcard { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--card); padding: 14px 16px; min-width: 0; }
+.axcard h3 { font-size: 15.5px; margin: 0 0 6px; } .axcard p { margin: 0; font-size: 14px; color: var(--ink2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
+a.card-link { display: block; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); padding: 14px 16px; color: inherit; text-decoration: none; min-width: 0; }
+a.card-link:hover, a.card-link:focus-visible { border-color: var(--accent); }
+a.card-link .k { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+a.card-link h3 { font-size: 16.5px; margin: 4px 0; } a.card-link p { margin: 0; font-size: 14px; color: var(--ink2); }
+a.card-link .verdict { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+a.card-link.soon { border-style: dashed; }
+.panel.pending { border-style: dashed; background: transparent; }
+.panel.pending .pendnote { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; }
+.product { border-top: 2px solid var(--ink); margin-top: 26px; padding-top: 10px; }
+.product > .eyebrow { margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+.gr2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;align-items:baseline;margin:4px 0 6px}
+.gr2 .gl{font:600 10.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gr2 .tag{margin:0;justify-self:start}
+.scorewrap{overflow-x:auto;margin:12px 0 4px}
+table.score{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;table-layout:fixed}table.score col.p{width:11.5em}
+table.score th,table.score td{padding:6px 7px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+table.score thead th{font:600 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.score thead tr:first-child th{font-size:12.5px;color:var(--ink2);border-bottom:none;padding-bottom:0}
+table.score .g0{border-left:2px solid var(--rule2);padding-left:10px}
+table.score td.k{font-weight:600;white-space:nowrap}
+table.score td a{text-decoration:none}table.score td a .tag{cursor:pointer}table.score td a:hover .tag,table.score td a:focus-visible .tag{background:var(--accentsoft)}
+table.score .tag{font-size:10.5px;white-space:normal;margin:0}
+table.score td.na{color:var(--muted)}
+.scorelinks{font:13px/1.6 var(--mono);margin:6px 0 0}.scorelinks a{margin-right:18px;display:inline-block;white-space:nowrap}
+
+
+.tag{display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.03em;padding:1px 8px;border-radius:9px;border:1px solid var(--rule2);color:var(--ink2);margin:1px 4px 1px 0}
+.tag.ok{border-color:var(--s3);color:var(--s3)}.tag.mid{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--loss);color:var(--loss)}
+.tag.blue{border-color:var(--s1);color:var(--s1)}.tag.pend{border-style:dashed}.tag.warn{border-color:var(--accent);border-style:dashed;color:var(--ink2)}
+.rtags{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:4px 0 6px}
+.readdef{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:12px 0 6px;font-size:13.5px;color:var(--ink2)}.readdef dt,.readdef dd{margin:0}.tag i{font-style:normal;font-weight:400;opacity:.8}
+.kind{font:600 11px/1.4 var(--mono);letter-spacing:.03em;color:var(--muted);white-space:nowrap}.kind.train,.kind.cal,.kind.ctx{color:var(--warn)}
+table.tests{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+table.tests th,table.tests td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+table.tests th{font:600 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.tests td.prev{color:var(--muted)}table.glance td.k{white-space:nowrap;font-weight:600}
+table.hw{border-collapse:collapse;width:100%;margin:14px 0 6px}table.hw th{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:6px 10px;border-bottom:2px solid var(--rule2)}
+table.hw td{vertical-align:top;padding:8px 10px;border-right:1px solid var(--rule);font-size:14.5px;color:var(--ink2);width:33%}table.hw td:last-child{border-right:none}
+table.hw ul{margin:0;padding-left:18px}table.hw li{margin:3px 0}table.hw th.h{color:var(--s3)}table.hw th.w{color:var(--accent)}table.hw th.n{color:var(--loss)}
+@media(max-width:700px){table.hw,table.hw tbody,table.hw tr,table.hw td,table.hw th{display:block;width:auto}table.hw td{border-right:none;border-bottom:1px solid var(--rule)}}
+.layers{font:12.5px/1.5 var(--mono);color:var(--muted);margin:-2px 0 8px}
+.pending{border:1px dashed var(--rule2);border-radius:6px;padding:8px 12px;font-size:13.5px;color:var(--ink2);margin:10px 0}
+.reads{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:22px 28px;margin:14px 0}
+.gcard{border-top:2px solid var(--accent);padding-top:8px;min-width:0}.gcard h3{font-size:17px;margin:0 0 4px}
+.gcard img,.fig img{width:100%;height:auto;display:block;margin:6px 0}.gcard .cap,.fig .cap{font-size:13px;color:var(--muted)}
+.gcard a.go{font-size:13.5px}.fig{margin:10px 0}.fig.pair img{max-width:760px;margin:6px auto}.fig.pair .cap{text-align:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px 24px;margin:12px 0}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:14px}
+main a{text-decoration-thickness:1px;text-underline-offset:2px}details.datatable summary{color:var(--ink2)}
+details.morefigs{margin:18px 0 4px}details.morefigs summary{cursor:pointer;font:600 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+table.mini{border-collapse:collapse;margin:6px 0 4px;font-size:13px}table.mini th,table.mini td{border-bottom:1px solid var(--rule);padding:2px 10px 2px 0;text-align:right;vertical-align:baseline}
+table.mini th{font:600 11px/1.4 var(--mono);letter-spacing:.03em;color:var(--muted);text-transform:none}table.mini td:first-child,table.mini th:first-child{text-align:left;color:var(--ink2)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">The Wildland Almanac</a><nav class="site" aria-label="Site"><a href="data.html">Data Guide</a><a href="explore.html">View the Maps</a><a href="shows.html">What It Shows</a><a href="benchmarking.html" class="on">Benchmarking</a><a href="use.html">Use It</a><a href="about.html">About</a><a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a></nav></div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / <a href="benchmarking.html">Benchmarking</a> / <a href="bench-california.html">California</a> / Fire</div>
+<div class="eyebrow">California · Fire</div><h1>Where fire burns is ranked in every period since 1986; FSim and Pyrologix score higher in recent years</h1><p class="layers">Fire_BurnProb · Fire_BurnProbStandReplacing · Fire_Severity*</p><span class="gr2"><span class="gl">Spatial</span><span class="tag mid">Middle tier · <i>where fire burns, against FSim (Moran et al.) and Pyrologix</i></span><span class="gl">Through time</span><span class="tag ok">Top tier · <i>where fire burns, year by year from 1986: skill holds in every period, above the 2026.1 layers in most years and above simple maps</i></span></span><span class="rtags"><span class="tag ok">Top tier · <i>fire severity</i></span><span class="tag warn">Use with caution · <i>level: about half the burned area recorded</i></span></span>
+<table class="hw"><tr><th class="h">Holds up</th><th class="w">Watch for</th><th class="n">Not for</th></tr><tr><td><ul><li>High-severity fire is ranked within each tree-cover class at AUC 0.66, against 0.53 for the 2026.1 flame length and 0.53 for tree cover alone; in 2021–22, 0.65 against 0.50 for Pyrologix flame length</li><li>Where fire burns is ranked in every period since 1986 (0.53–0.59), above the 2026.1 layers in 30 of 39 years and above every simple map</li><li>Severity holds in the forward test, 2022–24 (AUC 0.65, against 0.53 for the 2026.1 flame length)</li></ul></td><td><ul><li>Where fire burned, FSim (Moran et al.) and Pyrologix scored higher in the years they cover (0.60 and 0.54, against 0.51 and 0.47 here)</li><li>In the forward test, 2021–24, the 2027.0 and 2026.1 burn probability are level (0.53 and 0.54); in 2021 tree cover alone scored as well as every map, FSim included</li><li>Burn probability runs at about half the burned area recorded (MTBS recorded 1.9 times the area it implies, 2.4 times in 2021–24): scale it before reading it as an annual probability</li></ul></td><td><ul><li>A forecast of a coming season: the layers carry long-run conditions, not weather</li></ul></td></tr></table>
+<section class="block"><div class="eyebrow">What was compared</div><p>Every score is on MTBS wildfires the maps did not see, back to 1986; 2021–24 is a forward test. The 2026.1 California fire layers were scored on the same fires, FSim (Moran et al.) on 2020–23 and Pyrologix on 2021–22. Top-fifth capture is the share of burned area in the fifth of the land a map ranks highest (a random map scores 0.20); severity is ranked within tenths of pre-fire tree cover, so a map gets no credit for knowing that forests burn hotter than grass.</p>
+<div class="spec"><span>30 m</span><span>MTBS wildfires 1986–2024</span><span>95% intervals from a paired bootstrap over fires</span></div>
+<figure class="fig pair"><img src="img/bench30/ca_fire_forward.png?v=f1ecf31f" alt="The 2020 map beside the fires of 2021–24: a forward test. Burn probability of the 2020 landscape times 4 years, beside the MTBS wildfire area burned in 2021–24; 1.5 km cells, one color scale. Expected 1.8% of the mapped area, burned 3.4%."><p class="cap">The 2020 map beside the fires of 2021–24: a forward test. Burn probability of the 2020 landscape times 4 years, beside the MTBS wildfire area burned in 2021–24; 1.5 km cells, one color scale. Expected 1.8% of the mapped area, burned 3.4%.</p></figure>
+<figure class="fig pair"><img src="img/bench30/ca_fire_i2.png?v=a928422c" alt="Pattern, not a test: these maps were made by models that learned from most of these fires. Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells. Expected 11.6% of the mapped area, burned 20.6%."><p class="cap">Pattern, not a test: these maps were made by models that learned from most of these fires. Burn probability of the 2000 landscape, times 24 years, beside the MTBS wildfire area that burned in 2001–24; 1.5 km cells. Expected 11.6% of the mapped area, burned 20.6%.</p></figure>
+<div class="grid2"><div style="grid-column:1/-1"><p class="ctitle">Where fire burned: top-fifth capture by fire year, 1986–2024</p><p class="csub">share of burned area; each map's years in a block, with its score over all years as a solid line; FSim (Moran et al.) for 2020–23, the years its maps cover, scored on the cells they cover (there the two releases score 0.004–0.007 lower than on all cells); the dashed line is a random map (0.20); years with fewer than 10 fires left blank; 2027.0: backcast 1986–2000 · held out 2001–20 · forward 2021–24</p><div id="ca_fire_loc"></div></div><div style="grid-column:1/-1"><p class="ctitle">How severely it burned: ranking of high-severity fire by fire year</p><p class="csub">AUC within tree-cover tenths, MTBS high severity; each map's years in a block, with its score over those years as a solid line; Pyrologix flame length for 2021–22, from its one 2021 map; the dashed line is no skill (0.50); years with fewer than 10 fires left blank; 2027.0: backcast to 2012 · held out 2013–21 · forward 2022–24</p><div id="ca_fire_sev"></div></div><div><p class="ctitle">The curve behind top-fifth capture beside FSim (Moran et al.), 2020–23</p><p class="csub">share of burned area (up) inside the share of land each map ranks highest (across), same fires and cells; top-fifth capture in brackets</p><div id="ca_fire_curve_moran"></div></div><div><p class="ctitle">The curve behind top-fifth capture, 1986–2024</p><p class="csub">share of burned area (up) inside the share of land each map ranks highest (across); top-fifth capture is the height at 0.20, given in brackets</p><div id="ca_fire_curve_bp"></div></div><div><p class="ctitle">The curve behind the severity score, 1986–2024</p><p class="csub">high-severity pixels found (up) against other burned pixels flagged (across), within tree-cover tenths; the area under each curve is the AUC, given in brackets; MTBS high</p><div id="ca_fire_curve_sev"></div></div></div>
+</section>
+<section class="block"><div class="eyebrow">The tests</div><table class="tests"><tr><th>Test</th><th>Reference</th><th>Kind</th><th>Release 2027.0</th><th>Release 2026.1</th></tr><tr><td>Where fire burned, 2020–23, matched</td><td>MTBS wildfires, 166 fires; scored beside FSim (Moran et al.)</td><td><span class="kind ind">Independent</span></td><td>0.513; FSim 0.604; difference -0.091 [-0.135, -0.033]</td><td class="prev">0.458</td></tr><tr><td>Where fire burned, 2021–22, matched</td><td>MTBS wildfires, 58 fires; scored beside Pyrologix</td><td><span class="kind ind">Independent</span></td><td>0.472; Pyrologix 0.535; difference -0.063 [-0.098, -0.003]</td><td class="prev">0.505</td></tr><tr><td>Where fire burned, 1986–2024</td><td>1,723 MTBS wildfires</td><td><span class="kind ind">Independent</span></td><td>0.551; tree cover alone 0.366</td><td class="prev">0.456 (matched; 2026.1 reported 0.52 by its own design)</td></tr><tr><td>Where fire burned, by period</td><td>MTBS wildfires</td><td><span class="kind ind">Independent</span></td><td>1986–2000 0.55 · 2001–2010 0.59 · 2011–2020 0.54 · 2021–2024 0.53</td><td class="prev">1986–2000 0.40 · 2001–2010 0.48 · 2011–2020 0.43 · 2021–2024 0.54</td></tr><tr><td>Difference, 2027.0 minus 2026.1, 1986–2024</td><td>paired over fires</td><td><span class="kind ind">Independent</span></td><td>+0.095 [+0.045, +0.151]; 2027.0 higher in 30 of 39 years with 10 or more fires</td><td class="prev"></td></tr><tr><td>Where fire burned, 2001–2024 (the fire layers' own held-out test)</td><td>1,092 fires</td><td><span class="kind ind">Independent</span></td><td>0.552 vs best simple map 0.382 (+0.169, 95% CI +0.107 to +0.233)</td><td class="prev">0.467</td></tr><tr><td>High-severity fire, within tree-cover classes</td><td>MTBS high severity</td><td><span class="kind ind">Independent</span></td><td>AUC 0.657; tree cover alone 0.525</td><td class="prev">flame length AUC 0.531</td></tr><tr><td>Severity ranking, year by year</td><td>MTBS high severity</td><td><span class="kind ind">Independent</span></td><td>2027.0 higher in 38 of 38 years with 10 or more fires</td><td class="prev"></td></tr><tr><td>High-severity fire, 2021–22, matched</td><td>MTBS high severity; scored beside Pyrologix flame length (one 2021 map)</td><td><span class="kind ind">Independent</span></td><td>AUC 0.652; Pyrologix 0.500</td><td class="prev">flame length AUC 0.501</td></tr><tr><td>Stand-replacing severity (the fire layers' own held-out test)</td><td>tree-cover loss</td><td><span class="kind ind">Independent</span></td><td>AUC 0.645</td><td class="prev"></td></tr><tr><td>Where fire burned, 2021–24 (forward test)</td><td>124 MTBS wildfires</td><td><span class="kind ind">Independent</span></td><td>0.529 [0.387, 0.691]; tree cover alone 0.492</td><td class="prev">0.539</td></tr><tr><td>High-severity fire, 2022–24 (forward test)</td><td>MTBS high severity, 54 fires</td><td><span class="kind ind">Independent</span></td><td>AUC 0.653 [0.623, 0.691]; tree cover alone 0.517</td><td class="prev">flame length AUC 0.525</td></tr><tr><td>Where fire burned, ranked on LANDFIRE-burnable land only</td><td>MTBS wildfires; LANDFIRE FBFM40 2023 burnable fuel models</td><td><span class="kind ind">Independent</span></td><td>scores 0.03 to 0.04 lower than on the cells the layer covers (2021–24: 0.42, 0.65, 0.54, 0.66, against 0.45, 0.69, 0.57, 0.71)</td><td class="prev"></td></tr><tr><td>Expected against burned area, 2001–24</td><td>MTBS wildfire area burned</td><td><span class="kind ind">Independent</span></td><td>MTBS recorded 1.9 times the area the burn probability implies (2.4 times in 2021–24)</td><td class="prev"></td></tr><tr><td>Share of burned area in the top fifth, 2020–23, matched</td><td>MTBS wildfires; scored beside FSim (Moran et al.)</td><td><span class="kind ind">Independent</span></td><td>2027.0 expected 0.41, burned 0.56; FSim (Moran et al.) expected 0.63, burned 0.61</td><td class="prev"></td></tr><tr><td>Precision where nothing happened, 1986–2025</td><td>pixels with no recorded fire, forest loss or tree mortality at any time: 38,981 forest and 55,402 rangeland pixels; sample, noise floor and signal to noise as defined under "Precision where nothing happened" on the benchmarking page</td><td><span class="kind int">Internal</span></td><td>burn probability noise floor 0.10%/yr in forest (average 0.75%/yr) and 0.09 in rangeland (average 0.36); drift -0.013%/yr per decade in forest; no change at Landsat satellite changes beyond the range of other years; little relation to wet and dry years (0.13); after high-severity fire burn probability falls 0.60%/yr, 11 times the year-to-year spread where nothing happened</td><td class="prev"></td></tr></table></section>
+<section class="block"><div class="eyebrow">Known artifacts</div><table class="tests"><tr><th>Artifact</th><th>What was done</th></tr><tr><td>A blocky texture in burn probability</td><td>Corrected: the files were replaced in December 2026; copies downloaded before then carry it</td></tr><tr><td>Steps in some years</td><td>Burn probability is made consistent across those years; severity steps at 2011–12, 2014–15, 2017–18, 2020–21 and 2023–24 are documented</td></tr><tr><td>Inside California, these files and the CONUS files differ by a uniform factor in the years both carry</td><td>+0.9% in 2000, −2.3% in 2010 and 2020; each product is made consistent on its own area</td></tr><tr><td>The late-1980s maps see a shortened fire history and run somewhat high</td><td>Documented</td></tr></table></section>
+<nav class="pnav"><a href="bench-ca-dist.html">← Disturbance</a><a href="bench-california.html">All California benchmarks</a><a href="bench-ca-water.html">Water →</a></nav>
+</main>
+<footer class="site"><div class="wrap"><p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p></div></footer>
+<script>(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const charts = [];
+  let tt;
+  function tip() {
+    if (!tt) { tt = document.createElement('div'); tt.className = 'tt'; tt.hidden = true; document.body.appendChild(tt); }
+    return tt;
+  }
+  function showTip(html, ev) {
+    const t = tip(); t.innerHTML = html; t.hidden = false;
+    const pad = 14, w = t.offsetWidth, h = t.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+    t.style.left = Math.max(8, x) + 'px'; t.style.top = Math.max(8, y) + 'px';
+  }
+  function hideTip() { if (tt) tt.hidden = true; }
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, cls, anchor) {
+    const t = el('text', { x, y, class: cls || 'ax', 'text-anchor': anchor || 'start' }, parent);
+    t.textContent = s; return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function nice(lo, hi, n) {
+    const span = hi - lo || Math.abs(hi) || 1, step0 = span / (n || 5), mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) || 10 * mag;
+    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, ticks = [];
+    for (let v = a; v <= b + step / 1e6; v += step) ticks.push(+v.toFixed(10));
+    return { lo: a, hi: b, ticks };
+  }
+  function table(host, head, rows) {
+    const d = document.createElement('details'); d.className = 'datatable';
+    const s = document.createElement('summary'); s.textContent = 'Show the numbers'; d.appendChild(s);
+    const wrap = document.createElement('div'); wrap.className = 'tablewrap';
+    let h = '<table><thead><tr>' + head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
+    rows.forEach(r => { h += '<tr>' + r.map((x, i) => (i ? '<td class="n">' : '<td>') + esc(x) + '</td>').join('') + '</tr>'; });
+    wrap.innerHTML = h + '</tbody></table>'; d.appendChild(wrap); host.appendChild(d);
+  }
+  function legend(host, series) {
+    if (series.length < 2) return;
+    const l = document.createElement('div'); l.className = 'legend';
+    l.innerHTML = series.map(s => '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + '</span>').join('');
+    host.appendChild(l);
+  }
+  function mount(host, spec, draw) {
+    host.classList.add('chart');
+    const holder = document.createElement('div'); holder.className = 'svgholder';
+    host.appendChild(holder);
+    const render = () => { holder.innerHTML = ''; draw(holder, Math.max(160, holder.clientWidth || host.clientWidth || 600)); };
+    charts.push(render); render();
+    let lastW = holder.clientWidth;
+    requestAnimationFrame(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; render(); } });
+  }
+  let rt; const redraw = () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(f => f()), 120); };
+  window.addEventListener('resize', redraw);
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw); } catch (e) { }
+  try { new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); } catch (e) { }
+  function cssv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888888'; }
+  function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+  function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; }
+
+  function line(host, sp) {
+    legend(host, sp.series);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, direct = sp.labels !== false && sp.series.length > 1 && sp.series.length <= 4;
+      const m = { l: 52, r: direct ? 92 : 16, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'chart' }, holder);
+      const xs = sp.x, all = sp.series.flatMap(s => s.values.filter(v => v != null)).concat((sp.refs || []).map(r => r.value));
+      let lo = Math.min(...all), hi = Math.max(...all);
+      if (sp.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      if (sp.yDomain) { lo = sp.yDomain[0]; hi = sp.yDomain[1]; }
+      const ny = nice(lo, hi, 4), x0 = xs[0], x1 = xs[xs.length - 1];
+      const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const a = X(sp.prov[0] - 0.5), b = X(Math.min(sp.prov[1] + 0.5, x1 + 0.5));
+        el('rect', { x: a, y: m.t, width: Math.min(b, W - m.r + 6) - a, height: H - m.t - m.b, class: 'prov' }, svg);
+        txt(svg, Math.min(b, W - m.r + 6), m.t - 7, 'provisional', 'provlab', 'end');
+      }
+      if (sp.shade) sp.shade.spans.forEach(s => {
+        const a = X(Math.max(s[0] - 0.5, x0)), b = X(Math.min(s[1] + 0.5, x1));
+        el('rect', { x: a, y: m.t, width: Math.max(1, b - a), height: H - m.t - m.b, class: 'shade' }, svg);
+      });
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 5 : (W < 700 ? 4 : 2);
+      if (sp.xticks) (W < 300 && sp.xticksNarrow ? sp.xticksNarrow : sp.xticks).forEach(v => txt(svg, X(v), H - 8, String(v), 'ax', 'middle'));
+      else xs.forEach((v, i) => { if ((v - x0) % step === 0 || i === xs.length - 1 && (v - x0) % step > step / 2) txt(svg, X(v), H - 8, String(v), 'ax', 'middle'); });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        txt(svg, m.l + 6, Y(rf.value) - 5, rf.label, 'reflab');
+      });
+      sp.series.forEach(s => {
+        let d = '', pen = false;
+        s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(xs[i]).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
+        el('path', { d, class: 'ln', style: 'stroke:' + s.color + (s.dash ? ';stroke-dasharray:5 4;stroke-width:2.5' : '') }, svg);
+        if (sp.dots) s.values.forEach((v, i) => { if (v != null) el('circle', { cx: X(xs[i]), cy: Y(v), r: 3, class: 'end', style: 'fill:' + s.color }, svg); });
+        let li = s.values.length - 1; while (li > 0 && s.values[li] == null) li--;
+        el('circle', { cx: X(xs[li]), cy: Y(s.values[li]), r: 3.5, class: 'end', style: 'fill:' + s.color }, svg);
+      });
+      if (direct) {
+        const lastv = s => { for (let i = s.values.length - 1; i >= 0; i--) if (s.values[i] != null) return s.values[i]; return 0; };
+        const ends = sp.series.map(s => ({ s, y: Y(lastv(s)) })).sort((a, b) => a.y - b.y);
+        for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+        ends.forEach(e => txt(svg, W - m.r + 8, e.y + 4, e.s.name, 'dl'));
+      }
+      const cross = el('line', { y1: m.t, y2: H - m.b, class: 'cross', visibility: 'hidden' }, svg);
+      const dots = sp.series.map(s => el('circle', { r: 4.5, class: 'hov', style: 'fill:' + s.color, visibility: 'hidden' }, svg));
+      const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
+      const move = ev => {
+        const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+        let i = 0;
+        xs.forEach((v, k) => { if (Math.abs(X(v) - px) < Math.abs(X(xs[i]) - px)) i = k; });
+        cross.setAttribute('x1', X(xs[i])); cross.setAttribute('x2', X(xs[i])); cross.setAttribute('visibility', 'visible');
+        sp.series.forEach((s, k) => { const v = s.values[i]; if (v == null) return; dots[k].setAttribute('cx', X(xs[i])); dots[k].setAttribute('cy', Y(v)); dots[k].setAttribute('visibility', 'visible'); });
+        const pv = (sp.prov && xs[i] >= sp.prov[0] ? ' <em>provisional</em>' : '')
+          + (sp.shade && sp.shade.label && sp.shade.spans.some(s => xs[i] >= s[0] && xs[i] <= s[1]) ? ' <em>' + esc(sp.shade.label) + '</em>' : '');
+        showTip('<b>' + (sp.xName ? esc(sp.xName) + ' ' : '') + xs[i] + '</b>' + pv + sp.series.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join(''), ev);
+      };
+      hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+      hit.addEventListener('pointerleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
+    });
+    table(host, [sp.xName || 'Year', ...sp.series.map(s => s.name)], sp.x.map((y, i) => [y, ...sp.series.map(s => sp.fmt(s.values[i]))]));
+  }
+
+  function hbar(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const rowH = 26, m = { l: Math.min(150, W * 0.34), r: 64, t: 6, b: 22 }, H = m.t + m.b + rowH * sp.items.length;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bar chart' }, holder);
+      const vals = sp.items.map(d => d.value), lo = Math.min(sp.min != null ? sp.min : 0, ...vals), hi = Math.max(0, ...vals), ny = nice(lo, hi, 4);
+      const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
+      ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, X(t), H - 6, sp.fmt(t, true), 'ax', 'middle'); });
+      sp.items.forEach((d, i) => {
+        const y = m.t + i * rowH + 4, h = rowH - 8, a = X(Math.min(0, d.value)), b = X(Math.max(0, d.value));
+        txt(svg, m.l - 8, y + h / 2 + 4, d.label, 'cat', 'end');
+        const r = el('rect', { x: a, y, width: Math.max(1, b - a), height: h, rx: 3, class: 'bar', style: 'fill:' + (d.color || sp.color) }, svg);
+        txt(svg, d.value >= 0 ? b + 6 : a - 6, y + h / 2 + 4, sp.fmt(d.value), 'val', d.value >= 0 ? 'start' : 'end');
+        const hit = el('rect', { x: m.l, y: y - 4, width: W - m.l - m.r, height: rowH, class: 'hit' }, svg);
+        const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(d.label) + '</b><div>' + sp.fmt(d.value) + (d.note ? ' · ' + esc(d.note) : '') + '</div>', ev); };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+      });
+    });
+    table(host, ['', sp.unit || 'value'], sp.items.map(d => [d.label, sp.fmt(d.value)]));
+  }
+
+  function stack(host, sp) {
+    legend(host, sp.stacks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 52, r: 12, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'stacked bars' }, holder);
+      const tot = sp.x.map((_, i) => sp.stacks.reduce((a, s) => a + Math.max(0, s.values[i]), 0)), ny = nice(0, Math.max(...tot), 4);
+      const bw = (W - m.l - m.r) / sp.x.length, Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const i0 = sp.x.indexOf(sp.prov[0]);
+        if (i0 >= 0) { el('rect', { x: m.l + i0 * bw, y: m.t, width: (sp.x.length - i0) * bw, height: H - m.t - m.b, class: 'prov' }, svg); txt(svg, W - m.r, m.t - 7, 'provisional', 'provlab', 'end'); }
+      }
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 5 : (W < 700 ? 3 : 2);
+      sp.x.forEach((v, i) => {
+        if ((v - sp.x[0]) % step === 0) txt(svg, m.l + (i + 0.5) * bw, H - 8, String(v), 'ax', 'middle');
+        let acc = 0; const segs = [];
+        sp.stacks.forEach(s => {
+          const v0 = Math.max(0, s.values[i]); const y1 = Y(acc + v0), y0 = Y(acc);
+          segs.push(el('rect', { x: m.l + i * bw + bw * 0.14, y: y1, width: bw * 0.72, height: Math.max(0, y0 - y1 - (acc + v0 > 0 ? 1 : 0)), class: 'seg', style: 'fill:' + s.color }, svg));
+          acc += v0;
+        });
+        const hit = el('rect', { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+        const mv = ev => {
+          segs.forEach(r => r.classList.add('on'));
+          const pv = sp.prov && v >= sp.prov[0] ? ' <em>provisional</em>' : '';
+          showTip('<b>' + v + '</b>' + pv + sp.stacks.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(s.values[i]) + '</span></div>').join('') + '<div class="tot">Total <span>' + sp.fmt(tot[i]) + '</span></div>', ev);
+        };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { segs.forEach(r => r.classList.remove('on')); hideTip(); });
+      });
+    });
+    table(host, ['Year', ...sp.stacks.map(s => s.name), 'Total'], sp.x.map((y, i) => [y, ...sp.stacks.map(s => sp.fmt(s.values[i])), sp.fmt(sp.stacks.reduce((a, s) => a + s.values[i], 0))]));
+  }
+
+  function group(host, sp) {
+    legend(host, sp.series);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 220, m = { l: 44, r: 10, t: 14, b: 34 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'grouped bars' }, holder);
+      const vv = sp.series.flatMap(s => s.values).filter(v => v != null).concat((sp.refs || []).map(r => r.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gw = (W - m.l - m.r) / sp.groups.length, n = sp.series.length, bw = Math.min(28, gw * 0.78 / n);
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const every = gw < 46 ? Math.ceil(46 / gw) : 1;
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null;
+      sp.groups.forEach((g, gi) => {
+        const cx = m.l + (gi + 0.5) * gw, lab = txt(svg, cx, H - 16, (shown ? shown.has(String(g)) : gi % every === 0) ? g : '', 'cat', 'middle');
+        if (!shown && every === 1 && gw < 70 && g.length > 9 && g.includes(' ')) { lab.textContent = g.split(' ')[0]; txt(svg, cx, H - 4, g.split(' ').slice(1).join(' '), 'cat', 'middle'); }
+        const has = sp.series.map((s, k) => k).filter(k => sp.series[k].values[gi] != null), ng = sp.compact ? has.length : n;
+        sp.series.forEach((s, k) => {
+          const v = s.values[gi]; if (v == null) return;
+          const slot = sp.compact ? has.indexOf(k) : k;
+          const x = cx - ng * bw / 2 + slot * bw + 1, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw - 2, height: Math.abs(Y(0) - Y(v)), rx: 2, class: 'bar', style: 'fill:' + s.color }, svg);
+          const hit = el('rect', { x: x - 1, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(g) + '</b><div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>' + sp.fmt(v) + '</span></div>' + (s.notes && s.notes[gi] ? '<div class="note">' + esc(s.notes[gi]) + '</div>' : ''), ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+      });
+      if (sp.ref) {
+        sp.ref.forEach(rf => {
+          const gi = rf.group, cx = m.l + (gi + 0.5) * gw;
+          el('line', { x1: cx - gw * 0.42, x2: cx + gw * 0.42, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        });
+      }
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+    });
+    table(host, ['', ...sp.series.map(s => s.name)], sp.groups.map((g, i) => [g, ...sp.series.map(s => s.values[i] == null ? '' : sp.fmt(s.values[i]))]));
+  }
+
+  function blocks(host, sp) {
+    legend(host, sp.blocks);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 240, m = { l: 44, r: 10, t: 16, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'bars by block' }, holder);
+      const vv = sp.blocks.flatMap(b => b.values).filter(v => v != null)
+        .concat((sp.refs || []).map(r => r.value), sp.blocks.filter(b => b.level).map(b => b.level.value));
+      const hi = sp.yMax || Math.max(0, ...vv), ny = nice(Math.min(0, ...vv), hi, 4);
+      const gap = sp.gap == null ? 2 : sp.gap, nslot = sp.blocks.reduce((a, b) => a + b.x.length, 0) + gap * (sp.blocks.length - 1);
+      const sw = (W - m.l - m.r) / nslot, bw = Math.max(1, Math.min(28, sw * 0.74));
+      const Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const shown = sp.ticks ? new Set(sp.ticks.map(String)) : null, every = Math.max(1, Math.ceil(40 / sw));
+      const lvl = [];
+      let s0 = 0;
+      sp.blocks.forEach(b => {
+        const X = i => m.l + (s0 + i + 0.5) * sw, n = b.x.length;
+        if (n <= 4) txt(svg, (X(0) + X(n - 1)) / 2, H - 8, n > 1 ? b.x[0] + '–' + String(b.x[n - 1]).slice(-2) : String(b.x[0]), 'ax', 'middle');
+        else b.x.forEach((x, i) => { if (shown ? shown.has(String(x)) : i % every === 0) txt(svg, X(i), H - 8, String(x), 'ax', 'middle'); });
+        b.values.forEach((v, i) => {
+          if (v == null) return;
+          const x = X(i) - bw / 2, r = el('rect', { x, y: Y(Math.max(0, v)), width: bw, height: Math.abs(Y(0) - Y(v)), rx: Math.min(2, bw / 3), class: 'bar', style: 'fill:' + b.color }, svg);
+          const hit = el('rect', { x: m.l + (s0 + i) * sw, y: m.t, width: sw, height: H - m.t - m.b, class: 'hit' }, svg);
+          const mv = ev => { r.classList.add('on'); showTip('<b>' + esc(b.name) + '</b><div><i style="background:' + b.color + '"></i>' + esc(b.x[i]) + ' <span>' + sp.fmt(v) + '</span></div>', ev); };
+          hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+          hit.addEventListener('pointerleave', () => { r.classList.remove('on'); hideTip(); });
+        });
+        if (b.level) lvl.push({ x1: m.l + s0 * sw, x2: m.l + (s0 + n) * sw, lv: b.level });
+        s0 += n + gap;
+      });
+      (sp.refs || []).forEach(rf => {
+        el('line', { x1: m.l, x2: W - m.r, y1: Y(rf.value), y2: Y(rf.value), class: 'refl' }, svg);
+        if (rf.label) txt(svg, m.l + 4, Y(rf.value) + 13, rf.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round');
+      });
+      lvl.forEach(({ x1, x2, lv }) => {
+        el('line', { x1, x2, y1: Y(lv.value), y2: Y(lv.value), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (lv.label) txt(svg, x1 + 2, Y(lv.value) - 6, lv.label, 'reflab', 'start')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      });
+    });
+    const xs = []; sp.blocks.forEach(b => b.x.forEach(x => { if (!xs.includes(x)) xs.push(x); }));
+    if (xs.every(x => !isNaN(+x))) xs.sort((a, b) => a - b);
+    table(host, ['', ...sp.blocks.map(b => b.name)], xs.map(x => [x, ...sp.blocks.map(b => { const i = b.x.indexOf(x); return i < 0 || b.values[i] == null ? '' : sp.fmt(b.values[i]); })]));
+  }
+
+  function range(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const rowH = 28, m = { l: Math.min(190, W * 0.4), r: 18, t: 6, b: 24 }, H = m.t + m.b + rowH * sp.rows.length;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'ranges' }, holder);
+      const vals = sp.rows.flatMap(r => [r.lo, r.hi]).concat(sp.ref != null ? [sp.ref] : []);
+      const ny = nice(sp.min != null ? sp.min : Math.min(...vals), sp.max != null ? sp.max : Math.max(...vals), 4);
+      const X = v => m.l + (v - ny.lo) / (ny.hi - ny.lo) * (W - m.l - m.r);
+      ny.ticks.forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: 'grid' }, svg); txt(svg, X(t), H - 7, sp.fmt(t, true), 'ax', 'middle'); });
+      if (sp.ref != null) el('line', { x1: X(sp.ref), x2: X(sp.ref), y1: m.t, y2: H - m.b, class: 'refl' }, svg);
+      const ours = sp.rows.find(r => r.hl);
+      if (ours) el('rect', { x: X(ours.lo), y: m.t, width: Math.max(2, X(ours.hi) - X(ours.lo)), height: H - m.t - m.b, class: 'band' }, svg);
+      sp.rows.forEach((r, i) => {
+        const y = m.t + i * rowH + rowH / 2, c = r.hl ? 'var(--accent)' : 'var(--s1)';
+        txt(svg, m.l - 10, y + 4, r.label, r.hl ? 'cat hl' : 'cat', 'end');
+        const shapes = [];
+        if (r.hi > r.lo) shapes.push(el('rect', { x: X(r.lo), y: y - 5, width: X(r.hi) - X(r.lo), height: 10, rx: 5, class: 'bar', style: 'fill:' + c }, svg));
+        else shapes.push(el('circle', { cx: X(r.lo), cy: y, r: 6, class: 'bar', style: 'fill:' + c }, svg));
+        const hit = el('rect', { x: 0, y: y - rowH / 2, width: W, height: rowH, class: 'hit' }, svg);
+        const mv = ev => { shapes.forEach(s => s.classList.add('on')); showTip('<b>' + esc(r.label) + '</b><div>' + (r.hi > r.lo ? sp.fmt(r.lo) + ' – ' + sp.fmt(r.hi) : sp.fmt(r.lo)) + ' ' + esc(sp.unit || '') + '</div>' + (r.note ? '<div class="note">' + esc(r.note) + '</div>' : ''), ev); };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { shapes.forEach(s => s.classList.remove('on')); hideTip(); });
+      });
+    });
+    table(host, ['', 'low', 'high', 'note'], sp.rows.map(r => [r.label, sp.fmt(r.lo), sp.fmt(r.hi), r.note || '']));
+  }
+
+  function tiles(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const nx = 36, ny = 18, cw = W / nx, H = Math.round(cw * ny) + 34;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'tile map' }, holder);
+      el('rect', { x: 0, y: 0, width: W, height: cw * ny, rx: 4, class: 'tileframe' }, svg);
+      const neg = cssv('--dneg'), mid = cssv('--dmid'), pos = cssv('--dpos'), L = Math.log2(sp.hi || 2);
+      const col = r => { const t = Math.max(-1, Math.min(1, Math.log2(r) / L)); return t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t); };
+      sp.cells.forEach(c => {
+        const [h, v, r, w] = c, x = h * cw, y = v * cw;
+        const rc = el('rect', { x: x + 0.5, y: y + 0.5, width: cw - 1, height: cw - 1, rx: 1.5, class: 'tile', style: 'fill:' + col(r) }, svg);
+        const mv = ev => { rc.classList.add('on'); showTip('<b>Tile h' + String(h).padStart(2, '0') + 'v' + String(v).padStart(2, '0') + '</b><div>ratio <span>' + r.toFixed(2) + '</span></div>' + (sp.wfmt ? '<div class="note">' + sp.wfmt(w) + '</div>' : ''), ev); };
+        rc.addEventListener('pointermove', mv); rc.addEventListener('pointerdown', mv);
+        rc.addEventListener('pointerleave', () => { rc.classList.remove('on'); hideTip(); });
+      });
+      const gy = cw * ny + 12, gw = Math.min(240, W * 0.5), gx = (W - gw) / 2, n = 24;
+      for (let i = 0; i < n; i++) { const t = -1 + 2 * (i + 0.5) / n; el('rect', { x: gx + i * gw / n, y: gy, width: gw / n + 0.5, height: 8, style: 'fill:' + (t < 0 ? mix(mid, neg, -t) : mix(mid, pos, t)) }, svg); }
+      const lo = sp.lo || 0.5, hi = sp.hi || 2;
+      txt(svg, gx - 6, gy + 8, lo + '×', 'ax', 'end'); txt(svg, gx + gw / 2, gy + 21, '1×', 'ax', 'middle'); txt(svg, gx + gw + 6, gy + 8, hi + '×', 'ax');
+      if (sp.legend) txt(svg, W, gy + 21, sp.legend, 'ax', 'end');
+    });
+    table(host, ['Tile', 'Ratio'], sp.cells.slice().sort((a, b) => b[2] - a[2]).map(c => ['h' + String(c[0]).padStart(2, '0') + 'v' + String(c[1]).padStart(2, '0'), c[2].toFixed(2)]));
+  }
+
+  function diverge(host, sp) {
+    legend(host, [...sp.pos, ...sp.neg, ...(sp.net ? [sp.net] : [])]);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 260, m = { l: 52, r: 14, t: sp.prov ? 22 : 12, b: 28 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'gains and losses' }, holder);
+      const up = sp.x.map((_, i) => sp.pos.reduce((a, s) => a + Math.max(0, s.values[i] || 0), 0));
+      const dn = sp.x.map((_, i) => sp.neg.reduce((a, s) => a + Math.max(0, s.values[i] || 0), 0));
+      const nv = sp.net ? sp.net.values.filter(v => v != null) : [];
+      const ny = nice(Math.min(-Math.max(...dn), ...nv, 0), Math.max(...up, ...nv, 0), 5);
+      const bw = (W - m.l - m.r) / sp.x.length, Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      if (sp.prov) {
+        const i0 = sp.x.indexOf(sp.prov[0]);
+        if (i0 >= 0) { el('rect', { x: m.l + i0 * bw, y: m.t, width: (sp.x.length - i0) * bw, height: H - m.t - m.b, class: 'prov' }, svg); txt(svg, W - m.r, m.t - 7, 'provisional', 'provlab', 'end'); }
+      }
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      const step = W < 460 ? 10 : (W < 700 ? 5 : 5);
+      sp.x.forEach((v, i) => {
+        if (sp.xticks ? sp.xticks.includes(v) : (v % step === 0)) txt(svg, m.l + (i + 0.5) * bw, H - 8, String(v), 'ax', 'middle');
+        const segs = []; let a = 0;
+        sp.pos.forEach(s => { const v0 = Math.max(0, s.values[i] || 0); segs.push(el('rect', { x: m.l + i * bw + bw * 0.12, y: Y(a + v0), width: bw * 0.76, height: Math.max(0, Y(a) - Y(a + v0)), class: 'seg', style: 'fill:' + s.color }, svg)); a += v0; });
+        a = 0;
+        sp.neg.forEach(s => { const v0 = Math.max(0, s.values[i] || 0); segs.push(el('rect', { x: m.l + i * bw + bw * 0.12, y: Y(-a), width: bw * 0.76, height: Math.max(0, Y(-a - v0) - Y(-a)), class: 'seg', style: 'fill:' + s.color }, svg)); a += v0; });
+        const hit = el('rect', { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, class: 'hit' }, svg);
+        const mv = ev => {
+          segs.forEach(r => r.classList.add('on'));
+          const pv = sp.prov && v >= sp.prov[0] ? ' <em>provisional</em>' : '';
+          showTip('<b>' + v + '</b>' + pv + sp.pos.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>+' + sp.fmt(s.values[i]) + '</span></div>').join('')
+            + sp.neg.map(s => '<div><i style="background:' + s.color + '"></i>' + esc(s.name) + ' <span>−' + sp.fmt(s.values[i]) + '</span></div>').join('')
+            + (sp.net ? '<div class="tot">' + esc(sp.net.name) + ' <span>' + (sp.net.values[i] > 0 ? '+' : '') + sp.fmt(sp.net.values[i]) + '</span></div>' : ''), ev);
+        };
+        hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv);
+        hit.addEventListener('pointerleave', () => { segs.forEach(r => r.classList.remove('on')); hideTip(); });
+      });
+      if (sp.net) {
+        let d = '', pen = false;
+        sp.net.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + (m.l + (i + 0.5) * bw).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
+        const p = el('path', { d, class: 'ln', style: 'stroke:' + sp.net.color + ';pointer-events:none' }, svg);
+        svg.appendChild(p);
+      }
+    });
+    table(host, ['Year', ...sp.pos.map(s => s.name), ...sp.neg.map(s => s.name), ...(sp.net ? [sp.net.name] : [])],
+      sp.x.map((y, i) => [y, ...sp.pos.map(s => '+' + sp.fmt(s.values[i])), ...sp.neg.map(s => '−' + sp.fmt(s.values[i])), ...(sp.net ? [sp.fmt(sp.net.values[i])] : [])]));
+  }
+
+  function scatter(host, sp) {
+    if (sp.groups) legend(host, sp.groups);
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || (sp.square ? Math.min(520, Math.max(220, W - 14)) : Math.min(340, Math.max(220, W * 0.75))), m = { l: 52, r: 14, t: 12, b: 40 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'scatter' }, holder);
+      const mx = sp.max || Math.max(...sp.points.flatMap(p => [p[0], p[1]]));
+      const ny = nice(0, sp.yMax || mx, 4), fx = sp.fmtX || sp.fmt;
+      const nx = (sp.xMax || sp.xMin != null) ? nice(sp.xMin != null ? sp.xMin : 0, sp.xMax || mx, 4) : ny;
+      const X = v => m.l + (v - nx.lo) / (nx.hi - nx.lo) * (W - m.l - m.r), Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * (H - m.t - m.b);
+      ny.ticks.forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'base' : 'grid' }, svg); txt(svg, m.l - 6, Y(t) + 4, sp.fmt(t, true), 'ax', 'end'); });
+      nx.ticks.forEach(t => txt(svg, X(t), H - 22, fx(t, true), 'ax', 'middle'));
+      txt(svg, (m.l + W - m.r) / 2, H - 6, sp.xLabel || '', 'ax', 'middle');
+      const yl = txt(svg, 12, (m.t + H - m.b) / 2, sp.yLabel || '', 'ax', 'middle'); yl.setAttribute('transform', `rotate(-90 12 ${(m.t + H - m.b) / 2})`);
+      if (sp.oneToOne !== false) { el('line', { x1: X(ny.lo), y1: Y(ny.lo), x2: X(ny.hi), y2: Y(ny.hi), class: 'refl' }, svg); txt(svg, X(ny.hi) - 4, Y(ny.hi) + 14, '1:1', 'reflab', 'end'); }
+      const gs = (sp.groups || [{ color: sp.color || 'var(--s1)' }]).map(gr => el('g', { style: 'fill:' + gr.color + ';fill-opacity:.45' }, svg));
+      sp.points.forEach(p => el('circle', { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: W < 400 ? 1.8 : 2.4 }, gs[sp.groups && p[3] != null ? p[3] : 0]));
+      if (sp.fit) {
+        const xs = sp.points.map(p => p[0]), x0 = Math.max(nx.lo, Math.min(...xs)), x1 = Math.min(nx.hi, Math.max(...xs));
+        const fy = x => sp.fit.icpt + sp.fit.slope * x;
+        el('line', { x1: X(x0), y1: Y(fy(x0)), x2: X(x1), y2: Y(fy(x1)), style: 'stroke:var(--ink);stroke-width:2' }, svg);
+        if (sp.fit.label) txt(svg, X(x1) - 2, Y(fy(x1)) + 16, sp.fit.label, 'reflab', 'end')
+          .setAttribute('style', 'paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;font-weight:600');
+      }
+      const hot = el('circle', { r: 5, class: 'hov', style: 'fill:' + (sp.color || 'var(--s1)'), visibility: 'hidden' }, svg);
+      const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: 'hit' }, svg);
+      const mv = ev => {
+        const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+        let best = null, bd = 1e9;
+        sp.points.forEach(p => { const d = (X(p[0]) - px) ** 2 + (Y(p[1]) - py) ** 2; if (d < bd) { bd = d; best = p; } });
+        if (!best || bd > 400) { hot.setAttribute('visibility', 'hidden'); hideTip(); return; }
+        hot.setAttribute('cx', X(best[0])); hot.setAttribute('cy', Y(best[1])); hot.setAttribute('visibility', 'visible');
+        showTip((best[2] ? '<b>' + esc(best[2]) + '</b>' : '') + '<div>' + esc(sp.xLabel) + ' <span>' + fx(best[0]) + '</span></div><div>' + esc(sp.yLabel) + ' <span>' + sp.fmt(best[1]) + '</span></div>', ev);
+      };
+      hit.addEventListener('pointermove', mv); hit.addEventListener('pointerleave', () => { hot.setAttribute('visibility', 'hidden'); hideTip(); });
+    });
+    if (sp.summary) table(host, ['Statistic', 'Value'], sp.summary);
+  }
+
+  function flows(host, sp) {
+    mount(host, sp, (holder, W) => {
+      const H = sp.h || 300, m = { l: 92, r: 92, t: 10, b: 10 }, gap = 10, nw = 12;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': sp.title || 'flows' }, holder);
+      const n = sp.nodes.length, out = Array(n).fill(0), inn = Array(n).fill(0);
+      sp.links.forEach(l => { out[l.from] += l.value; inn[l.to] += l.value; });
+      const tot = out.reduce((a, b) => a + b, 0), k = (H - m.t - m.b - gap * (n - 1)) / Math.max(tot, 1e-9);
+      const lay = arr => { let y = m.t; return arr.map(v => { const a = y; y += v * k + gap; return a; }); };
+      const ly = lay(out), ry = lay(inn), lo = ly.slice(), ro = ry.slice(), xl = m.l, xr = W - m.r;
+      sp.links.slice().sort((a, b) => a.from - b.from || a.to - b.to).forEach(l => {
+        const h = l.value * k, y0 = lo[l.from], y1 = ro[l.to]; lo[l.from] += h; ro[l.to] += h;
+        const cx = (xl + nw + xr) / 2;
+        const d = `M${xl + nw},${y0} C${cx},${y0} ${cx},${y1} ${xr},${y1} L${xr},${y1 + h} C${cx},${y1 + h} ${cx},${y0 + h} ${xl + nw},${y0 + h} Z`;
+        const op = l.from === l.to ? '.13' : '.5';
+        const p = el('path', { d, style: 'fill:' + sp.colors[l.from] + ';fill-opacity:' + op }, svg);
+        const what = l.from === l.to ? ' (stayed)' : '';
+        p.addEventListener('pointermove', ev => { p.style.fillOpacity = '.75'; showTip('<b>' + esc(sp.nodes[l.from]) + ' → ' + esc(sp.nodes[l.to]) + what + '</b><div>' + sp.fmt(l.value) + '</div>', ev); });
+        p.addEventListener('pointerleave', () => { p.style.fillOpacity = op; hideTip(); });
+      });
+      sp.nodes.forEach((nm, i) => {
+        if (out[i] > 0) { el('rect', { x: xl, y: ly[i], width: nw, height: out[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xl - 8, ly[i] + out[i] * k / 2 + 4, nm + ' ' + sp.fmt(out[i], true), 'dl', 'end'); }
+        if (inn[i] > 0) { el('rect', { x: xr, y: ry[i], width: nw, height: inn[i] * k, style: 'fill:' + sp.colors[i] }, svg); txt(svg, xr + nw + 8, ry[i] + inn[i] * k / 2 + 4, nm + ' ' + sp.fmt(inn[i], true), 'dl'); }
+      });
+      txt(svg, xl, H - 1, sp.leftLabel || 'lost', 'ax', 'start'); txt(svg, xr + nw, H - 1, sp.rightLabel || 'gained', 'ax', 'end');
+    });
+    table(host, ['From', 'To', 'Amount'], sp.links.map(l => [sp.nodes[l.from], sp.nodes[l.to], sp.fmt(l.value)]));
+  }
+
+  window.WAC = { line, hbar, stack, group, blocks, range, tiles, diverge, scatter, flows };
+})();
+</script>
+<script>const D = {"charts":[{"id":"ca_fire_loc","kind":"blocks","fmt":"f2","title":"Where fire burned: top-fifth capture by fire year, 1986\u20132024","spec":{"blocks":[{"name":"2026.1 (Rothermel-based model)","color":"var(--s2)","x":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"values":[0.153,0.357,0.34,0.489,0.37,0.209,0.612,0.269,0.192,0.428,0.558,0.489,0.32,0.427,0.302,0.353,0.472,0.507,0.422,0.121,0.444,0.629,0.425,0.743,0.457,0.138,0.382,0.74,0.318,0.272,0.268,0.351,0.637,0.266,0.434,0.486,0.663,0.489,0.672],"level":{"value":0.456,"label":"1986\u20132024: 0.46"}},{"name":"2027.0 (machine learning)","color":"var(--s1)","x":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"values":[0.531,0.764,0.426,0.656,0.647,0.466,0.334,0.639,0.248,0.443,0.497,0.538,0.266,0.611,0.4,0.406,0.616,0.465,0.483,0.203,0.612,0.543,0.776,0.708,0.562,0.265,0.517,0.589,0.544,0.629,0.468,0.549,0.57,0.334,0.542,0.446,0.691,0.57,0.705],"level":{"value":0.551,"label":"1986\u20132024: 0.55"}},{"name":"FSim (Moran et al.)","color":"var(--s3)","x":[2020,2021,2022,2023],"values":[0.657,0.505,0.729,0.55]}],"refs":[{"value":0.2,"label":"random"}],"ticks":[1990,2000,2010,2020],"h":260}},{"id":"ca_fire_sev","kind":"blocks","fmt":"f2","title":"How severely it burned: ranking of high-severity fire by fire year","spec":{"blocks":[{"name":"2026.1 flame length","color":"var(--s2)","x":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"values":[0.473,0.491,0.539,0.556,0.487,0.579,0.521,0.64,0.551,0.559,0.573,0.532,0.651,0.514,0.493,0.517,0.561,0.597,0.483,0.541,0.477,0.589,0.49,0.475,0.604,0.549,0.401,0.511,0.525,0.54,0.588,0.531,0.516,0.571,0.539,0.502,0.516,0.491,null],"level":{"value":0.531,"label":"1986\u20132024: 0.53"}},{"name":"2027.0 severity (MTBS high)","color":"var(--s1)","x":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"values":[0.602,0.724,0.667,0.636,0.729,0.685,0.664,0.672,0.737,0.686,0.599,0.661,0.718,0.695,0.598,0.656,0.663,0.692,0.617,0.76,0.735,0.667,0.684,0.663,0.677,0.558,0.687,0.632,0.624,0.692,0.685,0.678,0.616,0.702,0.625,0.656,0.635,0.653,null],"level":{"value":0.657,"label":"1986\u20132024: 0.66"}},{"name":"Pyrologix flame length (2021 map)","color":"var(--s3)","x":[2021,2022],"values":[0.5,0.494]}],"refs":[{"value":0.5,"label":"no skill"}],"ticks":[1990,2000,2010,2020],"h":260}},{"id":"ca_fire_curve_moran","kind":"line","fmt":"f2","title":"The curve behind top-fifth capture beside FSim (Moran et al.), 2020\u201323","spec":{"x":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0],"series":[{"name":"2027.0 burn probability (0.51)","values":[0.0,0.047,0.091,0.131,0.166,0.196,0.224,0.25,0.275,0.299,0.323,0.346,0.367,0.388,0.408,0.427,0.445,0.463,0.479,0.496,0.513,0.529,0.545,0.56,0.575,0.589,0.603,0.617,0.631,0.645,0.659,0.672,0.687,0.701,0.714,0.728,0.742,0.755,0.769,0.782,0.795,0.807,0.819,0.831,0.842,0.853,0.864,0.874,0.883,0.893,0.901,0.909,0.917,0.924,0.931,0.937,0.943,0.948,0.952,0.957,0.961,0.965,0.969,0.972,0.975,0.978,0.981,0.983,0.985,0.987,0.989,0.991,0.992,0.993,0.994,0.995,0.996,0.997,0.998,0.998,0.999,0.999,0.999,0.999,0.999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"color":"var(--s1)"},{"name":"2026.1 (Rothermel-based model) (0.46)","values":[0.0,0.024,0.052,0.074,0.092,0.108,0.125,0.143,0.161,0.18,0.201,0.223,0.248,0.275,0.304,0.332,0.359,0.386,0.411,0.435,0.458,0.481,0.502,0.522,0.541,0.559,0.576,0.592,0.608,0.622,0.636,0.648,0.66,0.671,0.682,0.693,0.704,0.714,0.723,0.729,0.736,0.743,0.749,0.756,0.763,0.77,0.777,0.784,0.791,0.799,0.807,0.815,0.823,0.831,0.839,0.847,0.852,0.856,0.859,0.862,0.866,0.869,0.873,0.876,0.879,0.883,0.886,0.889,0.893,0.896,0.899,0.903,0.906,0.909,0.913,0.916,0.919,0.923,0.926,0.93,0.933,0.936,0.94,0.943,0.946,0.95,0.953,0.956,0.96,0.963,0.966,0.97,0.973,0.977,0.98,0.983,0.987,0.99,0.993,0.997,1.0],"color":"var(--s2)"},{"name":"FSim (Moran et al.) (0.60)","values":[0.0,0.067,0.126,0.177,0.219,0.257,0.292,0.325,0.355,0.38,0.403,0.427,0.452,0.475,0.497,0.516,0.535,0.554,0.571,0.587,0.604,0.62,0.635,0.65,0.664,0.678,0.691,0.705,0.718,0.729,0.74,0.75,0.759,0.768,0.776,0.785,0.792,0.8,0.807,0.815,0.822,0.829,0.836,0.844,0.85,0.857,0.864,0.87,0.876,0.882,0.887,0.893,0.898,0.903,0.908,0.913,0.918,0.922,0.927,0.931,0.936,0.94,0.944,0.948,0.952,0.955,0.959,0.962,0.966,0.969,0.972,0.976,0.98,0.982,0.985,0.987,0.99,0.992,0.994,0.995,0.997,0.998,0.998,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"color":"var(--s3)"},{"name":"Random","values":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0],"color":"var(--rule2)","dash":true}],"xticks":[0,0.2,0.4,0.6,0.8,1],"yDomain":[0,1],"labels":false,"h":280,"xName":"Share of land"}},{"id":"ca_fire_curve_bp","kind":"line","fmt":"f2","title":"The curve behind top-fifth capture, 1986\u20132024","spec":{"x":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0],"series":[{"name":"2027.0 burn probability (0.55)","values":[0.0,0.052,0.096,0.136,0.172,0.205,0.235,0.263,0.289,0.315,0.34,0.364,0.387,0.409,0.431,0.453,0.474,0.494,0.514,0.533,0.551,0.569,0.586,0.602,0.618,0.632,0.647,0.66,0.674,0.687,0.699,0.712,0.724,0.737,0.749,0.761,0.772,0.784,0.795,0.806,0.817,0.827,0.838,0.848,0.857,0.867,0.875,0.884,0.892,0.9,0.907,0.914,0.921,0.927,0.933,0.938,0.943,0.948,0.952,0.956,0.96,0.964,0.967,0.971,0.974,0.977,0.98,0.983,0.985,0.987,0.989,0.991,0.993,0.994,0.995,0.996,0.997,0.998,0.998,0.999,0.999,0.999,0.999,0.999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"color":"var(--s1)"},{"name":"2026.1 (Rothermel-based model) (0.46)","values":[0.0,0.032,0.064,0.093,0.117,0.138,0.159,0.18,0.2,0.221,0.241,0.262,0.284,0.306,0.329,0.351,0.373,0.394,0.415,0.436,0.456,0.476,0.495,0.513,0.531,0.548,0.564,0.58,0.596,0.61,0.625,0.638,0.651,0.663,0.675,0.686,0.698,0.709,0.719,0.729,0.737,0.744,0.751,0.758,0.765,0.772,0.779,0.785,0.793,0.8,0.808,0.817,0.825,0.833,0.841,0.849,0.856,0.86,0.864,0.867,0.87,0.874,0.877,0.88,0.883,0.887,0.89,0.893,0.896,0.9,0.903,0.906,0.909,0.912,0.916,0.919,0.922,0.925,0.929,0.932,0.935,0.938,0.942,0.945,0.948,0.951,0.955,0.958,0.961,0.964,0.968,0.971,0.974,0.977,0.981,0.984,0.987,0.99,0.994,0.997,1.0],"color":"var(--s2)"},{"name":"Random","values":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0],"color":"var(--rule2)","dash":true}],"xticks":[0,0.2,0.4,0.6,0.8,1],"yDomain":[0,1],"labels":false,"h":280,"xName":"Share of land"}},{"id":"ca_fire_curve_sev","kind":"line","fmt":"f2","title":"The curve behind the severity score, 1986\u20132024","spec":{"x":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0],"series":[{"name":"2027.0 severity (0.66)","values":[0.0,0.023,0.046,0.069,0.091,0.112,0.133,0.152,0.172,0.19,0.209,0.226,0.244,0.261,0.277,0.294,0.31,0.326,0.341,0.357,0.372,0.386,0.401,0.415,0.429,0.443,0.457,0.471,0.484,0.497,0.51,0.523,0.535,0.548,0.56,0.572,0.583,0.595,0.606,0.617,0.628,0.639,0.65,0.66,0.67,0.68,0.69,0.7,0.709,0.719,0.728,0.737,0.746,0.755,0.763,0.772,0.78,0.788,0.796,0.804,0.812,0.819,0.827,0.834,0.841,0.848,0.855,0.862,0.868,0.875,0.881,0.887,0.893,0.899,0.905,0.91,0.916,0.921,0.926,0.931,0.936,0.941,0.945,0.95,0.954,0.958,0.962,0.966,0.97,0.973,0.977,0.98,0.983,0.986,0.988,0.991,0.993,0.995,0.997,0.999,1.0],"color":"var(--s1)"},{"name":"2026.1 flame length (0.53)","values":[0.0,0.014,0.026,0.038,0.051,0.063,0.077,0.091,0.105,0.118,0.132,0.145,0.157,0.17,0.182,0.194,0.206,0.217,0.228,0.238,0.248,0.258,0.267,0.276,0.285,0.294,0.302,0.311,0.319,0.328,0.337,0.345,0.353,0.362,0.371,0.382,0.392,0.401,0.412,0.422,0.433,0.443,0.454,0.464,0.473,0.483,0.494,0.504,0.514,0.524,0.533,0.543,0.553,0.563,0.573,0.583,0.593,0.603,0.613,0.623,0.633,0.643,0.653,0.662,0.672,0.681,0.692,0.703,0.713,0.723,0.733,0.744,0.754,0.764,0.774,0.783,0.793,0.803,0.813,0.822,0.831,0.84,0.849,0.859,0.869,0.879,0.889,0.899,0.908,0.917,0.926,0.935,0.944,0.953,0.962,0.968,0.975,0.981,0.987,0.993,1.0],"color":"var(--s2)"},{"name":"No skill","values":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0],"color":"var(--rule2)","dash":true}],"xticks":[0,0.2,0.4,0.6,0.8,1],"yDomain":[0,1],"labels":false,"h":280,"xName":"False-positive rate"}}]};
+
+const FMT = {
+  f2: (v, t) => v == null ? '' : (t ? String(Math.round(v * 100) / 100) : (+v).toFixed(2)),
+  f1: (v, t) => v == null ? '' : (t ? Math.round(v) + '' : (+v).toFixed(1)),
+  f0: (v, t) => v == null ? '' : Math.round(v).toLocaleString('en-US'),
+  pct0: (v, t) => v == null ? '' : (t ? Math.round(v) + '' : (+v).toFixed(0) + '%'),
+};
+D.charts.forEach(c => {
+  const host = document.getElementById(c.id); if (!host) return;
+  WAC[c.kind](host, Object.assign({}, c.spec, { fmt: FMT[c.fmt] || FMT.f2, title: c.title }));
+});
+</script>
+</body>
+</html>

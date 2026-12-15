@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - The Wildland Almanac</title>
+<!--site-meta-->
+<meta name="description" content="Who makes the Wildland Almanac, how it got started, and how to report an issue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="About - The Wildland Almanac">
+<meta property="og:description" content="Who makes the Wildland Almanac, how it got started, and how to report an issue.">
+<meta property="og:url" content="https://wildlandalmanac.org/about.html">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
+<style>
+  :root{
+    --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
+    --line:#d8d6d0; --line-strong:#bdbab2;
+    --paper:#fbfaf7; --panel:#ffffff;
+    --accent:#2f5d3a; --accent-soft:#eef2ec;
+    --link:#1a4f78; --code-bg:#f4f2ec; --code-ink:#24351f;
+    --maxw:980px;
+    --mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
+  .brandmark{font-family:var(--serif);font-size:18px;color:var(--ink)}
+  .brandmark a{color:inherit}
+  .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
+  .nav a{color:var(--ink-soft);font-size:14px;margin-left:22px}
+  .nav a:hover{color:var(--accent)}
+  .nav a.here{color:var(--accent);font-weight:600}
+  @media(max-width:640px){.nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}.topbar .wrap{min-height:52px}}
+
+  .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);padding:18px 0 0}
+  .crumb a{color:var(--muted)}
+  .pagehead{padding:10px 0 24px;border-bottom:1px solid var(--line)}
+  h1{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.12;margin:6px 0 10px;letter-spacing:-.2px}
+  .lede{font-size:17px;color:var(--ink-soft);max-width:740px;margin:0}
+  .draft-note{background:#fff7e6;border:1px solid #e8d8a8;color:#6b5615;font-size:13px;border-radius:4px;padding:10px 14px;margin:18px 0 0;font-family:var(--mono)}
+
+  section.block{padding:30px 0;border-bottom:1px solid var(--line)}
+  section.block:last-of-type{border-bottom:none}
+  h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:0 0 8px}
+  h3{font-size:16px;margin:20px 0 4px}
+  .sec-lede{color:var(--ink-soft);max-width:740px;margin:0 0 14px}
+  p{max-width:740px;color:var(--ink-soft)}
+  p strong{color:var(--ink)}
+  code{font-family:var(--mono);font-size:.92em;background:var(--code-bg);padding:1px 5px;border-radius:3px;color:var(--code-ink)}
+
+  .methods{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:640px){.methods{grid-template-columns:1fr}}
+  .mcard{border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:15px 17px}
+  .mcard h3{margin:0 0 5px;font-size:15px;color:var(--ink)}
+  .mcard p{margin:0;font-size:14px;line-height:1.5}
+
+  .roadmap{margin-top:10px}
+  .phase{border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:16px 18px;margin:12px 0;position:relative}
+  .phase .when{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .phase .when.now{color:var(--accent)}
+  .phase h3{margin:5px 0 6px;font-size:16.5px;color:var(--ink)}
+  .phase ul{margin:0;padding-left:18px}
+  .phase li{font-size:14px;color:var(--ink-soft);margin:4px 0;line-height:1.5}
+  .phase .frame{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:8px}
+
+  .compare{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line-strong);border-radius:5px;overflow:hidden;margin-top:8px}
+  .compare .r{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--line)}
+  .compare .r:last-child{border-bottom:none}
+  .compare .n{background:var(--code-bg);padding:11px 14px;font-weight:600;font-size:14px;border-right:1px solid var(--line);color:var(--ink-soft)}
+  .compare .d{padding:11px 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  @media(max-width:640px){.compare .r{grid-template-columns:1fr}.compare .n{border-right:none;border-bottom:1px solid var(--line)}}
+
+  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 4px 4px 0;font-size:14px;color:var(--ink-soft);margin:16px 0;max-width:740px}
+  .note b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;font-size:13.5px;color:var(--muted);margin-top:8px}
+  footer a{color:var(--link)}
+  footer .row{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "DataCatalog",
+  "name": "The Wildland Almanac",
+  "description": "An open record of how forests, shrublands and grasslands change: vegetation cover and structure, carbon, water, fire and disturbance, mapped at 30 m from Landsat for California and the contiguous United States (water years 1985-2026) and at 500 m from MODIS for the world (2003-2025). Release 2027.0, distributed as Cloud-Optimized GeoTIFFs.",
+  "url": "https://wildlandalmanac.org/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {"@type": "Organization", "name": "The Wildland Almanac, University of California, Irvine", "url": "https://wildlandalmanac.org/"},
+  "dataset": [
+    {"@type": "Dataset", "name": "The Wildland Almanac - California 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/california",
+     "description": "Twenty-six 30 m Landsat-derived properties of California's wildland surface for every water year 1985-2026.",
+     "spatialCoverage": {"@type": "Place", "name": "California, USA"}, "temporalCoverage": "1984-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/california/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - CONUS 30 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/conus",
+     "description": "Twenty-four 30 m Landsat-derived properties of the contiguous U.S. wildland surface for water years 1990, 2000, 2010, 2020, 2025 and 2026.",
+     "spatialCoverage": {"@type": "Place", "name": "Contiguous United States"}, "temporalCoverage": "1985-10-01/2026-09-30",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/conus/v2027.0/"}},
+    {"@type": "Dataset", "name": "The Wildland Almanac - Global 500 m", "version": "2027.0", "isAccessibleForFree": true,
+     "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://source.coop/wildland-almanac/global",
+     "description": "Seventeen 500 m MODIS-derived properties of the world's vegetated land for every calendar year 2003-2025.",
+     "spatialCoverage": {"@type": "Place", "name": "Global land"}, "temporalCoverage": "2003-01-01/2025-12-31",
+     "distribution": {"@type": "DataDownload", "encodingFormat": "image/tiff; application=geotiff; profile=cloud-optimized", "contentUrl": "https://data.source.coop/wildland-almanac/global/v2027.0/"}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
+    <nav class="nav">
+      <a href="data.html">Data Guide</a>
+      <a href="explore.html">View the Maps</a>
+      <a href="shows.html">What It Shows</a>
+      <a href="benchmarking.html">Benchmarking</a>
+      <a href="use.html">Use It</a>
+      <a href="#" class="here">About</a>
+      <a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> / About</p>
+</div>
+
+<div class="pagehead">
+  <div class="wrap">
+    <h1>About</h1>
+    <p class="lede">How the Wildland Almanac is produced, how the project got started, and how to reach the team behind it.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>How the data are produced</h2>
+    <p>The Wildland Almanac is built from the Landsat archive (or, for the global product, the MODIS record) by a single pipeline that runs on UCI&rsquo;s <a href="https://rcic.uci.edu/hpc3/hpc3.html">HPC3 cluster</a>.</p>
+    <p>Change in each pixel's record is detected with the <a href="https://github.com/GERSL">COLD</a> algorithm (Zhu et al. 2020). Vegetation cover, canopy height and biomass are estimated with machine learning, trained or calibrated on the reference data credited below. Carbon uptake and water use come from a carbon and water model driven by the satellite record and weather and calibrated against flux towers. The fire layers are learned from mapped wildfires.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Data and tools we build on</h2>
+    <p class="sec-lede">The Almanac depends on satellite missions, field programs, reference datasets and algorithms that
+    others built and shared openly. These are the ones it draws on most.</p>
+    <div class="compare">
+      <div class="r"><div class="n">Landsat</div><div class="d">USGS and NASA. Forty-one years of free, calibrated imagery: the foundation of the 30&nbsp;m record.</div></div>
+      <div class="r"><div class="n"><a href="https://modis.gsfc.nasa.gov/">MODIS</a></div><div class="d">NASA. Twenty-plus years of daily global reflectance, behind every layer of the global product.</div></div>
+      <div class="r"><div class="n"><a href="https://www.mtbs.gov/">MTBS</a></div><div class="d">Monitoring Trends in Burn Severity (USGS and USDA Forest Service). The burned-area perimeters and severity maps the 2027.0 fire layers learn from.</div></div>
+      <div class="r"><div class="n"><a href="https://gedi.umd.edu/">GEDI</a>, <a href="https://land.copernicus.eu/">Copernicus LC100</a>, <a href="https://www.climatologylab.org/terraclimate.html">TerraClimate</a> and <a href="https://fluxnet.org/">FLUXNET</a></div><div class="d">Spaceborne lidar, global land cover, global weather and the worldwide flux-tower network, behind the global product.</div></div>
+      <div class="r"><div class="n"><a href="https://www.mrlc.gov/">NLCD</a></div><div class="d">The National Land Cover Database, used to set the 30 m wildland mask (water, cropland and developed land).</div></div>
+      <div class="r"><div class="n"><a href="https://elmfire.io/">ELMFIRE</a></div><div class="d">Chris Lautenberger, Reax Engineering. The open-source fire spread model behind the v2026.1 flame length, rate of spread and burn probability layers.</div></div>
+      <div class="r"><div class="n">Pyrologix</div><div class="d">Pioneered the weighted-weather approach to flame length that the v2026.1 fire layers follow, along with the burn-probability and benchmarking methods much of this work is built on.</div></div>
+      <div class="r"><div class="n"><a href="https://github.com/GERSL">COLD / CCDC</a></div><div class="d">Zhe Zhu and the Global Environmental Remote Sensing Lab. Change detection across the Landsat and MODIS records.</div></div>
+      <div class="r"><div class="n"><a href="https://rangelands.app/">RAP</a></div><div class="d">Rangeland Analysis Platform. Training data for shrub, herbaceous and bare cover, and the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">ALS canopy-height model</a> of Allred et al. that the height layer is trained on.</div></div>
+      <div class="r"><div class="n"><a href="https://landfire.gov/fuel">LANDFIRE</a></div><div class="d">Fuel model, canopy base height and bulk density training, plus the static terrain bands of the v2026.1 fire landscape.</div></div>
+      <div class="r"><div class="n"><a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">FIA</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS TCC</a></div><div class="d">Forest Inventory and Analysis plots for biomass, and the national tree-canopy-cover product for tree fraction.</div></div>
+      <div class="r"><div class="n"><a href="https://ameriflux.lbl.gov/">AmeriFlux</a> and <a href="https://prism.oregonstate.edu/">PRISM</a></div><div class="d">Eddy-covariance flux towers and gridded meteorology, behind every 30 m water and carbon layer, and PRISM climate normals behind the fire layers.</div></div>
+      <div class="r"><div class="n">Benchmark references</div><div class="d">The <a href="benchmarking.html">benchmarks</a> test the layers against FIA inventory plots, BLM AIM field plots, airborne lidar (state collections and NEON), USGS reference plots (LCMAP and Annual NLCD), MTBS, AmeriFlux towers, and GAGES-II and Caravan river gauges, and score them beside other maps of the same properties, each listed on the <a href="benchmarking.html">Benchmarking overview pages</a>.</div></div>
+      <div class="r"><div class="n"><a href="https://source.coop/wildland-almanac">Source Cooperative</a></div><div class="d">Hosting, at no cost, for a dataset that would otherwise need a budget line just to stay reachable.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="history">
+  <div class="wrap">
+    <h2>How did this get started?</h2>
+    <p>The Wildland Almanac is a spinoff from the Center for Ecosystem Climate Solutions (CECS), a four-year (2019&ndash;2023) research program led by the University of California, Irvine, and UC Merced. CECS was supported by California's Strategic Growth Council Climate Change Research Program, with funds from California Climate Investments. It involved more than twenty scientists across the UC system and other universities, and produced both peer-reviewed publications and data products to inform California land-management strategies.</p>
+    <p>CECS was the prototype phase. It identified the data land managers need and the questions they ask, and worked out many of the methods and the practical questions of producing consistent data at this scale. <strong>Michael Goulden</strong>, <strong>Roger Bales</strong>, <strong>John Battles</strong>, <strong>Jim Randerson</strong>, and <strong>Jon Wang</strong> made foundational contributions to that work and remain close collaborators.</p>
+    <p>CECS ended in 2023. It was a university research program rather than sustained infrastructure: there was no structural mechanism to keep updating and distributing the data. The Wildland Almanac represents a structure and commitment to update and expand these datasets. The goal is a durable, openly available, frequently updated dataset that planners, managers, and researchers can rely on.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>People and contact</h2>
+    <p>The Wildland Almanac is led by Michael L. Goulden in the Department of Earth System Science at the University of California, Irvine. For questions about the data, errors, or use cases, please file a <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue</a>.</p>
+    <p style="margin-top:14px"><strong>Contact:</strong> <a href="mailto:mgoulden@uci.edu">mgoulden@uci.edu</a><br>Department of Earth System Science, University of California, Irvine</p>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+

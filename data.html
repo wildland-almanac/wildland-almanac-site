@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Guide - The Wildland Almanac</title>
+<!--site-meta-->
+<meta name="description" content="Every layer of the Wildland Almanac, release 2027.0: units, years, masks, grids, what to know before analysis, license and citation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="Data Guide - The Wildland Almanac">
+<meta property="og:description" content="Every layer of the Wildland Almanac, release 2027.0: units, years, masks, grids, what to know before analysis, license and citation.">
+<meta property="og:url" content="https://wildlandalmanac.org/data.html">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
+<style>
+  :root{
+    --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
+    --line:#d8d6d0; --line-strong:#bdbab2;
+    --paper:#fbfaf7; --panel:#ffffff;
+    --accent:#2f5d3a; --accent-soft:#eef2ec;
+    --link:#1a4f78; --code-bg:#f4f2ec; --code-ink:#24351f;
+    --maxw:980px;
+    --mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
+  .brandmark{font-family:var(--serif);font-size:18px;color:var(--ink)}
+  .brandmark a{color:inherit}
+  .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
+  .nav a{color:var(--ink-soft);font-size:14px;margin-left:22px}
+  .nav a:hover{color:var(--accent)}
+  .nav a.here{color:var(--accent);font-weight:600}
+  @media(max-width:640px){.nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}.topbar .wrap{min-height:52px}}
+
+  .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);padding:18px 0 0}
+  .crumb a{color:var(--muted)}
+  .pagehead{padding:10px 0 24px;border-bottom:1px solid var(--line)}
+  h1{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.12;margin:6px 0 10px;letter-spacing:-.2px}
+  .lede{font-size:17px;color:var(--ink-soft);max-width:740px;margin:0}
+  .draft-note{background:#fff7e6;border:1px solid #e8d8a8;color:#6b5615;font-size:13px;border-radius:4px;padding:10px 14px;margin:18px 0 0;font-family:var(--mono)}
+
+  .specs{display:flex;flex-wrap:wrap;border:1px solid var(--line-strong);border-radius:4px;overflow:hidden;background:var(--panel);font-family:var(--mono);font-size:13px;width:max-content;max-width:100%;margin:20px 0 0}
+  .specs span{padding:7px 14px;border-right:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+  .specs span:last-child{border-right:none}
+  .specs b{color:var(--ink);font-weight:600}
+  @media(max-width:640px){.specs{width:100%}.specs span{flex:1 1 auto;text-align:center}}
+
+  section.block{padding:30px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:0 0 6px}
+  .sec-lede{color:var(--ink-soft);max-width:740px;margin:0 0 16px}
+  p{max-width:740px}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:640px){.tiers{grid-template-columns:1fr}}
+  .tier{border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:16px 18px}
+  .tier h3{font-size:16px;margin:0 0 4px}
+  .tier .status{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .tier .status.live{color:var(--accent)}
+  .tier p{font-size:14px;color:var(--ink-soft);margin:8px 0 0}
+
+  .index{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .index a{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:5px 13px;color:var(--ink-soft);background:var(--panel)}
+  .index a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  .theme{padding:26px 0;border-bottom:1px solid var(--line)}
+  .theme:last-of-type{border-bottom:none}
+  .theme h2{display:flex;align-items:baseline;gap:12px}
+  .theme h2 .count{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+  .layer{border:1px solid var(--line);border-radius:5px;background:var(--panel);margin:12px 0;overflow:hidden}
+  .layer .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:12px 16px;background:var(--code-bg);border-bottom:1px solid var(--line)}
+  .layer .id{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--code-ink)}
+  .layer .units{font-size:12.5px;color:var(--muted)}
+  .layer .units b{color:var(--ink-soft);font-weight:600}
+  .layer .body{padding:12px 16px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .layer .meta{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .layer .meta b{color:var(--ink-soft)}
+
+  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 4px 4px 0;font-size:14px;color:var(--ink-soft);margin:14px 0;max-width:760px}
+  .note.warn{background:#fbf3ee;border-left-color:#b5663a}
+  .note b{color:var(--ink)}
+  code{font-family:var(--mono);font-size:.92em;background:var(--code-bg);padding:1px 5px;border-radius:3px;color:var(--code-ink)}
+  .cite{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:11px 13px;color:var(--ink-soft);line-height:1.5;max-width:760px;margin-top:8px}
+
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;font-size:13.5px;color:var(--muted);margin-top:8px}
+  footer a{color:var(--link)}
+  footer .row{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media(max-width:640px){.specs span{white-space:normal}}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
+</style>
+<style>
+  .tiers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:860px){.tiers.three{grid-template-columns:minmax(0,1fr)}}
+  .tier .status.arch{background:#efece6;color:#6a6a6a}
+  table.gl{border-collapse:collapse;width:100%;max-width:900px;font-size:14.5px;margin:6px 0 14px}
+  table.gl th{text-align:left;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line-strong)}
+  table.gl td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+  table.gl td:first-child{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap}
+  @media(max-width:640px){table.gl td:first-child{white-space:normal}}
+  .rn h3{font-size:16px;margin:20px 0 6px}
+  .rn ul{margin:0;padding-left:20px;max-width:800px;font-size:14.5px;color:var(--ink-soft)}
+  .rn li{margin:0 0 6px}
+  .rn .rn-k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 4px}
+  .rn .bm{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
+    <nav class="nav">
+      <a href="#" class="here">Data Guide</a>
+      <a href="explore.html">View the Maps</a>
+      <a href="shows.html">What It Shows</a>
+      <a href="benchmarking.html">Benchmarking</a>
+      <a href="use.html">Use It</a>
+      <a href="about.html">About</a>
+      <a href="https://source.coop/wildland-almanac">Source&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> / Data Guide</p>
+</div>
+
+<div class="pagehead">
+  <div class="wrap">
+    <h1>Data guide</h1>
+    <p class="lede">Release 2027.0 has three products: California and the contiguous U.S. at 30&nbsp;m from Landsat, and the global land at 500&nbsp;m from MODIS. This page lists the data layers and provides a brief summary to get you started. READMEs and documentation PDFs with further information are located in the root directories for each dataset on <a href="https://source.coop/wildland-almanac">Source Cooperative</a>.</p>
+    <div class="specs">
+      <span><b>3</b>&nbsp;products</span>
+      <span><b>30&nbsp;m</b>&nbsp;water years 1985–2026</span>
+      <span><b>500&nbsp;m</b>&nbsp;2003–2025</span>
+      <span>COG</span>
+      <span>CC&nbsp;BY&nbsp;4.0</span>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Products</h2>
+    <p class="sec-lede">Release 2027.0 covers October&nbsp;1984 through September&nbsp;2026 at 30&nbsp;m and January&nbsp;2003 through December&nbsp;2025 at 500&nbsp;m. The two 30&nbsp;m products come from a single national run. Layer names match across all three products where the properties are similar.</p>
+    <div class="tiers three">
+      <div class="tier" id="ca">
+        <span class="status live">Current · v2027.0</span>
+        <h3>California &middot; 30&nbsp;m</h3>
+        <p>26 properties. Processed and shared for every water year 1985&ndash;2026. 1,086 files, about 670&nbsp;GB. <a href="https://source.coop/wildland-almanac/california">Get the California data &#8599;</a></p>
+      </div>
+      <div class="tier" id="conus">
+        <span class="status live">Current · v2027.0</span>
+        <h3>CONUS &middot; 30&nbsp;m</h3>
+        <p>24 properties. Processed for every water year 1985&ndash;2026 and shared for 1990, 2000, 2010, 2020, 2025 and 2026. 142 files, about 1.5&nbsp;TB. <a href="https://source.coop/wildland-almanac/conus">Get the CONUS data &#8599;</a></p>
+      </div>
+      <div class="tier" id="global-tier">
+        <span class="status live">Current · v2027.0</span>
+        <h3>Global &middot; 500&nbsp;m</h3>
+        <p>17 properties. Processed and shared for every year 2003&ndash;2025. 327 files, about 250&nbsp;GB. <a href="https://source.coop/wildland-almanac/global">Get the global data &#8599;</a></p>
+      </div>
+    </div>
+    <div class="note"><b>Earlier releases stay online.</b> Release v2026.1 (California for every year 1985&ndash;2025, 21 properties; CONUS for 1990&ndash;2024 snapshots, 17 properties under an older set of layer names) remains in each dataset's <code>v2026.1/</code> folder, with its own documentation. It includes the fuels landscape (<code>Fire_LCP</code>) and the ELMFIRE fire-behavior layers that 2027.0 replaces with new fire layers. The source code used for each release differs, and analyses should not mix across releases.</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>The 30&nbsp;m layers</h2>
+    <p class="sec-lede">Most layers are single-band <code>int16</code> with a no-data value of <code>−9999</code>.</p>
+    <div class="index">
+      <a href="#veg">Vegetation &amp; structure (5)</a>
+      <a href="#carbon">Carbon (6)</a>
+      <a href="#hydro">Water (6)</a>
+      <a href="#fire">Fire (5)</a>
+      <a href="#dieoff">Tree die-off vulnerability (2, California)</a>
+      <a href="#disturb">Disturbance (2)</a>
+      <a href="#global">Global 500 m (17)</a>
+      <a href="#release-notes">Release notes</a>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="veg">
+  <div class="wrap">
+    <h2>Vegetation cover &amp; structure <span class="count">5 layers</span></h2>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Veg_TreeFrac · Veg_ShrubFrac · Veg_HerbFrac · Veg_BareFrac</span>
+        <span class="units"><b>units</b> % ×100 (0–10,000) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
+      </div>
+      <div class="body">
+        Fractional cover of tree, shrub, herbaceous, and bare ground, viewed from above: a Veg_TreeFrac of 9,000 means trees cover 90% of the pixel. Lower strata hidden beneath the canopy are not counted. The four covers are mapped separately and need not sum to exactly 10,000; a small share of pixels (≤ 0.5%) fall outside 0–10,000, some at the int16 limits of ±32,767; clip to 0–10,000 before use.
+        <div class="meta"><b>Made with:</b> machine learning on each pixel's Landsat record, modeled with <a href="https://github.com/GERSL">COLD / CCDC</a>; trained on <a href="https://rangelands.app/">RAP</a> and <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">USFS Tree Canopy Cover</a>.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-cover.html">California</a> · <a href="bench-conus-cover.html">CONUS</a> · <a href="bench-global-cover.html">Global</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Veg_CanopyHt</span>
+        <span class="units"><b>units</b> centimeters (areal mean) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
+      </div>
+      <div class="body">
+        <b>Areal-mean</b> canopy height: the mean over the whole 30 m pixel, gaps and bare ground included. <b>A pixel that is half closed canopy at 20&nbsp;m and half bare ground has an areal-mean height of 10&nbsp;m.</b> This is the height for vegetation structure, biomass and change analysis. It is not a stand or top height (the global product's canopy height is a top height). Values may fall below zero due to statistical variability in the machine learning predictions.
+        <div class="meta"><b>Made with:</b> machine learning on the Landsat record, trained on the <a href="https://rangeland.ntsg.umt.edu/data/rap/chm-naip/chm/">airborne-lidar canopy height</a> dataset created by Allred et al. (2025).</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-ch.html">California</a> · <a href="bench-conus-ch.html">CONUS</a> · <a href="bench-global-ch.html">Global</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="carbon">
+  <div class="wrap">
+    <h2>Carbon <span class="count">6 layers</span></h2>
+
+    <div class="note"><b>Two biomass layers.</b> <code>Carbon_AGB</code> maps each year's biomass independently using machine learning, and <code>Carbon_AGBflux</code> uses a largely independent gain-loss method to map each year's AGB change. <code>Carbon_AGB</code> is best used to determine the spatial patterns of biomass. In principle, <code>Carbon_AGB</code> can be subtracted between years to calculate the net AGB flux using the stock-change method. In practice, the stock-change approach produces poor results for the net AGB flux due to nonlinearities, saturation and noise in the annual <code>Carbon_AGB</code> datasets, and users who need information on the net AGB flux are encouraged to use <code>Carbon_AGBflux</code> instead.</div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGB</span>
+        <span class="units"><b>units</b> Mg/ha, dry mass (not carbon) &nbsp;·&nbsp; <b>period</b> annual, summer-weighted</span>
+      </div>
+      <div class="body">
+        Aboveground live biomass, mainly tree: total dry mass. Comparison against plot inventories shows it underestimates biomass in the largest stands.
+        <div class="meta"><b>Made with:</b> machine learning on the Landsat record and calibration to <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart">Forest Inventory and Analysis (FIA)</a> plots.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-agb.html">California</a> · <a href="bench-conus-agb.html">CONUS</a> · <a href="bench-global-agb.html">Global</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGBflux</span>
+        <span class="units"><b>units</b> Mg/ha ×10 &nbsp;·&nbsp; <b>period</b> annual, 1985–2026</span>
+      </div>
+      <div class="body">
+        The biomass-change record: each year's biomass, calculated annually from growth, natural die-off and disturbance losses. The best layer for biomass change over time. Divide by 10 for Mg/ha.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-flux.html">California</a> · <a href="bench-conus-flux.html">CONUS</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGBgrowth · Carbon_AGBloss</span>
+        <span class="units"><b>units</b> Mg/ha/yr ×100 &nbsp;·&nbsp; <b>period</b> annual, 1986–2026</span>
+      </div>
+      <div class="body">
+        The two gradual terms of the change record: gross annual growth, and annual natural die-off (background mortality, not fire or harvest). Divide by 100 for Mg/ha/yr.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-flux.html">California</a> · <a href="bench-conus-flux.html">CONUS</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_AGBguide</span>
+        <span class="units"><b>units</b> class code (byte; no-data 255) &nbsp;·&nbsp; <b>period</b> annual, 1985–2026</span>
+      </div>
+      <div class="body">
+        Which biomass-change record suits each pixel and year: <code>0</code> either, <code>1</code> the change in Carbon_AGB, <code>2</code> Carbon_AGBflux.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Carbon_GPP</span>
+        <span class="units"><b>units</b> g&nbsp;C / m² / yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
+      </div>
+      <div class="body">
+        Gross primary production (annual photosynthesis).
+        <div class="meta"><b>Made with:</b> the Almanac's carbon and water-balance model, driven by Landsat and <a href="https://prism.oregonstate.edu/">PRISM</a> weather and calibrated against <a href="https://ameriflux.lbl.gov/">AmeriFlux</a> flux towers.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-gpp.html">California</a> · <a href="bench-conus-gpp.html">CONUS</a> · <a href="bench-global-gpp.html">Global</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="theme" id="hydro">
+  <div class="wrap">
+    <h2>Water <span class="count">6 layers</span></h2>
+
+    <div class="note"><b><code>ObservedPrecip</code> and <code>FixedPrecip</code>, and how to choose.</b> The water and die-off properties come in two forms. The <b><code>ObservedPrecip</code></b> layers use the precipitation that actually fell in a particular year. These data can be compared with independent observations such as stream gauges. The <b><code>FixedPrecip</code></b> layers hold precipitation constant so that variation in space and time comes from the <i>vegetation alone</i>. These data can be used to track change caused by management, fire or regrowth. The reference differs by layer: <code>WaterFlux_AET_FixedPrecip</code> holds precipitation non-limiting, <code>WaterFlux_Runoff_FixedPrecip</code> holds it at the long-term mean (48-month SPI = 0), and <code>Vulner_TreeDieoff_FixedPrecip</code> holds it at a severe drought (48-month SPI = −2).</div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_AET_FixedPrecip</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year; precipitation non-limiting</span>
+      </div>
+      <div class="body">
+        Evapotranspiration given the observed vegetation and no water limitation.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-water.html">California</a> · <a href="bench-conus-water.html">CONUS</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_AET_ObservedPrecip</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
+      </div>
+      <div class="body">
+        Best estimate of the evapotranspiration that actually occurred, given both the vegetation and the precipitation that fell. Always ≤ the fixed-precipitation layer.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-water.html">California</a> · <a href="bench-conus-water.html">CONUS</a> · <a href="bench-global-water.html">Global</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_Runoff</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual sum, water year</span>
+      </div>
+      <div class="body">
+        Best estimate of the water leaving the rooting zone each year: surface runoff plus deep drainage. Can be compared with gauged streamflow over whole basins.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-water.html">California</a> · <a href="bench-conus-water.html">CONUS</a> · <a href="bench-global-water.html">Global</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_Runoff_FixedPrecip</span>
+        <span class="units"><b>units</b> mm/yr &nbsp;·&nbsp; <b>period</b> annual; precipitation at the long-term mean</span>
+      </div>
+      <div class="body">
+        Water yield in an average-precipitation year: long-term mean precipitation minus the fixed-precipitation evapotranspiration. It isolates how vegetation alone affects water yield, and is negative where the vegetation's water demand exceeds average precipitation.
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">WaterFlux_Soilmoisture · WaterFlux_SoilmoistureFrac</span>
+        <span class="units"><b>units</b> mm (rooting zone) · fraction of maximum storage ×10,000 &nbsp;·&nbsp; <b>period</b> end of water year (September)</span>
+      </div>
+      <div class="body">
+        End-of-water-year soil moisture over the rooting zone, absolute and as a fraction of the maximum storage (10,000 indicates the full column is at field capacity). The fraction normalizes for differences in storage capacity between pixels. Useful for plant-water stress and the controls on water yield. Note: this data set has not been independently tested.
+      </div>
+    </div>
+    <p class="sec-lede" style="margin-top:6px"><b>Made with:</b> a water balance model driven by the Landsat record and <a href="https://prism.oregonstate.edu/">PRISM</a> weather and calibrated against <a href="https://ameriflux.lbl.gov/">AmeriFlux</a> flux towers.</p>
+  </div>
+</section>
+
+<section class="theme" id="fire">
+  <div class="wrap">
+    <h2>Fire <span class="count">5 layers</span></h2>
+    <p class="sec-lede" style="margin-bottom:8px">New in release 2027.0. A pixel's probability of burning in a large wildfire, and the expected severity of fire if the pixel burns. Each file is keyed to its <b>landscape year</b>: the 2020 file gives the outlook for the 2021 fire season.</p>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Fire_BurnProb · Fire_BurnProbStandReplacing</span>
+        <span class="units"><b>units</b> annual probability ×100,000 (500 = 0.5% per year)</span>
+      </div>
+      <div class="body">
+        The yearly probability that the pixel burns in a large wildfire, and in a stand-replacing fire. Pixels without burnable vegetation are 0. Landscapes that are mostly non-burnable (farmland, developed land, etc.) were not modeled and are no-data.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Fire_SeverityStandReplacing · Fire_SeverityTreeLoss · Fire_SeverityMTBSHigh</span>
+        <span class="units"><b>units</b> ×10,000 &nbsp;·&nbsp; <b>conditional on burning</b></span>
+      </div>
+      <div class="body">
+        The probability that a fire would be stand-replacing (relative tree-cover loss above 75%); the expected relative loss of tree cover (10,000 = total loss); and the probability that a fire would map as MTBS high severity.
+        <div class="meta"><b>Made with:</b> machine learning from mapped large wildfires and severity (<a href="https://www.mtbs.gov/">MTBS</a>), using each year's landscape and long-term climate.</div>
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-fire.html">California</a> · <a href="bench-conus-fire.html">CONUS</a></div>
+      </div>
+    </div>
+
+    <div class="note warn"><b>Not a forecast.</b> The fire layers carry no weather beyond climate normals, and change between years is caused by the landscape.</div>
+  </div>
+</section>
+
+<section class="theme" id="dieoff">
+  <div class="wrap">
+    <h2>Tree die-off vulnerability <span class="count">2 layers · California</span></h2>
+    <p class="sec-lede" style="margin-bottom:8px">Only available for California, every year 1985&ndash;2026.</p>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Vulner_TreeDieoff_ObservedPrecip</span>
+        <span class="units"><b>units</b> unitless index (int16) &nbsp;·&nbsp; <b>period</b> rolling four-water-year deficit</span>
+      </div>
+      <div class="body">
+        <b>&ldquo;How vulnerable is the stand to die-off given the observed precipitation?&rdquo;</b> An index of forest drought exposure that considers the observed drought in a year: taller, denser canopies under larger multi-year water deficits score higher. This is a relative index and the units are not interpretable in physical terms.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-dieoff.html">California</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Vulner_TreeDieoff_FixedPrecip</span>
+        <span class="units"><b>units</b> unitless index (int16) &nbsp;·&nbsp; <b>period</b> annual; precipitation at a severe drought (48-month SPI = −2)</span>
+      </div>
+      <div class="body">
+        <b>&ldquo;How vulnerable would the stand be to die-off if a severe drought occurred?&rdquo;</b> The same index with the drought held fixed, so all variation comes from the vegetation. Intended to explore how stand density changes exposure.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-dieoff.html">California</a></div>
+      </div>
+    </div>
+
+    <div class="note warn"><b>This is an exposure index, not a mortality map.</b> The index has shown little skill at ranking local die-off patterns in tests against aerial-survey maps of tree die-off in 2015&ndash;16. The datasets are being shared for experimental purposes and they may be useful for relative exposure between years and at coarser spatial scale. Water years 1985&ndash;1988 are spin-up years and should be used with extra caution.</div>
+  </div>
+</section>
+
+<section class="theme" id="disturb">
+  <div class="wrap">
+    <h2>Disturbance <span class="count">2 layers</span></h2>
+    <p class="sec-lede" style="margin-bottom:8px">Tree cover and biomass lost during disturbances (fire, harvest, insects, drought and storms) that were detected in the pixel's Landsat record (<a href="https://github.com/GERSL">COLD</a>). Positive values are losses; pixels with no disturbance are <code>0</code>.</p>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Disturbance_TreeFrac · Disturbance_AGB</span>
+        <span class="units"><b>units</b> Δ % ×100 · Δ Mg/ha ×10 (positive = loss) &nbsp;·&nbsp; <b>period</b> California: annual, 1986–2025</span>
+      </div>
+      <div class="body">
+        California: the tree cover and biomass lost at disturbed pixels each water year. A Disturbance_TreeFrac of 3,000 is an absolute loss of 30 percentage points (e.g. 40% → 10%). Timing may be off by a year. <b>Watch the scaling:</b> Disturbance_AGB is stored at ten times Mg/ha, while Carbon_AGB is unscaled.
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-ca-dist.html">California</a></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="head">
+        <span class="id">Disturbance_TreeFrac_cumulative · Disturbance_AGB_cumulative</span>
+        <span class="units"><b>units</b> as above &nbsp;·&nbsp; <b>period</b> CONUS: summed over 1986–90, 1991–2000, 2001–10, 2011–20, 2021–25</span>
+      </div>
+      <div class="body">
+        CONUS: the same losses summed over each period between snapshots; the file year is the period's last year (<code>…_cumulative_2010.tif</code> covers 2001–2010).
+        <div class="meta"><b>Benchmarks:</b> <a href="bench-conus-dist.html">CONUS</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="theme" id="global">
+  <div class="wrap">
+    <h2>Global 500&nbsp;m <span class="count">17 layers</span></h2>
+    <p class="sec-lede">Every calendar year 2003&ndash;2025 on the MODIS 500&nbsp;m sinusoidal grid. Change in each cell's MODIS record is detected with <a href="https://github.com/GERSL">COLD</a>; vegetation layers are estimated with machine learning trained on GEDI lidar and Copernicus land cover, and the GPP and water layers come from a carbon and water model calibrated against FLUXNET towers. Layer names match the 30&nbsp;m products where the properties are defined similarly.</p>
+    <table class="gl">
+      <thead><tr><th>Layer</th><th>Unit (stored as)</th><th>What it is</th><th>Benchmarks</th></tr></thead>
+      <tbody>
+        <tr><td>Veg_TreeFrac · ShrubFrac · HerbFrac · BareFrac</td><td>% (% ×100)</td><td>share of the cell covered by trees, shrubs, herbaceous vegetation and bare ground; mapped separately, each clipped to 0–100%</td><td><a href="bench-global-cover.html">Global</a></td></tr>
+        <tr><td>Veg_CanopyHt</td><td>m (cm)</td><td>canopy <b>top</b> height: about 5&nbsp;m above the 30&nbsp;m areal mean over the U.S.</td><td><a href="bench-global-ch.html">Global</a></td></tr>
+        <tr><td>Carbon_AGB</td><td>Mg/ha</td><td>live aboveground biomass, dry mass</td><td><a href="bench-global-agb.html">Global</a></td></tr>
+        <tr><td>Disturbance_Occurrence</td><td>% (0 or 10,000)</td><td>where an abrupt disturbance was detected that year, 2003–2025</td><td><a href="bench-global-dist.html">Global</a></td></tr>
+        <tr><td>Disturbance_TreeFrac · Disturbance_AGB</td><td>pp (×100) · Mg/ha (×10)</td><td>tree cover and biomass lost at the disturbance, 2004–2025 (positive = loss)</td><td><a href="bench-global-dist.html">Global</a></td></tr>
+        <tr><td>Disturbance_*_cumulative</td><td>as above</td><td>the same, summed over 2004–2010, 2011–2020 and 2021–2025 (files 2010, 2020, 2025)</td><td><a href="bench-global-dist.html">Global</a></td></tr>
+        <tr><td>Carbon_GPP</td><td>g C/m²/yr</td><td>gross primary production</td><td><a href="bench-global-gpp.html">Global</a></td></tr>
+        <tr><td>WaterFlux_AET_ObservedPrecip · _FixedPrecip</td><td>mm/yr</td><td>evapotranspiration that occurred, and if water were never limiting</td><td><a href="bench-global-water.html">Global</a></td></tr>
+        <tr><td>WaterFlux_Runoff</td><td>mm/yr</td><td>water leaving the rooting zone (runoff plus deep drainage)</td><td><a href="bench-global-water.html">Global</a></td></tr>
+        <tr><td>WaterFlux_Soilmoisture</td><td>mm</td><td>rooting-zone water, 12-month mean</td><td>none yet</td></tr>
+        <tr><td>WaterFlux_MaxDSD</td><td>mm</td><td>largest dry-season drawdown of rooting-zone water: one static map</td><td>none yet</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn"><b>A first global release.</b> 2024 and 2025 are provisional, and biomass change is likely underestimated.</div>
+    <div class="note"><b>Grid and mask.</b> Each file covers the MODIS grid (43,200 × 86,400 cells of 463.3&nbsp;m, MODIS sinusoidal projection on a sphere). Vegetation and disturbance layers exclude cells that are mostly cropland, permanent water, snow or ocean (Copernicus LC100, 2019) and cells north of 80°&nbsp;N; carbon and water layers exclude only water.</div>
+  </div>
+</section>
+
+<section class="block" id="before">
+  <div class="wrap">
+    <h2>Before you analyze</h2>
+    <div class="note"><b>Check the <a href="benchmarking.html">Benchmarking</a> pages.</b> Some layers are higher quality than others, and may or may not be appropriate for some analyses.</div>
+    <div class="note warn"><b>Do not merge releases.</b> Every release reprocesses the full record under one code base, so values for a given year differ between releases. Do not splice years from different releases in a time-series analysis, and cite the release you used.</div>
+    <div class="note"><b>Masking (30&nbsp;m).</b> Layers are masked to the wildland extent. Set to no-data: open water; land outside the U.S. (and, for California, outside the state); land mapped as cultivated crops or pasture/hay by NLCD in any of five NLCD years; and medium- and high-intensity development. Barren land, wetlands and low-intensity developed land are kept. The California mask differs from v2026.1's. Water is masked based on observations from a single year, so lakes whose level changed (such as the Great Salt Lake) can show spurious change along their shores. Treat masked pixels as missing, not zero. Where the mask keeps farmland or towns (land a land-use map calls agriculture or developed), tree cover reads well above other maps.</div>
+    <div class="note"><b>Grid (30&nbsp;m).</b> EPSG:5070 (NAD83 / CONUS Albers), 30&nbsp;m. CONUS is 105,000 rows × 160,000 columns with its upper-left corner at (&minus;2,415,585, 3,314,805); California is 45,000 rows × 30,000 columns at (&minus;2,415,585, 2,564,805), a subset of the same grid. All layers are co-registered and can be treated as one stack. Files are int16 Cloud-Optimized GeoTIFFs with overviews (the biomass guide is byte, no-data 255).</div>
+    <div class="note"><b>Recent years.</b> Water year 2026 is provisional.</div>
+  </div>
+</section>
+
+<section class="block rn" id="release-notes">
+  <div class="wrap">
+    <h2>Release notes</h2>
+    <p class="sec-lede">What has been posted. The known issues for each layer are on its <a href="benchmarking.html">Benchmarking</a> page.</p>
+
+    <h3>Posted</h3>
+    <ul>
+      <li><b>December 2026, California and CONUS 30&nbsp;m.</b> Release 2027.0, water years 1985&ndash;2026; water year 2026 is provisional.</li>
+      <li><b>Global 500&nbsp;m.</b> Release 2027.0, calendar years 2003&ndash;2025, a first global release; 2024 and 2025 are provisional.</li>
+      <li><b>Earlier.</b> Release v2026.1 stays online, unchanged, in each 30&nbsp;m dataset's <code>v2026.1/</code> folder, with its own documentation.</li>
+    </ul>
+
+  </div>
+</section>
+
+<section class="block" id="license">
+  <div class="wrap">
+    <h2>License &amp; citation</h2>
+    <p class="sec-lede">Released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Free to use, share, and adapt with attribution. The data are offered as is, without technical support; reports of errors and notes on how the data are used are welcome on the <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">GitHub issue tracker</a> and shape future releases.</p>
+    <div class="note warn"><b>University of California disclaimer.</b> The University of California ("UC") makes these materials available pursuant to the following disclaimers: the materials are offered "as is"; user assumes any and all risks, of any kind or amount, of using these materials; user shall use the materials only in accordance with law; user releases, waives, discharges and promises not to sue UC, its directors, officers, employees or agents, from liability from any and all claims, including the negligence of UC, resulting in personal injury (including death), accidents or illnesses, property loss, as well as any and all loss of business and/or profit in connection with user's use of the materials; and user shall indemnify and hold UC harmless from any and all claims, actions, suits, procedures, costs, expenses, damages, and liabilities, including attorney's fees, arising out of user's use of the materials and shall reimburse UC for any such incurred expenses, fees or costs. Use of these materials implies user consent to these terms.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; California 30&nbsp;m (Release 2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; CONUS 30&nbsp;m (Release 2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+    <div class="cite">Goulden, M.L. (2026). The Wildland Almanac &ndash; Global 500&nbsp;m (Release 2027.0). Source&nbsp;Cooperative. DOI:&nbsp;[pending &ndash; EZID]. Released under CC&nbsp;BY&nbsp;4.0.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

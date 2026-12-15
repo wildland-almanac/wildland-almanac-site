@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View the Maps - The Wildland Almanac</title>
+<!--site-meta-->
+<meta name="description" content="View every layer and year of the Wildland Almanac in your browser, streamed from Source Cooperative.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wildland Almanac">
+<meta property="og:title" content="View the Maps - The Wildland Almanac">
+<meta property="og:description" content="View every layer and year of the Wildland Almanac in your browser, streamed from Source Cooperative.">
+<meta property="og:url" content="https://wildlandalmanac.org/explore.html">
+<meta property="og:image" content="https://wildlandalmanac.org/img/agb_2025_conus.png">
+<meta name="twitter:card" content="summary_large_image">
+<!--/site-meta-->
+<style>
+  :root{
+    --ink:#1b1b1b; --ink-soft:#3a3a3a; --muted:#6a6a6a;
+    --line:#d8d6d0; --line-strong:#bdbab2;
+    --paper:#fbfaf7; --panel:#ffffff;
+    --accent:#2f5d3a; --accent-soft:#eef2ec;
+    --link:#1a4f78; --code-bg:#f4f2ec;
+    --maxw:980px;
+    --mono: ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+    --serif: Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+  a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-height:58px;padding-top:8px;padding-bottom:8px}
+  .brandmark{font-family:var(--serif);font-size:18px;color:var(--ink)}
+  .brandmark a{color:inherit}
+  .brandmark .the{color:var(--muted);font-style:italic;margin-right:4px}
+  .nav a{color:var(--ink-soft);font-size:14px;margin-left:22px}
+  .nav a:hover{color:var(--accent)} .nav a.here{color:var(--accent);font-weight:600}
+  @media(max-width:640px){.nav{display:flex;flex-wrap:wrap;gap:2px 14px}.nav a{margin-left:0;font-size:13px}.topbar .wrap{min-height:52px}}
+  .crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .pagehead{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--paper));padding:30px 0 26px;margin-top:12px}
+  h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.12;margin:0 0 10px;letter-spacing:-.2px}
+  .lede{font-size:17px;color:var(--ink-soft);margin:0;max-width:74ch}
+  @media(max-width:640px){h1{font-size:27px}}
+  section.block{padding:26px 0 6px}
+  h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-.15px}
+  p{margin:0 0 14px;max-width:76ch;color:var(--ink-soft)}
+  p strong{color:var(--ink)}
+  .sec-lede{margin:0 0 16px;max-width:76ch;color:var(--ink-soft)}
+  code{font-family:var(--mono);font-size:.87em;background:var(--code-bg);padding:1px 5px;border-radius:3px;color:var(--ink-soft)}
+  .note{margin:16px 0 22px;padding:14px 18px;max-width:80ch;background:var(--accent-soft);border-radius:5px;
+    font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+  .note b{color:var(--ink)}
+
+  .yearbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 22px;padding:14px 18px;
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:5px}
+  .yearbar label{font-size:14px;color:var(--ink);font-weight:600}
+  .yearbar input[type=range]{flex:1 1 260px;min-width:180px;accent-color:var(--accent)}
+  .yearbar .yr{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent);min-width:4.5ch;
+    font-variant-numeric:tabular-nums}
+  .yearbar .hint{font-size:13px;color:var(--muted);flex-basis:100%;margin:0}
+
+  .theme{margin:0 0 26px}
+  .theme > h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+  .theme > .tdesc{font-size:14px;color:var(--muted);margin:0 0 12px;max-width:76ch}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .lyr{border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:14px 16px 13px;
+    display:flex;flex-direction:column;gap:7px}
+  .lyr .id{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em;word-break:break-all}
+  .lyr .nm{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.3}
+  .lyr .ds{font-size:13.5px;color:var(--ink-soft);line-height:1.45;margin:0;flex:1}
+  .lyr .units{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .lyr .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px}
+  .btnv{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:4px;font-size:13.5px;
+    font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .btnv:hover{background:#264c30;text-decoration:none;color:#fff}
+  .btns{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:4px;font-size:13.5px;
+    background:var(--panel);color:var(--ink);border:1px solid var(--line-strong)}
+  .btns:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .lyr .na{font-size:12.5px;color:var(--muted);font-style:italic}
+  .bandsel{font-family:var(--mono);font-size:12.5px;padding:5px 7px;border:1px solid var(--line-strong);
+    border-radius:4px;background:var(--panel);color:var(--ink)}
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 34px;margin-top:34px;font-size:13.5px;color:var(--muted)}
+  footer p{max-width:80ch;margin:0 0 6px;font-size:13.5px}
+  .footline{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8ebe7;--ink-soft:#b8bfb9;--muted:#8b938c;--line:#2a302b;--line-strong:#39403a;--paper:#121513;--panel:#1a1e1b;
+      --accent:#86c08f;--accent-soft:#1d2a20;--link:#8fbde6;--code-bg:#20251f;--good:#86c08f;--good-bg:#1d2a20;
+      --warn:#e5b866;--warn-bg:#2a2314;color-scheme:dark}
+    .masthead,.pagehead{background:linear-gradient(180deg,#1a1e1b,var(--paper))}
+    .btn.primary,.btnv,.btnv:hover{color:#121513}
+    .btn.primary:hover,.btnv:hover{background:#a6d3ad}
+    .chrome-bar,.chrome-legend{background:#20251f}
+    .chrome-bar .dot{background:#4a524c}
+    .draft-note{background:#2a2314;border-color:#4d4024;color:#e5b866}
+    .note.warn,.warn{background:#2a1d16;border-left-color:#c97c4f}
+    .comment{color:#9aa892}
+  }
+</style>
+<style>
+  .prodtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .prodtabs button{font:inherit;font-size:14px;padding:8px 14px;border-radius:4px;border:1px solid var(--line-strong);
+    background:var(--panel);color:var(--ink);cursor:pointer}
+  .prodtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .prodtabs button small{display:block;font-family:var(--mono);font-size:11px;opacity:.8;font-weight:400}
+  .preview{display:flex;gap:20px;align-items:center;margin:0 0 16px}
+  .preview .pv{flex:none;background:#1b1d22;border:1px solid var(--line-strong);border-radius:6px;padding:8px;
+    height:236px;display:flex;align-items:center;justify-content:center}
+  .preview .pv img{display:block;max-height:220px;width:auto;max-width:520px}
+  .preview .pvcap{font-size:13.5px;color:var(--ink-soft);max-width:44ch;margin:0}
+  .preview .pvcap b{color:var(--ink)}
+  .preview .ramp{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px}
+  .preview .ramp i{display:block;width:150px;height:8px;border-radius:2px;
+    background:linear-gradient(90deg,#440154,#46317e,#365b8c,#277e8e,#1fa187,#49c16d,#9fd938,#fde724)}
+  @media(max-width:700px){.preview{flex-direction:column;align-items:flex-start}.preview .pv{height:auto}
+    .preview .pv img{max-width:100%;max-height:260px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark"><a href="index.html"><span class="the">The</span>Wildland Almanac</a></div>
+    <nav class="nav">
+      <a href="data.html">Data Guide</a>
+      <a href="explore.html" class="here">View the Maps</a>
+      <a href="shows.html">What It Shows</a>
+      <a href="benchmarking.html">Benchmarking</a>
+      <a href="use.html">Use It</a>
+      <a href="about.html">About</a>
+      <a href="https://source.coop/wildland-almanac">Source&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / View the Maps</p></div>
+
+<div class="pagehead">
+  <div class="wrap">
+    <h1>View the maps: every layer, every year</h1>
+    <p class="lede">Every layer of release 2027.0 can be opened directly into your browser, GIS or analysis software, with
+    nothing to download or install. Each link streams the file into a map viewer with the no-data value and a color stretch
+    already set.</p>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <span id="ca"></span><span id="conus"></span><span id="global"></span>
+    <div class="prodtabs" role="group" aria-label="Product">
+      <button type="button" data-p="ca" aria-pressed="true">California · 30 m<small>every water year 1985–2026</small></button>
+      <button type="button" data-p="conus" aria-pressed="false">Contiguous U.S. · 30 m<small>1990, 2000, 2010, 2020, 2025, 2026</small></button>
+      <button type="button" data-p="global" aria-pressed="false">Global · 500 m<small>every calendar year 2003–2025</small></button>
+    </div>
+    <div class="preview">
+      <div class="pv"><img id="pvImg" src="img/agb_2025_ca.png" alt="Aboveground live biomass across California, 2025."></div>
+      <div>
+        <p class="pvcap" id="pvCap"></p>
+        <div class="ramp"><span>0</span><i></i><span>300+ Mg/ha</span></div>
+      </div>
+    </div>
+    <div class="yearbar">
+      <label for="yr" id="yrLab">Water year</label>
+      <input type="range" id="yr" min="0" max="1" value="0" step="1">
+      <span class="yr" id="yrOut"></span>
+      <p class="hint" id="yrHint"></p>
+    </div>
+    <div id="layers"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Reading what you see</h2>
+    <div class="note">
+      <b>Values are stored as scaled integers</b>, and the viewer shows the stored number: a tree cover of 6,500 means 65%.
+      Each card states its units and scaling; the <a href="data.html">Data Guide</a> has the full conventions.
+    </div>
+    <p>The links set the no-data value, so ocean and masked ground render blank.</p>
+    <p>The color stretches suit each product as a whole, not any one place. In the viewer you can change the stretch,
+    color map and basemap, and the URL keeps the view, so it can be shared.</p>
+    <p><strong>How good is each layer?</strong> See
+    <a href="benchmarking.html">Benchmarking</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Rasters stream from <a href="https://source.coop/wildland-almanac">Source Cooperative</a>
+    and render in the open-source
+    <a href="https://github.com/source-cooperative/cog-viewer">Source Cooperative COG viewer</a>
+    (Apache-2.0), which runs entirely in your browser; nothing is uploaded anywhere.</p>
+    <p class="footline">The Wildland Almanac &middot; release 2027.0 &middot; CC&nbsp;BY&nbsp;4.0 &middot; <a href="https://source.coop/wildland-almanac">Data on Source Cooperative&nbsp;&#8599;</a> &middot; <a href="data.html">Data Guide</a> &middot; <a href="shows.html">What It Shows</a> &middot; <a href="benchmarking.html">Benchmarking</a> &middot; <a href="use.html">Use It</a> &middot; <a href="about.html">About</a> &middot; <a href="https://github.com/wildland-almanac/wildland-almanac-site/issues">Report an issue&nbsp;&#8599;</a></p>
+  </div>
+</footer>
+
+<script>
+const VIEWER = "https://source-cooperative.github.io/cog-viewer/";
+const HTTP   = "https://data.source.coop/wildland-almanac/";
+const BROWSE = "https://source.coop/wildland-almanac/";
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+
+const PRODUCTS = {
+  ca:     { ds: "california", tag: "CA",     ylab: "Water year",    years: range(1985, 2026), def: 2025,
+            hint: "California has every water year. Growth and die-off start in 1986, and disturbance covers 1986&ndash;2025.",
+            img: "img/agb_2025_ca.png", alt: "Aboveground live biomass across California, water year 2025, 30 m.",
+            cap: "<b>California, aboveground biomass, water year 2025.</b> Highest in the north coast redwoods and the western Sierra Nevada, and lowest in the deserts and the Central Valley. The cards below open any layer and year at full 30&nbsp;m resolution." },
+  conus:  { ds: "conus",      tag: "CONUS",  ylab: "Water year",    years: [1990, 2000, 2010, 2020, 2025, 2026], def: 2025,
+            hint: "CONUS is posted for six water years. Disturbance is summed over the period ending in the chosen year (1986&ndash;90 &hellip; 2021&ndash;25), so it has no 2026 file.",
+            img: "img/agb_2025_conus.png", alt: "Aboveground live biomass across the contiguous U.S., water year 2025, 30 m.",
+            cap: "<b>Contiguous U.S., aboveground biomass, water year 2025.</b> Highest in the Pacific Northwest and the southern Appalachians, and lowest across the interior West and the Plains. The cards below open any layer and year at full 30&nbsp;m resolution." },
+  global: { ds: "global",     tag: "Global", ylab: "Calendar year", years: range(2003, 2025), def: 2023,
+            hint: "Calendar years. Annual disturbance starts in 2004; the summed disturbance layers exist for 2010, 2020 and 2025.",
+            img: "img/agb_2023_global.png", alt: "Aboveground live biomass of the world's vegetated land, 2023, 500 m.",
+            cap: "<b>World, aboveground biomass, 2023.</b> Highest in the Amazon, the Congo basin and Southeast Asia. Shown here in plain longitude and latitude; the files are on the MODIS sinusoidal grid. The cards below open any layer and year at 500&nbsp;m." }
+};
+
+const COVERS = (desc) => ({ name:"Vegetation cover &amp; structure", desc, layers:[
+   {id:"Veg_TreeFrac",  nm:"Tree cover",       u:"percent &times;100", cm:"Greens", rs:"0,10000", ds:"Share of the pixel covered by tree canopy, viewed from above."},
+   {id:"Veg_ShrubFrac", nm:"Shrub cover",      u:"percent &times;100", cm:"YlGn",   rs:"0,10000", ds:"Share covered by shrubs."},
+   {id:"Veg_HerbFrac",  nm:"Herbaceous cover", u:"percent &times;100", cm:"YlGnBu", rs:"0,10000", ds:"Share covered by herbaceous vegetation."},
+   {id:"Veg_BareFrac",  nm:"Bare ground",      u:"percent &times;100", cm:"YlOrBr", rs:"0,10000", ds:"Share that is bare or non-vegetated ground."}
+]});
+const L30 = (P) => [
+ (() => { const t = COVERS(""); t.layers.push(
+   {id:"Veg_CanopyHt", nm:"Canopy height", u:"centimeters, areal mean", cm:"viridis", rs:"0,3000", ds:"Areal-mean height over the whole pixel, gaps included."}); return t; })(),
+ { name:"Carbon", desc:"Carbon_AGB is the biomass level; the change record (AGBflux) and its growth and die-off terms are for change over time.", layers:[
+   {id:"Carbon_AGB",       nm:"Aboveground biomass",       u:"Mg/ha",          cm:"viridis", rs:"0,400",  ds:"Live aboveground biomass, dry mass."},
+   {id:"Carbon_AGBflux",   nm:"Biomass-change record",     u:"Mg/ha &times;10", cm:"viridis", rs:"0,4000", ds:"The best layer for biomass change."},
+   {id:"Carbon_AGBgrowth", nm:"Biomass growth",            u:"Mg/ha/yr &times;100", cm:"YlGn", rs:"0,500", ds:"Gross annual growth in the change record.", from:1986},
+   {id:"Carbon_AGBloss",   nm:"Biomass natural die-off",   u:"Mg/ha/yr &times;100", cm:"OrRd", rs:"0,300", ds:"Annual background mortality in the change record (not fire or harvest).", from:1986},
+   {id:"Carbon_AGBguide",  nm:"Biomass-change guide",      u:"class: 0 either, 1 AGB, 2 flux", cm:"viridis", rs:"0,2", nd:"255", ds:"Which biomass-change record suits each pixel and year."},
+   {id:"Carbon_GPP",       nm:"Gross primary production",  u:"g C/m&sup2;/yr", cm:"YlGn",    rs:"0,2500", ds:"Annual carbon uptake by photosynthesis."}
+ ]},
+ { name:"Water", desc:"Each pair uses observed precipitation or holds it fixed, so the fixed layers isolate the effect of vegetation.", layers:[
+   {id:"WaterFlux_AET_ObservedPrecip", nm:"Evapotranspiration, observed precip", u:"mm/yr", cm:"Blues", rs:"0,1200", ds:"What actually evaporated and transpired, given the observed precipitation."},
+   {id:"WaterFlux_AET_FixedPrecip",    nm:"Evapotranspiration, fixed precip",    u:"mm/yr", cm:"Blues", rs:"0,1200", ds:"Evapotranspiration with no water limitation: varies with vegetation, not weather."},
+   {id:"WaterFlux_Runoff",             nm:"Runoff, observed precip",             u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Runoff plus deep drainage under observed precipitation."},
+   {id:"WaterFlux_Runoff_FixedPrecip", nm:"Runoff, fixed precip",                u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Water yield in an average-precipitation year; negative where demand exceeds average rain."},
+   {id:"WaterFlux_Soilmoisture",       nm:"Soil moisture",                       u:"mm, rooting zone", cm:"BrBG", rs:"0,1200", ds:"Rooting-zone water at the end of the water year."},
+   {id:"WaterFlux_SoilmoistureFrac",   nm:"Soil moisture fraction",              u:"fraction &times;10,000", cm:"BrBG", rs:"0,10000", ds:"The same, as a fraction of maximum storage: normalizes for soil capacity."}
+ ]},
+ { name:"Fire", desc:"Not a forecast: the fire layers carry no weather beyond climate normals.", layers:[
+   {id:"Fire_BurnProb",               nm:"Large-wildfire probability",          u:"per year &times;100,000", cm:"inferno", rs:"0,1200",  ds:"Annual probability of burning in a large wildfire (500 = 0.5% a year)."},
+   {id:"Fire_BurnProbStandReplacing", nm:"Stand-replacing wildfire probability", u:"per year &times;100,000", cm:"inferno", rs:"0,600",   ds:"Annual probability of a stand-replacing wildfire."},
+   {id:"Fire_SeverityStandReplacing", nm:"Severity: stand-replacing",            u:"probability &times;10,000", cm:"magma", rs:"0,10000", ds:"If it burns, the probability the fire is stand-replacing."},
+   {id:"Fire_SeverityTreeLoss",       nm:"Severity: tree-cover loss",            u:"fraction &times;10,000",    cm:"magma", rs:"0,10000", ds:"If it burns, the expected relative loss of tree cover."},
+   {id:"Fire_SeverityMTBSHigh",       nm:"Severity: MTBS high",                  u:"probability &times;10,000", cm:"magma", rs:"0,10000", ds:"If it burns, the probability of MTBS high severity."}
+ ]},
+ ...(P === "ca" ? [{ name:"Tree die-off vulnerability", desc:"California only. Exposure indices for experimental use, not mortality maps.", layers:[
+   {id:"Vulner_TreeDieoff_ObservedPrecip", nm:"Die-off exposure, observed drought", u:"index", cm:"OrRd", rs:"0,1500", ds:"How exposed the canopy was to observed drought. 1985&ndash;88 are spin-up years."},
+   {id:"Vulner_TreeDieoff_FixedPrecip",    nm:"Die-off exposure, fixed drought",    u:"index", cm:"OrRd", rs:"0,3000", ds:"How exposed the canopy would be under a fixed severe drought: varies with vegetation, not weather."}
+ ]}] : []),
+ (P === "ca"
+  ? { name:"Disturbance", desc:"Loss at disturbances detected in the Landsat record, each water year 1986&ndash;2025. Positive = loss.", layers:[
+     {id:"Disturbance_TreeFrac", nm:"Tree-cover loss", u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Tree cover lost at disturbed pixels. 3,000 means a 30-point drop.", from:1986, to:2025},
+     {id:"Disturbance_AGB",      nm:"Biomass loss",    u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Biomass lost at disturbed pixels.", from:1986, to:2025}]}
+  : { name:"Disturbance", desc:"Loss at disturbances detected in the Landsat record, summed over the period ending in the chosen year. Positive = loss.", layers:[
+     {id:"Disturbance_TreeFrac_cumulative", nm:"Tree-cover loss, summed", u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Tree cover lost over the period (1986&ndash;90, 1991&ndash;2000, 2001&ndash;10, 2011&ndash;20, 2021&ndash;25).", to:2025},
+     {id:"Disturbance_AGB_cumulative",      nm:"Biomass loss, summed",    u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Biomass lost over the same periods.", to:2025}]})
+];
+const LGLOBAL = [
+ (() => { const t = COVERS("Mapped separately, each clipped to 0&ndash;100%."); t.layers.push(
+   {id:"Veg_CanopyHt", nm:"Canopy top height", u:"centimeters", cm:"viridis", rs:"0,4000", ds:"Top height of the taller vegetation in the cell: not the 30 m areal mean."},
+   {id:"Carbon_AGB",   nm:"Aboveground biomass", u:"Mg/ha", cm:"viridis", rs:"0,400", ds:"Live aboveground biomass, dry mass. Use for level; change with caution."}); return t; })(),
+ { name:"Disturbance", desc:"Abrupt disturbances detected in each cell's MODIS record. Combine occurrence with tree cover to isolate forest disturbance.", layers:[
+   {id:"Disturbance_Occurrence", nm:"Disturbance occurrence", u:"0 or 10,000", cm:"Reds", rs:"0,10000", ds:"Where an abrupt disturbance was detected that year."},
+   {id:"Disturbance_TreeFrac",   nm:"Tree-cover loss",        u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Tree cover lost at the disturbance.", from:2004},
+   {id:"Disturbance_AGB",        nm:"Biomass loss",           u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Biomass lost at the disturbance.", from:2004},
+   {id:"Disturbance_TreeFrac_cumulative", nm:"Tree-cover loss, summed", u:"&Delta; percent &times;100", cm:"OrRd", rs:"0,5000", ds:"Summed over 2004&ndash;10, 2011&ndash;20 and 2021&ndash;25.", only:[2010, 2020, 2025]},
+   {id:"Disturbance_AGB_cumulative",      nm:"Biomass loss, summed",    u:"&Delta; Mg/ha &times;10",    cm:"OrRd", rs:"0,1000", ds:"Summed over the same periods.", only:[2010, 2020, 2025]}
+ ]},
+ { name:"Carbon and water", desc:"Calendar-year totals and means.", layers:[
+   {id:"Carbon_GPP",                   nm:"Gross primary production", u:"g C/m&sup2;/yr", cm:"YlGn",   rs:"0,3500", ds:"Annual carbon uptake by photosynthesis."},
+   {id:"WaterFlux_AET_ObservedPrecip", nm:"Evapotranspiration, observed precip", u:"mm/yr", cm:"Blues", rs:"0,1500", ds:"Evapotranspiration given the observed precipitation."},
+   {id:"WaterFlux_AET_FixedPrecip",    nm:"Evapotranspiration, fixed precip",    u:"mm/yr", cm:"Blues", rs:"0,1500", ds:"Evapotranspiration with no water limitation."},
+   {id:"WaterFlux_Runoff",             nm:"Runoff",                              u:"mm/yr", cm:"PuBu",  rs:"0,1500", ds:"Water leaving the rooting zone (runoff plus deep drainage)."},
+   {id:"WaterFlux_Soilmoisture",       nm:"Soil moisture",                       u:"mm", cm:"BrBG", rs:"0,1000", ds:"Rooting-zone water, 12-month mean."},
+   {id:"WaterFlux_MaxDSD",             nm:"Maximum dry-season drawdown",         u:"mm", cm:"YlOrBr", rs:"0,600", ds:"Largest dry-season drawdown of rooting-zone water: one static map.", static:true}
+ ]}
+];
+
+function viewerUrl(cogUrl, cm, rs, nodata){
+  const p = new URLSearchParams();
+  p.set("url", cogUrl); p.set("mode", "single"); p.set("rescale", rs);
+  p.set("colormap", cm); p.set("nodata", nodata);
+  return VIEWER + "?" + p.toString();
+}
+
+function exists(L, P, year){
+  if(L.static) return true;
+  if(L.only) return L.only.includes(year);
+  if(L.from && year < L.from) return false;
+  if(L.to && year > L.to) return false;
+  return PRODUCTS[P].years.includes(year);
+}
+
+function render(P, year){
+  const Pr = PRODUCTS[P], host = document.getElementById("layers");
+  const themes = P === "global" ? LGLOBAL : L30(P);
+  host.innerHTML = "";
+  for(const th of themes){
+    const sec = document.createElement("div");
+    sec.className = "theme";
+    let h = `<h3>${th.name}</h3>`;
+    if(th.desc) h += `<p class="tdesc">${th.desc}</p>`;
+    h += `<div class="grid">`;
+    for(const L of th.layers){
+      const nodata = L.nd ? L.nd : "-9999";
+      const file = L.static ? `WildlandAlmanac_${Pr.tag}_${L.id}.tif` : `WildlandAlmanac_${Pr.tag}_${L.id}_${year}.tif`;
+      const path = `${Pr.ds}/v2027.0/${L.id}/${file}`;
+      h += `<div class="lyr">
+        <span class="id">${L.id}</span>
+        <span class="nm">${L.nm}</span>
+        <p class="ds">${L.ds}</p>
+        <span class="units">${L.u}</span>
+        <div class="acts">`;
+      if(exists(L, P, year)){
+        const label = L.static ? "static" : String(year);
+        h += `<a class="btnv" target="_blank" rel="noopener" href="${viewerUrl(HTTP + path, L.cm, L.rs, nodata)}">View ${label} &#8599;</a>
+              <a class="btns" target="_blank" rel="noopener" href="${BROWSE + path}">File &#8599;</a>`;
+      } else {
+        h += `<span class="na">No ${year} file for this layer</span>`;
+      }
+      h += `</div></div>`;
+    }
+    h += `</div>`;
+    sec.innerHTML = h;
+    host.appendChild(sec);
+  }
+}
+
+let P = "ca";
+const slider = document.getElementById("yr"), out = document.getElementById("yrOut");
+function year(){ return PRODUCTS[P].years[parseInt(slider.value, 10)]; }
+function setProduct(p){
+  P = p;
+  const Pr = PRODUCTS[P];
+  document.querySelectorAll(".prodtabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === P)));
+  slider.max = Pr.years.length - 1;
+  slider.value = Pr.years.indexOf(Pr.def);
+  document.getElementById("yrLab").textContent = Pr.ylab;
+  document.getElementById("yrHint").innerHTML = Pr.hint;
+  const im = document.getElementById("pvImg");
+  im.src = Pr.img; im.alt = Pr.alt;
+  document.getElementById("pvCap").innerHTML = Pr.cap;
+  out.textContent = year();
+  render(P, year());
+}
+document.querySelectorAll(".prodtabs button").forEach(b => b.addEventListener("click", () => setProduct(b.dataset.p)));
+slider.addEventListener("input", () => { out.textContent = year(); });
+slider.addEventListener("change", () => render(P, year()));
+setProduct(location.hash === "#conus" ? "conus" : location.hash === "#global" ? "global" : "ca");
+</script>
+</body>
+</html>
